@@ -1,0 +1,3589 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+
+<title>Полиграфиялық өндіріс қалдықтарын қайта пайдалану</title>
+
+<style>
+
+/* =====================================
+   1. НЕГІЗГІ ДИЗАЙН
+===================================== */
+
+:root {
+    --green: #087b46;
+    --dark: #103e2c;
+    --blue: #1565c0;
+    --red: #c62828;
+    --gold: #a87512;
+    --purple: #7042b5;
+
+    --menu: 250px;
+    --bottom: 62px;
+    --arrows: 76px;
+
+    --photo-bg: url("https://images.pexels.com/photos/9550363/pexels-photo-9550363.jpeg?auto=compress&cs=tinysrgb&w=1920");
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #d9e8df;
+    color: #243e33;
+    overflow: hidden;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: .2s ease;
+}
+
+button:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: 3px solid #dbb958;
+    outline-offset: 2px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.green {
+    color: var(--green);
+    font-weight: 800;
+}
+
+.blue {
+    color: var(--blue);
+    font-weight: 800;
+}
+
+.red {
+    color: var(--red);
+    font-weight: 800;
+}
+
+.gold {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.purple {
+    color: var(--purple);
+    font-weight: 800;
+}
+
+/* =====================================
+   2. СОЛ ЖАҚ МӘЗІР
+===================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: var(--bottom);
+
+    width: var(--menu);
+    padding: 17px 13px;
+
+    background: #f6f9f7;
+    border-right: 1px solid #c5dfcc;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #96bca3 transparent;
+
+    z-index: 100;
+}
+
+.logo {
+    padding: 20px 15px;
+
+    background: linear-gradient(
+        135deg,
+        #104b32,
+        #199858
+    );
+
+    color: white;
+    border-radius: 18px;
+}
+
+.logo small {
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.logo h2 {
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.logo p {
+    margin: 0;
+    color: #d5f5de;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.menu-label {
+    margin: 24px 7px 12px;
+
+    color: #648574;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.nav-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 11px 9px;
+    margin-bottom: 6px;
+
+    background: transparent;
+    color: var(--dark);
+
+    text-align: left;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    border-radius: 12px;
+}
+
+.nav-number {
+    display: grid;
+    place-items: center;
+
+    min-width: 32px;
+    height: 32px;
+
+    background: #dff0e3;
+    color: var(--green);
+
+    border-radius: 9px;
+}
+
+.nav-button:hover {
+    background: #e1f2e6;
+}
+
+.nav-button.active {
+    background: linear-gradient(
+        120deg,
+        #087b46,
+        #239858
+    );
+
+    color: white;
+}
+
+.nav-button.active .nav-number {
+    background: #ffffff30;
+    color: white;
+}
+
+/* =====================================
+   3. БАСҚАРУ БАТЫРМАЛАРЫ
+===================================== */
+
+.tools {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 8px;
+}
+
+.tool {
+    padding: 12px 8px;
+
+    background: #e0f1e5;
+    color: var(--dark);
+
+    border: 1px solid #c1dfc9;
+    border-radius: 11px;
+
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.tool:hover {
+    background: var(--green);
+    color: white;
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+#zoomValue {
+    padding: 13px;
+    text-align: center;
+
+    color: var(--green);
+
+    font-size: 23px;
+    font-weight: 800;
+}
+
+#zoomSlider {
+    width: 100%;
+    margin-bottom: 14px;
+
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+#openMenu {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+
+    display: none;
+
+    width: 44px;
+    height: 44px;
+
+    background: #104b33;
+    color: white;
+
+    border-radius: 12px;
+    font-size: 23px;
+
+    box-shadow: 0 5px 15px #0003;
+
+    z-index: 300;
+}
+
+body.menu-hidden .sidebar {
+    display: none;
+}
+
+body.menu-hidden #openMenu {
+    display: block;
+}
+
+body.menu-hidden .workspace {
+    left: 0;
+}
+
+/* =====================================
+   4. ПРЕЗЕНТАЦИЯ ЭКРАНЫ
+
+   Сыртқы қайталанатын фотофон жоқ.
+===================================== */
+
+.workspace {
+    position: fixed;
+
+    top: 0;
+    left: var(--menu);
+    right: var(--arrows);
+    bottom: var(--bottom);
+
+    overflow: auto;
+
+    background: #d9e8df;
+
+    scrollbar-width: thin;
+    scrollbar-color: #8fb69b transparent;
+    scrollbar-gutter: stable;
+}
+
+#canvas {
+    display: grid;
+    place-items: center;
+}
+
+#stage {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 24px;
+}
+
+/* =====================================
+   5. ПОЛИГРАФИЯЛЫҚ ФОТОФОН
+===================================== */
+
+#slide {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    padding: 25px 32px 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #afd2bc;
+
+    background-image: var(--photo-bg);
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    border-radius: 24px;
+
+    transform-origin: top left;
+
+    --unit: 1px;
+}
+
+/* =====================================
+   6. КОЛЛЕДЖ АТАУЫ
+===================================== */
+
+.top-label {
+    align-self: flex-start;
+
+    padding: 9px 14px;
+    margin-bottom: 13px;
+
+    background: #fffffff5;
+    color: var(--dark);
+
+    border-radius: 9px;
+
+    font-size: calc(13 * var(--unit));
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+body.menu-hidden .top-label {
+    margin-left: 35px;
+}
+
+/* =====================================
+   7. НЕГІЗГІ ТАҚЫРЫП
+===================================== */
+
+.slide-heading {
+    width: 100%;
+
+    margin: 0 0 17px;
+    padding: 15px 18px;
+
+    background: #fffffff7;
+    color: var(--dark);
+
+    font-size: calc(38 * var(--unit));
+    font-weight: 800;
+    line-height: 1.2;
+
+    border-radius: 15px;
+
+    box-shadow: 0 5px 18px #103e2c15;
+}
+
+.cover .slide-heading {
+    font-size: calc(35 * var(--unit));
+}
+
+/* =====================================
+   8. МӘТІН СОЛ ЖАҚТА
+      ФОТО ОҢ ЖАҚТА
+===================================== */
+
+.columns {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.13fr)
+        minmax(0, 1fr);
+
+    gap: 21px;
+
+    flex: 1;
+
+    align-items: stretch;
+}
+
+.text-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: 23px;
+
+    background: rgba(255,255,255,.97);
+
+    border-top: 5px solid #168b58;
+    border-radius: 21px;
+
+    box-shadow: 0 10px 25px #103e2c20;
+}
+
+.reading-text {
+    font-size: calc(23 * var(--unit));
+
+    line-height: 1.53;
+    font-weight: 500;
+
+    overflow-wrap: break-word;
+}
+
+.reading-text p {
+    margin: 0 0 16px;
+}
+
+.reading-text p:last-child {
+    margin-bottom: 0;
+}
+
+.message {
+    padding: 14px 15px;
+    margin-top: 16px;
+
+    background: linear-gradient(
+        110deg,
+        #dff2e3,
+        #edf6db
+    );
+
+    border-left: 6px solid #087b46;
+    border-radius: 10px;
+
+    color: var(--dark);
+
+    font-size: calc(18 * var(--unit));
+    font-weight: 750;
+
+    line-height: 1.4;
+}
+
+/* =====================================
+   9. ҚАЛДЫҚ ТҮРЛЕРІНЕ АРНАЛҒАН
+      ТҮРЛІ ТҮСТІ РАМКАЛАР
+===================================== */
+
+.info-card {
+    padding: 12px 15px;
+    margin-bottom: 11px;
+
+    background: #edf8ef;
+
+    border: 1px solid #c9e5cf;
+    border-left: 5px solid #168b58;
+
+    border-radius: 11px;
+}
+
+.info-card h3 {
+    margin: 0 0 6px;
+
+    color: var(--green);
+
+    font-size: calc(21 * var(--unit));
+}
+
+.info-card p {
+    margin: 0;
+
+    font-size: calc(19 * var(--unit));
+
+    line-height: 1.45;
+}
+
+.info-card.blue-card {
+    background: #eef6ff;
+    border-color: #cbdff2;
+    border-left-color: #1565c0;
+}
+
+.blue-card h3 {
+    color: var(--blue);
+}
+
+.info-card.red-card {
+    background: #fff0ee;
+    border-color: #efceca;
+    border-left-color: #c62828;
+}
+
+.red-card h3 {
+    color: var(--red);
+}
+
+/* =====================================
+   10. ОҢ ЖАҚТАҒЫ ФОТО
+===================================== */
+
+.photo-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 350px;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    background: #c6dfce;
+
+    border: 5px solid white;
+    border-radius: 22px;
+
+    box-shadow: 0 10px 30px #103e2c25;
+}
+
+.photo-area {
+    position: relative;
+
+    flex: 1;
+
+    min-height: 280px;
+
+    overflow: hidden;
+
+    background: #bbd9c8;
+}
+
+.photo-blur {
+    position: absolute;
+
+    inset: -20px;
+
+    background-position: center;
+    background-size: cover;
+
+    filter: blur(18px);
+
+    opacity: .65;
+}
+
+.photo-area img {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    z-index: 2;
+}
+
+.photo-caption {
+    padding: 15px 17px;
+
+    background: linear-gradient(
+        120deg,
+        #0b5334,
+        #16834c
+    );
+
+    color: white;
+
+    font-size: calc(17 * var(--unit));
+    font-weight: 750;
+
+    line-height: 1.35;
+}
+
+.photo-credit {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #d2efda;
+
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.photo-credit a {
+    color: inherit;
+}
+
+.photo-status {
+    position: absolute;
+
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding: 20px;
+
+    color: var(--dark);
+
+    font-size: 17px;
+    font-weight: 650;
+
+    text-align: center;
+
+    z-index: 3;
+}
+
+/* =====================================
+   11. ҚАЙТА ӨҢДЕУ СЫЗБАСЫ
+===================================== */
+
+.process {
+    padding: 15px;
+
+    background: #edf7ef;
+
+    border-top: 1px solid #c8dfce;
+}
+
+.process-title {
+    margin-bottom: 12px;
+
+    text-align: center;
+
+    color: var(--dark);
+
+    font-size: calc(17 * var(--unit));
+    font-weight: 800;
+}
+
+.process-flow {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 7px;
+}
+
+.process-step {
+    padding: 10px;
+
+    background: white;
+
+    border: 1px solid #c3dfca;
+    border-radius: 9px;
+
+    text-align: center;
+
+    color: #14583a;
+
+    font-size: calc(15 * var(--unit));
+    font-weight: 750;
+}
+
+.process-arrow {
+    text-align: center;
+
+    color: var(--green);
+
+    font-size: 20px;
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+/* =====================================
+   12. БИОЛОГИЯЛЫҚ СЫЗБА
+===================================== */
+
+.biology {
+    padding: 15px;
+
+    background: #f0f8ed;
+
+    border-top: 1px solid #c8dfce;
+}
+
+.biology svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+.biology-caption {
+    margin-top: 8px;
+
+    text-align: center;
+
+    color: #12613d;
+
+    font-size: calc(15 * var(--unit));
+    font-weight: 700;
+}
+
+/* =====================================
+   13. КІШІ МАСШТАБ
+
+   Фото мәтіннің астына түседі.
+===================================== */
+
+#slide.stacked {
+    padding: 23px;
+}
+
+#slide.stacked .columns {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+}
+
+#slide.stacked .photo-card {
+    min-height: 0;
+}
+
+#slide.stacked .photo-area {
+    flex: none;
+
+    min-height: 0;
+
+    aspect-ratio: 16 / 10;
+}
+
+/* =====================================
+   14. ҚОРЫТЫНДЫ
+===================================== */
+
+.eco-tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 17px;
+}
+
+.eco-tags span {
+    padding: 9px 12px;
+
+    background: #e3f3e6;
+    color: #12613d;
+
+    border: 1px solid #bfdec8;
+    border-radius: 9px;
+
+    font-size: calc(16 * var(--unit));
+    font-weight: 750;
+}
+
+.thanks-title {
+    margin: 22px 0 0;
+
+    color: var(--green);
+
+    font-size: calc(35 * var(--unit));
+
+    line-height: 1.2;
+}
+
+/* =====================================
+   15. СЛАЙДТЫҢ ТӨМЕНГІ РАМКАСЫ
+===================================== */
+
+.slide-footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 10px 13px;
+
+    margin-top: 13px;
+
+    background: #fffffff5;
+    color: var(--dark);
+
+    border-radius: 10px;
+
+    font-size: calc(12 * var(--unit));
+    font-weight: 800;
+
+    letter-spacing: .5px;
+}
+
+/* =====================================
+   16. ОҢ ЖАҚТАҒЫ КӨРСЕТКІЛЕР
+===================================== */
+
+.arrows {
+    position: fixed;
+
+    top: 0;
+    right: 0;
+    bottom: var(--bottom);
+
+    width: var(--arrows);
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 13px;
+
+    background: #d9e8df;
+
+    z-index: 200;
+}
+
+.arrow {
+    display: grid;
+    place-items: center;
+
+    width: 55px;
+    height: 55px;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #0d5a39,
+        #229657
+    );
+
+    border: 1px solid #ffffff80;
+    border-radius: 17px;
+
+    font-size: 31px;
+
+    box-shadow: 0 6px 18px #103e2c25;
+}
+
+.arrow:hover:not(:disabled) {
+    transform: scale(1.08);
+
+    background: #087b46;
+}
+
+/* =====================================
+   17. ТӨМЕНГІ ПАНЕЛЬ
+===================================== */
+
+.bottom {
+    position: fixed;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: var(--bottom);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    padding: 8px 18px;
+
+    background: linear-gradient(
+        110deg,
+        #103e2c,
+        #176d44
+    );
+
+    color: white;
+
+    z-index: 400;
+}
+
+.bottom-group {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+}
+
+.bottom button {
+    padding: 10px 13px;
+
+    background: #ffffff20;
+    color: white;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bottom button:hover {
+    background: #ffffff35;
+}
+
+#timer {
+    color: #d9ffc4;
+
+    font-size: 26px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+}
+
+#timer.warning {
+    color: #ffda82;
+}
+
+#timer.finished {
+    color: #ff9797;
+}
+
+#clock,
+#pageNumber {
+    font-size: 17px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+    position: fixed;
+
+    left: 0;
+    right: 0;
+    bottom: var(--bottom);
+
+    height: 4px;
+
+    background: #b7d8bd;
+
+    z-index: 401;
+}
+
+#progress {
+    height: 100%;
+
+    background: #62c679;
+
+    transition: width .25s;
+}
+
+/* =====================================
+   18. МӘТІН АНИМАЦИЯСЫ
+===================================== */
+
+.reveal {
+    animation: reveal .5s ease both;
+}
+
+.reading-text p {
+    animation: reveal .6s ease both;
+}
+
+.reading-text p:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.reading-text p:nth-child(3) {
+    animation-delay: .24s;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   19. ДЕРЕККӨЗДЕР ТЕРЕЗЕСІ
+===================================== */
+
+dialog {
+    width: min(690px, 92vw);
+    max-height: 80vh;
+
+    padding: 25px;
+
+    overflow: auto;
+
+    background: #fafffa;
+    color: var(--dark);
+
+    border: 1px solid #bddbc5;
+    border-radius: 20px;
+
+    box-shadow: 0 20px 60px #0003;
+}
+
+dialog::backdrop {
+    background: #103e2c99;
+}
+
+dialog a {
+    color: var(--blue);
+}
+
+dialog p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.close-dialog {
+    float: right;
+
+    padding: 8px 13px;
+
+    background: #e0f1e4;
+    color: var(--dark);
+
+    border-radius: 9px;
+
+    font-size: 23px;
+}
+
+/* =====================================
+   20. ТЕЛЕФОН НҰСҚАСЫ
+===================================== */
+
+@media(max-width: 760px) {
+
+    :root {
+        --bottom: 100px;
+        --arrows: 47px;
+    }
+
+    .sidebar {
+        width: min(245px, 85vw);
+    }
+
+    .workspace {
+        left: 0;
+    }
+
+    #slide,
+    #slide.stacked {
+        padding: 15px;
+    }
+
+    body.menu-hidden #slide {
+        padding-top: 58px;
+    }
+
+    body.menu-hidden .top-label {
+        margin-left: 0;
+    }
+
+    .text-card {
+        padding: 16px;
+    }
+
+    .slide-heading {
+        padding: 13px;
+    }
+
+    .columns {
+        gap: 15px;
+    }
+
+    #openMenu {
+        width: 38px;
+        height: 38px;
+    }
+
+    .arrow {
+        width: 37px;
+        height: 44px;
+
+        font-size: 25px;
+        border-radius: 11px;
+    }
+
+    .bottom {
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        padding: 8px;
+    }
+
+    .bottom-group {
+        gap: 6px;
+    }
+
+    .bottom button {
+        padding: 8px 10px;
+
+        font-size: 12px;
+    }
+
+    .desktop-label {
+        display: none;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================
+     СОЛ ЖАҚ МӘЗІР
+====================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <small>КОНФЕРЕНЦИЯ • 2026</small>
+
+        <h2>GREEN PRINT</h2>
+
+        <p>
+            Полиграфиялық өндіріс қалдықтарын
+            қайта пайдалану
+        </p>
+
+    </div>
+
+    <div class="menu-label">
+        ПРЕЗЕНТАЦИЯ
+    </div>
+
+    <nav id="navigation"></nav>
+
+    <div class="menu-label">
+        ЭКРАН МАСШТАБЫ
+    </div>
+
+    <div class="tools">
+
+        <button class="tool"
+                onclick="changeZoom(-25)">
+            −
+        </button>
+
+        <button class="tool"
+                onclick="changeZoom(25)">
+            +
+        </button>
+
+    </div>
+
+    <div id="zoomValue">100%</div>
+
+    <input type="range"
+           id="zoomSlider"
+           min="25"
+           max="300"
+           step="25"
+           value="100"
+           aria-label="Экран масштабы">
+
+    <div class="tools">
+
+        <button class="tool"
+                onclick="setZoom(100)">
+            100%
+        </button>
+
+        <button class="tool"
+                onclick="fullScreen()">
+            ⛶ Экран
+        </button>
+
+        <button class="tool wide"
+                onclick="openSources()">
+            Дереккөздер
+        </button>
+
+        <button class="tool wide"
+                onclick="choosePhoto(false)">
+            Фотосуретті ауыстыру
+        </button>
+
+        <button class="tool wide"
+                onclick="choosePhoto(true)">
+            Фонды ауыстыру
+        </button>
+
+        <button class="tool wide"
+                onclick="toggleMenu()">
+            ☰ Мәзірді жасыру
+        </button>
+
+    </div>
+
+</aside>
+
+<button id="openMenu"
+        onclick="toggleMenu()"
+        aria-label="Мәзірді ашу">
+    ☰
+</button>
+
+<input type="file"
+       id="photoInput"
+       accept="image/*"
+       hidden>
+
+<!-- =====================================
+     ПРЕЗЕНТАЦИЯ
+====================================== -->
+
+<main class="workspace" id="workspace">
+
+    <div id="canvas">
+
+        <div id="stage">
+
+            <article id="slide"></article>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- =====================================
+     ОҢ ЖАҚТАҒЫ ЕКІ КӨРСЕТКІ
+====================================== -->
+
+<div class="arrows">
+
+    <button class="arrow"
+            id="prevButton"
+            onclick="showSlide(currentSlide - 1)"
+            aria-label="Алдыңғы бет"
+            title="Алдыңғы бет">
+        ←
+    </button>
+
+    <button class="arrow"
+            id="nextButton"
+            onclick="showSlide(currentSlide + 1)"
+            aria-label="Келесі бет"
+            title="Келесі бет">
+        →
+    </button>
+
+</div>
+
+<div class="progress-track">
+    <div id="progress"></div>
+</div>
+
+<!-- =====================================
+     ТӨМЕНГІ ПАНЕЛЬ
+====================================== -->
+
+<footer class="bottom">
+
+    <div class="bottom-group">
+
+        <span class="desktop-label">
+            GREEN PRINT
+        </span>
+
+        <span id="pageNumber">01 / 08</span>
+
+    </div>
+
+    <div class="bottom-group">
+
+        <span id="timer">05:00</span>
+
+        <button id="startButton"
+                onclick="toggleTimer()">
+            Бастау
+        </button>
+
+        <button onclick="resetTimer()"
+                aria-label="Таймерді жаңарту">
+            ↻
+        </button>
+
+    </div>
+
+    <div class="bottom-group">
+
+        <span>Алматы</span>
+
+        <span id="clock">00:00:00</span>
+
+    </div>
+
+</footer>
+
+<!-- =====================================
+     ДЕРЕККӨЗДЕР
+====================================== -->
+
+<dialog id="sourcesDialog">
+
+    <button class="close-dialog"
+            onclick="document.getElementById('sourcesDialog').close()"
+            aria-label="Жабу">
+        ×
+    </button>
+
+    <h2>Пайдаланылған дереккөздер</h2>
+
+    <p>
+
+        <a href="https://www.epa.gov/hwgenerators/typical-wastes-generated-industry-sectors"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            EPA — өндірістік қалдықтардың түрлері
+            және экологиялық қауіпсіздік.
+
+        </a>
+
+    </p>
+
+    <p>
+
+        <a href="https://www.epa.gov/recycle/composting-home"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            EPA — органикалық материалдарды
+            компосттау негіздері.
+
+        </a>
+
+    </p>
+
+    <p>
+
+        <a href="https://www.eupia.org/key-topics/recycling/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            EuPIA — баспа бояулары және
+            материалдарды қайта өңдеу.
+
+        </a>
+
+    </p>
+
+    <p>
+
+        <a href="https://www.mdpi.com/2071-1050/14/1/335"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Sustainability — баспа технологияларының
+            қағазды қайта өңдеу тиімділігіне әсері.
+
+        </a>
+
+    </p>
+
+    <p>
+
+        <a href="https://sdgs.un.org/goals/goal12"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            БҰҰ — жауапты тұтыну және өндіріс.
+
+        </a>
+
+    </p>
+
+    <hr>
+
+    <h3>Фотосуреттердің дереккөздері</h3>
+
+    <div id="photoSources"></div>
+
+</dialog>
+
+<script>
+
+/* =====================================
+   21. ФОТОСУРЕТТЕР
+===================================== */
+
+function pexels(id, width = 1200) {
+
+    return "https://images.pexels.com/photos/"
+        + id
+        + "/pexels-photo-"
+        + id
+        + ".jpeg?auto=compress&cs=tinysrgb&w="
+        + width;
+
+}
+
+function makePhoto(id, width = 1200) {
+
+    return {
+
+        url: pexels(id, width),
+
+        source:
+            "https://www.pexels.com/photo/"
+            + id + "/"
+
+    };
+
+}
+
+/* НЕГІЗГІ ПОЛИГРАФИЯЛЫҚ ФОН */
+
+const backgroundPhotos = [
+
+    makePhoto(9550363, 1920),
+
+    makePhoto(19316522, 1920),
+
+    makePhoto(37384667, 1920)
+
+];
+
+/* ӘР БЕТКЕ ЖЕКЕ ФОТОСУРЕТ */
+
+const photos = [
+
+    /* 1. ПОЛИГРАФИЯ */
+
+    {
+        caption:
+            "Заманауи полиграфиялық өндіріс",
+
+        images: [
+            makePhoto(19316522),
+            makePhoto(9550363)
+        ]
+    },
+
+    /* 2. ҚАЛДЫҚТАР */
+
+    {
+        caption:
+            "Қағаз және картон өндірісінің қалдықтары",
+
+        images: [
+            makePhoto(9508986),
+            makePhoto(2967770)
+        ]
+    },
+
+    /* 3. БИОЛОГИЯЛЫҚ НЕГІЗДЕР */
+
+    {
+        caption:
+            "Органикалық материалдардың табиғи ыдырауы",
+
+        images: [
+            makePhoto(11924687),
+            makePhoto(22610719)
+        ]
+    },
+
+    /* 4. ҚАҒАЗДЫ ҚАЙТА ӨҢДЕУ */
+
+    {
+        caption:
+            "Қайта өңдеуге дайындалған қағаз бен картон",
+
+        images: [
+            makePhoto(2967770),
+            makePhoto(9508986)
+        ]
+    },
+
+    /* 5. БОЯУЛАР ЖӘНЕ ҚАУІПСІЗДІК */
+
+    {
+        caption:
+            "Баспа бояулары және полиграфиялық үдеріс",
+
+        images: [
+            makePhoto(6620992),
+            makePhoto(9550363)
+        ]
+    },
+
+    /* 6. БИОЛОГИЯЛЫҚ ҚАЙТА ПАЙДАЛАНУ */
+
+    {
+        caption:
+            "Қағаз негізіндегі ыдыстарда өсірілген көшеттер",
+
+        images: [
+            makePhoto(4258043),
+            makePhoto(22610719)
+        ]
+    },
+
+    /* 7. АЙНАЛМАЛЫ ЭКОНОМИКА */
+
+    {
+        caption:
+            "Қайта пайдалануға арналған картон қаптамалар",
+
+        images: [
+            makePhoto(31438304),
+            makePhoto(14557897),
+            makePhoto(6170157)
+        ]
+    },
+
+    /* 8. ЖАСЫЛ ӨНДІРІС */
+
+    {
+        caption:
+            "Қалдықтарды сұрыптау және экологиялық жауапкершілік",
+
+        images: [
+            makePhoto(9324409),
+            makePhoto(7512807)
+        ]
+    }
+
+];
+
+/* =====================================
+   22. ҚАЙТА ӨҢДЕУ ҮДЕРІСІНІҢ СЫЗБАСЫ
+===================================== */
+
+function recyclingDiagram() {
+
+    return `
+
+        <div class="process">
+
+            <div class="process-title">
+
+                Қағазды өнеркәсіптік қайта өңдеу
+
+            </div>
+
+            <div class="process-flow">
+
+                <div class="process-step">
+                    Қағаз қалдықтарын жинау
+                </div>
+
+                <div class="process-arrow">↓</div>
+
+                <div class="process-step">
+                    Сұрыптау және талшықты масса алу
+                </div>
+
+                <div class="process-arrow">↓</div>
+
+                <div class="process-step">
+                    Тазарту, қажет болса бояудан арылту
+                </div>
+
+                <div class="process-arrow">↓</div>
+
+                <div class="process-step">
+                    Жаңа қағаз және картон өнімдері
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+/* =====================================
+   23. БИОЛОГИЯЛЫҚ ЫДЫРАУ СЫЗБАСЫ
+===================================== */
+
+function biologyDiagram() {
+
+    return `
+
+        <div class="biology">
+
+            <svg viewBox="0 0 600 220"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img"
+                 aria-label="Целлюлозаның биологиялық ыдырауы">
+
+                <rect width="600"
+                      height="220"
+                      rx="14"
+                      fill="#e8f5e6"/>
+
+                <!-- ҚАҒАЗ -->
+
+                <rect x="28" y="35"
+                      width="100" height="105"
+                      rx="8"
+                      fill="#ffffff"
+                      stroke="#93bf9e"
+                      stroke-width="3"/>
+
+                <g stroke="#8fa99a"
+                   stroke-width="4"
+                   stroke-linecap="round">
+
+                    <path d="M47 60 H107"/>
+                    <path d="M47 76 H107"/>
+                    <path d="M47 92 H107"/>
+                    <path d="M47 108 H90"/>
+
+                </g>
+
+                <text x="78" y="168"
+                      text-anchor="middle"
+                      font-size="18"
+                      font-weight="bold"
+                      fill="#174b32">
+
+                    Целлюлоза
+
+                </text>
+
+                <!-- БІРІНШІ КӨРСЕТКІ -->
+
+                <path d="M145 88 H205
+                         M190 74 L205 88 L190 102"
+                      fill="none"
+                      stroke="#168b58"
+                      stroke-width="5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <!-- МИКРОАҒЗАЛАР -->
+
+                <g fill="#72b96c"
+                   stroke="#307d45"
+                   stroke-width="3">
+
+                    <ellipse cx="255" cy="65"
+                             rx="19" ry="12"
+                             transform="rotate(-30 255 65)"/>
+
+                    <ellipse cx="300" cy="100"
+                             rx="20" ry="12"
+                             transform="rotate(35 300 100)"/>
+
+                    <ellipse cx="250" cy="125"
+                             rx="17" ry="11"/>
+
+                    <circle cx="308" cy="55"
+                            r="11"/>
+
+                </g>
+
+                <text x="280" y="168"
+                      text-anchor="middle"
+                      font-size="18"
+                      font-weight="bold"
+                      fill="#174b32">
+
+                    Микроағзалар
+
+                </text>
+
+                <!-- ЕКІНШІ КӨРСЕТКІ -->
+
+                <path d="M348 88 H408
+                         M393 74 L408 88 L393 102"
+                      fill="none"
+                      stroke="#168b58"
+                      stroke-width="5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <!-- ӨСІМДІК ЖӘНЕ ТОПЫРАҚ -->
+
+                <rect x="433" y="115"
+                      width="140" height="35"
+                      rx="8"
+                      fill="#94724e"/>
+
+                <path d="M503 120 V63"
+                      fill="none"
+                      stroke="#26884b"
+                      stroke-width="6"/>
+
+                <path d="M503 91
+                         Q460 90 466 51
+                         Q504 55 503 91"
+                      fill="#64b967"/>
+
+                <path d="M503 77
+                         Q505 36 545 40
+                         Q548 77 503 77"
+                      fill="#369b56"/>
+
+                <text x="503" y="168"
+                      text-anchor="middle"
+                      font-size="18"
+                      font-weight="bold"
+                      fill="#174b32">
+
+                    Компост
+
+                </text>
+
+                <text x="300" y="202"
+                      text-anchor="middle"
+                      font-size="15"
+                      fill="#365b44">
+
+                    Жарамды органикалық материалдардың айналымы
+
+                </text>
+
+            </svg>
+
+            <div class="biology-caption">
+
+                Биологиялық ыдырауға микроағзалар
+                мен олардың ферменттері қатысады.
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+/* =====================================
+   24. ПРЕЗЕНТАЦИЯНЫҢ 8 БЕТІ
+
+   ЖАЛПЫ ҰЗАҚТЫҒЫ: 5 МИНУТ
+===================================== */
+
+const slides = [
+
+    /* =================================
+       1-БЕТ. КІРІСПЕ
+       25 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Кіріспе",
+
+        type: "cover",
+
+        label:
+            "ПРИНТМЕДИА ТЕХНОЛОГИЯЛАР КОЛЛЕДЖІ",
+
+        duration: 25,
+
+        heading: `
+
+            <span class="green">
+                Полиграфиялық өндіріс қалдықтарын
+                қайта пайдаланудың
+            </span>
+
+            биологиялық және экологиялық негіздері
+
+        `,
+
+        text: `
+
+            <p>
+
+                Қайырлы күн, құрметті конференция
+                қатысушылары!
+
+            </p>
+
+            <p>
+
+                Бүгінгі баяндамамыз полиграфиялық
+                өндірісте пайда болатын қалдықтарды
+                тиімді пайдалануға және
+                <strong class="green">
+                    қоршаған ортаны қорғауға
+                </strong>
+                арналады.
+
+            </p>
+
+            <p>
+
+                Қағаз бен картонның биологиялық
+                қасиеттерін, қалдықтарды қайта өңдеу
+                жолдарын және
+                <strong class="blue">
+                    экологиялық қауіпсіз өндірісті
+                </strong>
+                қалыптастыру мүмкіндіктерін қарастырамыз.
+
+            </p>
+
+        `,
+
+        message:
+            "1 желтоқсан 2026 жыл • Конференция"
+
+    },
+
+    /* =================================
+       2-БЕТ. ҚАЛДЫҚ ТҮРЛЕРІ
+       35 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Полиграфиялық қалдықтар",
+
+        label:
+            "01 • ӨНДІРІСТІК ҚАЛДЫҚТАР",
+
+        duration: 35,
+
+        heading: `
+
+            Полиграфиялық өндірістегі
+
+            <span class="green">
+                қалдықтардың түрлері
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                Кітап, журнал, газет және қаптама
+                жасау барысында әртүрлі өндірістік
+                қалдықтар пайда болады.
+
+            </p>
+
+            <div class="info-card">
+
+                <h3>Қағаз және картон</h3>
+
+                <p>
+
+                    Қағаз қиындылары, артық басылған
+                    парақтар, жарамсыз өнімдер және
+                    картон қалдықтары.
+
+                </p>
+
+            </div>
+
+            <div class="info-card blue-card">
+
+                <h3>Пластик және металл</h3>
+
+                <p>
+
+                    Қаптама үлдірлері, ламинация
+                    материалдары және баспа қалыптары.
+
+                </p>
+
+            </div>
+
+            <div class="info-card red-card">
+
+                <h3>Химиялық қалдықтар</h3>
+
+                <p>
+
+                    Бояу қалдықтары, пайдаланылған
+                    еріткіштер және химиялық заттармен
+                    ластанған материалдар.
+
+                </p>
+
+            </div>
+
+        `,
+
+        message: `
+
+            Әр қалдық түріне сәйкес қауіпсіз
+            жинау және өңдеу тәсілі таңдалады.
+
+        `
+
+    },
+
+    /* =================================
+       3-БЕТ. БИОЛОГИЯЛЫҚ НЕГІЗДЕР
+       40 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Биологиялық негіздері",
+
+        label:
+            "02 • ЦЕЛЛЮЛОЗА ЖӘНЕ МИКРОАҒЗАЛАР",
+
+        type: "biology",
+
+        duration: 40,
+
+        heading: `
+
+            Қағаздың
+
+            <span class="green">
+                биологиялық қасиеттері
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                Қағаздың негізгі құрамдас бөлігі —
+                <strong class="green">
+                    целлюлоза.
+                </strong>
+
+                Ол өсімдік жасушаларының қабырғасында
+                кездесетін табиғи полимер.
+
+            </p>
+
+            <p>
+
+                Табиғатта кейбір бактериялар мен
+                саңырауқұлақтар
+                <strong class="blue">
+                    целлюлаза ферменттері
+                </strong>
+                арқылы целлюлозаны ыдырата алады.
+
+            </p>
+
+            <p>
+
+                Биологиялық ыдырау жылдамдығы
+                температураға, ылғалдылыққа,
+                оттегінің мөлшеріне және
+                қағаздың құрамына байланысты.
+
+                Алайда бояулар, желімдер және
+                синтетикалық жабындар бұл үдеріске
+                әсер етуі мүмкін.
+
+            </p>
+
+        `,
+
+        message: `
+
+            Қағаз табиғи талшықтардан жасалғанымен,
+            барлық баспа өнімі бірдей
+            биологиялық ыдырай бермейді.
+
+        `
+
+    },
+
+    /* =================================
+       4-БЕТ. ҚАҒАЗДЫ ҚАЙТА ӨҢДЕУ
+       40 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Қағазды қайта өңдеу",
+
+        label:
+            "03 • ЕКІНШІЛІК ШИКІЗАТ",
+
+        type: "recycling",
+
+        duration: 40,
+
+        heading: `
+
+            Қағаз қалдықтарын
+
+            <span class="blue">
+                қайта өңдеу технологиясы
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                Полиграфиялық өндірістен шыққан
+                жарамды қағаз қалдықтары
+                <strong class="green">
+                    екіншілік шикізат
+                </strong>
+                ретінде пайдаланылады.
+
+            </p>
+
+            <p>
+
+                Арнайы кәсіпорындарда қағаз
+                сұрыпталып, талшықты массаға
+                айналдырылады және бөгде
+                қоспалардан тазартылады.
+
+            </p>
+
+            <p>
+
+                Қажет болған жағдайда баспа
+                бояуларын талшықтардан ажырату
+                үдерісі жүргізіледі.
+                Бұл үдеріс
+                <strong class="blue">
+                    деинкинг
+                </strong>
+                деп аталады.
+
+            </p>
+
+            <p>
+
+                Алынған талшықтардан жаңа қағаз,
+                картон және қаптама материалдары
+                өндіріледі.
+
+            </p>
+
+        `,
+
+        message: `
+
+            Қағаз қалдығы → Екіншілік шикізат →
+            Жаңа өнім
+
+        `
+
+    },
+
+    /* =================================
+       5-БЕТ. ЭКОЛОГИЯЛЫҚ ҚАУІПСІЗДІК
+       40 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Экологиялық қауіпсіздік",
+
+        label:
+            "04 • БОЯУЛАР ЖӘНЕ ӨНДІРІСТІК ҚАУІПСІЗДІК",
+
+        duration: 40,
+
+        heading: `
+
+            Полиграфиялық қалдықтардың
+
+            <span class="red">
+                қоршаған ортаға әсері
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                Баспа өндірісінде қолданылатын
+                кейбір бояулардың, еріткіштердің
+                және қосымша материалдардың
+                құрамында қоршаған ортаға
+                зиян келтіруі мүмкін заттар болады.
+
+            </p>
+
+            <p>
+
+                Мұндай қалдықтар дұрыс
+                басқарылмаған жағдайда
+                <strong class="red">
+                    су мен топырақтың ластануына
+                </strong>
+                әкелуі мүмкін.
+
+            </p>
+
+            <p>
+
+                Сондықтан құрамы қауіпті
+                қалдықтар бөлек жиналып,
+                арнайы мамандандырылған
+                ұйымдарға тапсырылуы тиіс.
+
+                Сонымен қатар өндірісте
+                <strong class="green">
+                    экологиялық әсері төмен
+                    материалдарды таңдау
+                </strong>
+                маңызды.
+
+            </p>
+
+        `,
+
+        message: `
+
+            Экологиялық қауіпсіздік өндірістің
+            барлық кезеңінде сақталуы қажет.
+
+        `
+
+    },
+
+    /* =================================
+       6-БЕТ. БИОЛОГИЯЛЫҚ ҚАЙТА ПАЙДАЛАНУ
+       40 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Биологиялық қайта пайдалану",
+
+        label:
+            "05 • КОМПОСТТАУ ЖӘНЕ БИОТЕХНОЛОГИЯ",
+
+        duration: 40,
+
+        heading: `
+
+            Қағаз қалдықтарын
+
+            <span class="green">
+                биологиялық пайдалану
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                Таза, химиялық заттармен
+                ластанбаған және жарамдылығы
+                анықталған кейбір қағаз бен картон
+                түрлері
+                <strong class="green">
+                    компосттауға
+                </strong>
+                пайдаланылуы мүмкін.
+
+            </p>
+
+            <p>
+
+                Компосттау барысында микроағзалар
+                органикалық материалдарды
+                ыдыратып, топырақтың қасиеттерін
+                жақсартуға арналған материалдың
+                қалыптасуына қатысады.
+
+            </p>
+
+            <p>
+
+                Қайта өңделген қағаз талшықтарынан
+                өсімдік көшеттеріне арналған ыдыстар
+                мен түрлі қаптама өнімдерін де
+                жасауға болады.
+
+            </p>
+
+            <div class="info-card red-card">
+
+                <h3>Маңызды!</h3>
+
+                <p>
+
+                    Бояумен немесе химиялық
+                    заттармен ластанған өндірістік
+                    қалдықтарды компостқа қосуға болмайды.
+
+                </p>
+
+            </div>
+
+        `,
+
+        message: `
+
+            Биологиялық пайдалану тек қауіпсіздігі
+            расталған материалдарға қолданылады.
+
+        `
+
+    },
+
+    /* =================================
+       7-БЕТ. ТҰРАҚТЫ ӨНДІРІС
+       45 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Жасыл полиграфия",
+
+        label:
+            "06 • АЙНАЛМАЛЫ ЭКОНОМИКА",
+
+        duration: 45,
+
+        heading: `
+
+            <span class="green">
+                Жасыл полиграфия
+            </span>
+
+            және тұрақты өндіріс
+
+        `,
+
+        text: `
+
+            <p>
+
+                Қазіргі полиграфиялық өндірістің
+                маңызды бағыттарының бірі —
+                <strong class="blue">
+                    айналмалы экономика.
+                </strong>
+
+                Оның мақсаты — ресурстарды ұзақ
+                пайдалану және қалдықтардың
+                түзілуін азайту.
+
+            </p>
+
+            <p>
+
+                Баспа кәсіпорындарында қағазды
+                тиімді жоспарлау, артық тиражды
+                болдырмау, қалдықтарды сұрыптау
+                және қайта өңдеуге тапсыру
+                маңызды орын алады.
+
+            </p>
+
+            <p>
+
+                Қазақстанның полиграфиялық
+                кәсіпорындары үшін осындай
+                тәсілдер табиғи ресурстарды
+                үнемдеуге, өндірістік шығындарды
+                оңтайландыруға және
+                <strong class="green">
+                    экологиялық жауапкершілікті
+                </strong>
+                арттыруға мүмкіндік береді.
+
+            </p>
+
+            <div class="eco-tags">
+
+                <span>Азайту</span>
+
+                <span>Қайта пайдалану</span>
+
+                <span>Қайта өңдеу</span>
+
+            </div>
+
+        `,
+
+        message: `
+
+            Жасыл полиграфия — тиімді экономика
+            мен экологиялық қауіпсіздіктің үйлесімі.
+
+        `
+
+    },
+
+    /* =================================
+       8-БЕТ. ҚОРЫТЫНДЫ
+       35 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Қорытынды",
+
+        label:
+            "07 • ЭКОЛОГИЯЛЫҚ ЖАУАПКЕРШІЛІК",
+
+        type: "thanks",
+
+        duration: 35,
+
+        heading: `
+
+            <span class="green">
+                Жасыл өндіріс
+            </span>
+
+            — тұрақты болашақтың негізі
+
+        `,
+
+        text: `
+
+            <p>
+
+                Қорытындылай келе, полиграфиялық
+                өндіріс қалдықтарын дұрыс басқару
+                қоршаған ортаны қорғаудың
+                маңызды бағыттарының бірі.
+
+            </p>
+
+            <p>
+
+                Қағаз бен картонды қайта өңдеу,
+                жарамды материалдарды биологиялық
+                пайдалану және қауіпті қалдықтарды
+                бөлек басқару арқылы табиғи
+                ресурстарды сақтауға үлес қосамыз.
+
+            </p>
+
+            <p>
+
+                <strong class="green">
+                    Экологиялық мәдениет
+                </strong>
+                пен заманауи технологияларды
+                үйлестіру Қазақстанның
+                тұрақты дамуына және жауапты
+                өндіріс қалыптастыруға ықпал етеді.
+
+            </p>
+
+            <div class="eco-tags">
+
+                <span>Биология</span>
+
+                <span>Экология</span>
+
+                <span>Полиграфия</span>
+
+                <span>Тұрақты даму</span>
+
+            </div>
+
+        `,
+
+        message:
+            "Назарларыңызға рақмет!"
+
+    }
+
+];
+
+/* =====================================
+   25. НЕГІЗГІ АЙНЫМАЛЫЛАР
+===================================== */
+
+const $ = id => document.getElementById(id);
+
+const slideElement = $("slide");
+const workspace = $("workspace");
+const stage = $("stage");
+const canvas = $("canvas");
+const navigation = $("navigation");
+
+let currentSlide = 0;
+
+let zoom = 100;
+
+let imageRequest = 0;
+
+let backgroundRequest = 0;
+
+const imageCache = new Map();
+
+const customPhotos = new Map();
+
+/* =====================================
+   26. ФОТОСУРЕТТЕРДІ ТЕКСЕРУ
+===================================== */
+
+function checkImage(url) {
+
+    if (imageCache.has(url)) {
+
+        return imageCache.get(url);
+
+    }
+
+    const promise = new Promise((resolve, reject) => {
+
+        const image = new Image();
+
+        image.referrerPolicy = "no-referrer";
+
+        const timeout = setTimeout(() => {
+
+            image.onload = null;
+            image.onerror = null;
+
+            reject(new Error("Фото жүктелмеді"));
+
+        }, 6000);
+
+        image.onload = () => {
+
+            clearTimeout(timeout);
+
+            if (image.naturalWidth > 0) {
+
+                resolve(url);
+
+            } else {
+
+                reject(new Error("Фото жарамсыз"));
+
+            }
+
+        };
+
+        image.onerror = () => {
+
+            clearTimeout(timeout);
+
+            reject(new Error("Фото ашылмады"));
+
+        };
+
+        image.src = url;
+
+    });
+
+    imageCache.set(url, promise);
+
+    promise.catch(() => {
+
+        imageCache.delete(url);
+
+    });
+
+    return promise;
+
+}
+
+/* Негізгі фото ашылмаса,
+   қосымша фото тексеріледі. */
+
+async function findPhoto(images) {
+
+    for (const image of images) {
+
+        try {
+
+            await checkImage(image.url);
+
+            return image;
+
+        } catch (error) {
+
+            console.warn("Фото ашылмады:", image.url);
+
+        }
+
+    }
+
+    return null;
+
+}
+
+/* =====================================
+   27. НЕГІЗГІ ФОТОФОН
+===================================== */
+
+async function loadBackground() {
+
+    const request = ++backgroundRequest;
+
+    const result = await findPhoto(backgroundPhotos);
+
+    if (request !== backgroundRequest) return;
+
+    if (result) {
+
+        document.documentElement.style.setProperty(
+
+            "--photo-bg",
+
+            `url("${result.url}")`
+
+        );
+
+    }
+
+}
+
+/* =====================================
+   28. ОҢ ЖАҚТАҒЫ ФОТО
+===================================== */
+
+async function loadSlidePhoto(index) {
+
+    const request = ++imageRequest;
+
+    const photo = photos[index];
+
+    const img = $("mainPhoto");
+
+    const blur =
+        slideElement.querySelector(".photo-blur");
+
+    const status =
+        slideElement.querySelector(".photo-status");
+
+    const source = $("currentPhotoSource");
+
+    if (!img || !blur || !status || !source) {
+
+        return;
+
+    }
+
+    status.hidden = false;
+
+    status.textContent = "Фотосурет жүктелуде...";
+
+    let result;
+
+    if (customPhotos.has(index)) {
+
+        result = {
+
+            url: customPhotos.get(index),
+
+            source: null
+
+        };
+
+    } else {
+
+        result = await findPhoto(photo.images);
+
+    }
+
+    if (request !== imageRequest) return;
+
+    if (result) {
+
+        img.src = result.url;
+
+        img.hidden = false;
+
+        blur.style.backgroundImage =
+            `url("${result.url}")`;
+
+        status.hidden = true;
+
+        if (result.source) {
+
+            source.href = result.source;
+
+            source.textContent =
+                "Фотосурет дереккөзі";
+
+        } else {
+
+            source.removeAttribute("href");
+
+            source.textContent =
+                "Компьютерден таңдалған фото";
+
+        }
+
+    } else {
+
+        img.hidden = true;
+
+        status.hidden = false;
+
+        status.innerHTML = `
+
+            <div>
+
+                <p>Фотосурет жүктелмеді.</p>
+
+                <button class="tool"
+                        onclick="loadSlidePhoto(currentSlide)">
+
+                    Қайта жүктеу
+
+                </button>
+
+                <br><br>
+
+                <button class="tool"
+                        onclick="choosePhoto(false)">
+
+                    Фото таңдау
+
+                </button>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+/* =====================================
+   29. ФОТО НЕМЕСЕ ФОНДЫ АУЫСТЫРУ
+===================================== */
+
+let chooseBackground = false;
+
+let selectedSlide = 0;
+
+function choosePhoto(isBackground) {
+
+    chooseBackground = isBackground;
+
+    selectedSlide = currentSlide;
+
+    $("photoInput").click();
+
+}
+
+$("photoInput").addEventListener("change", event => {
+
+    const file = event.target.files[0];
+
+    if (!file || !file.type.startsWith("image/")) {
+
+        return;
+
+    }
+
+    const isBackground = chooseBackground;
+
+    const index = selectedSlide;
+
+    const reader = new FileReader();
+
+    reader.onload = async () => {
+
+        const url = reader.result;
+
+        try {
+
+            await checkImage(url);
+
+        } catch {
+
+            alert("Фотосуретті ашу мүмкін болмады.");
+
+            return;
+
+        }
+
+        if (isBackground) {
+
+            backgroundRequest++;
+
+            document.documentElement.style.setProperty(
+
+                "--photo-bg",
+
+                `url("${url}")`
+
+            );
+
+        } else {
+
+            customPhotos.set(index, url);
+
+            if (currentSlide === index) {
+
+                loadSlidePhoto(index);
+
+            }
+
+        }
+
+    };
+
+    reader.readAsDataURL(file);
+
+    event.target.value = "";
+
+});
+
+/* =====================================
+   30. СЛАЙДТАРДЫ КӨРСЕТУ
+===================================== */
+
+function showSlide(index) {
+
+    if (index < 0 || index >= slides.length) {
+
+        return;
+
+    }
+
+    currentSlide = index;
+
+    const data = slides[index];
+
+    const photo = photos[index];
+
+    slideElement.className =
+        data.type || "normal";
+
+    const extra = data.type === "thanks"
+
+        ? `<h2 class="thanks-title">
+                ${data.message}
+           </h2>`
+
+        : `<div class="message">
+                ${data.message}
+           </div>`;
+
+    let diagram = "";
+
+    if (data.type === "biology") {
+
+        diagram = biologyDiagram();
+
+    }
+
+    if (data.type === "recycling") {
+
+        diagram = recyclingDiagram();
+
+    }
+
+    slideElement.innerHTML = `
+
+        <!-- БӨЛІМ АТАУЫ -->
+
+        <div class="top-label reveal">
+
+            ${data.label}
+
+        </div>
+
+        <!-- НЕГІЗГІ ТАҚЫРЫП -->
+
+        <h1 class="slide-heading reveal">
+
+            ${data.heading}
+
+        </h1>
+
+        <div class="columns">
+
+            <!-- СОЛ ЖАҚТАҒЫ МӘТІН -->
+
+            <section class="text-card reveal">
+
+                <div class="reading-text">
+
+                    ${data.text}
+
+                </div>
+
+                ${extra}
+
+            </section>
+
+            <!-- ОҢ ЖАҚТАҒЫ ФОТО -->
+
+            <figure class="photo-card reveal">
+
+                <div class="photo-area">
+
+                    <div class="photo-blur"></div>
+
+                    <img id="mainPhoto"
+                         alt="${photo.caption}"
+                         referrerpolicy="no-referrer"
+                         hidden>
+
+                    <div class="photo-status">
+
+                        Фотосурет жүктелуде...
+
+                    </div>
+
+                </div>
+
+                ${diagram}
+
+                <figcaption class="photo-caption">
+
+                    ${photo.caption}
+
+                    <span class="photo-credit">
+
+                        <a id="currentPhotoSource"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Фотосурет дереккөзі
+
+                        </a>
+
+                    </span>
+
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+        <!-- ТӨМЕНГІ АҚ РАМКА -->
+
+        <div class="slide-footer">
+
+            <span>
+
+                ЖАСЫЛ ПОЛИГРАФИЯ • ҚАЗАҚСТАН • 2026
+
+            </span>
+
+            <span>
+
+                ${index + 1} / ${slides.length}
+
+            </span>
+
+        </div>
+
+    `;
+
+    $("pageNumber").textContent =
+
+        String(index + 1).padStart(2, "0")
+
+        + " / " +
+
+        String(slides.length).padStart(2, "0");
+
+    $("prevButton").disabled =
+        index === 0;
+
+    $("nextButton").disabled =
+        index === slides.length - 1;
+
+    $("progress").style.width =
+
+        ((index + 1) / slides.length * 100) + "%";
+
+    document.querySelectorAll(".nav-button")
+        .forEach((button, i) => {
+
+            button.classList.toggle(
+
+                "active",
+
+                i === index
+
+            );
+
+            if (i === index) {
+
+                button.setAttribute(
+                    "aria-current",
+                    "page"
+                );
+
+            } else {
+
+                button.removeAttribute("aria-current");
+
+            }
+
+        });
+
+    updateZoom();
+
+    workspace.scrollTo(0, 0);
+
+    loadSlidePhoto(index);
+
+}
+
+/* =====================================
+   31. СОЛ ЖАҚ МӘЗІР
+===================================== */
+
+slides.forEach((data, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "nav-button";
+
+    button.innerHTML = `
+
+        <span class="nav-number">
+
+            ${String(index + 1).padStart(2, "0")}
+
+        </span>
+
+        <span>${data.title}</span>
+
+    `;
+
+    button.title =
+
+        data.title + " • " + data.duration + " секунд";
+
+    button.addEventListener("click", () => {
+
+        if (window.innerWidth <= 760) {
+
+            document.body.classList.add("menu-hidden");
+
+        }
+
+        showSlide(index);
+
+    });
+
+    navigation.appendChild(button);
+
+});
+
+/* =====================================
+   32. МАСШТАБ 25–300%
+
+   100% — қалыпты экран.
+   25–75% — фото мәтіннің астында.
+   125–300% — үлкейту.
+===================================== */
+
+function updateZoom() {
+
+    const availableWidth = Math.max(
+
+        100,
+
+        workspace.clientWidth
+
+    );
+
+    const availableHeight = Math.max(
+
+        100,
+
+        workspace.clientHeight
+
+    );
+
+    const mobile =
+        window.innerWidth <= 760;
+
+    const stacked =
+        zoom < 100 || mobile;
+
+    slideElement.classList.toggle(
+
+        "stacked",
+
+        stacked
+
+    );
+
+    const naturalWidth = stacked
+
+        ? (
+
+            mobile
+
+                ? availableWidth
+
+                : Math.min(900, availableWidth)
+
+          )
+
+        : availableWidth;
+
+    slideElement.style.width =
+
+        naturalWidth + "px";
+
+    slideElement.style.minHeight =
+
+        stacked ? "0px" : availableHeight + "px";
+
+    const unit = mobile
+
+        ? .78
+
+        : Math.max(
+
+            .7,
+
+            Math.min(1.3, naturalWidth / 1050)
+
+        );
+
+    slideElement.style.setProperty(
+
+        "--unit",
+
+        unit + "px"
+
+    );
+
+    const naturalHeight =
+
+        slideElement.offsetHeight;
+
+    const scale = zoom / 100;
+
+    const width =
+
+        Math.ceil(naturalWidth * scale);
+
+    const height =
+
+        Math.ceil(naturalHeight * scale);
+
+    slideElement.style.transform =
+
+        `scale(${scale})`;
+
+    stage.style.width = width + "px";
+
+    stage.style.height = height + "px";
+
+    canvas.style.width =
+
+        Math.max(width, availableWidth) + "px";
+
+    canvas.style.height =
+
+        Math.max(height, availableHeight) + "px";
+
+    $("zoomValue").textContent = zoom + "%";
+
+    $("zoomSlider").value = zoom;
+
+}
+
+function setZoom(value) {
+
+    zoom = Math.max(
+
+        25,
+
+        Math.min(300, Number(value))
+
+    );
+
+    updateZoom();
+
+    workspace.scrollTo(0, 0);
+
+}
+
+function changeZoom(amount) {
+
+    setZoom(zoom + amount);
+
+}
+
+$("zoomSlider").addEventListener("input", event => {
+
+    setZoom(event.target.value);
+
+});
+
+window.addEventListener(
+
+    "resize",
+
+    updateZoom
+
+);
+
+if ("ResizeObserver" in window) {
+
+    const observer = new ResizeObserver(() => {
+
+        updateZoom();
+
+    });
+
+    observer.observe(workspace);
+
+}
+
+if (document.fonts) {
+
+    document.fonts.ready.then(updateZoom);
+
+}
+
+/* =====================================
+   33. МӘЗІРДІ АШУ ЖӘНЕ ЖАСЫРУ
+===================================== */
+
+function toggleMenu() {
+
+    document.body.classList.toggle(
+
+        "menu-hidden"
+
+    );
+
+    requestAnimationFrame(updateZoom);
+
+}
+
+/* =====================================
+   34. ТОЛЫҚ ЭКРАН
+===================================== */
+
+async function fullScreen() {
+
+    try {
+
+        if (!document.fullscreenElement) {
+
+            if (document.documentElement.requestFullscreen) {
+
+                await document.documentElement.requestFullscreen();
+
+            } else {
+
+                alert("Толық экран үшін F11 басыңыз.");
+
+            }
+
+        } else {
+
+            await document.exitFullscreen();
+
+        }
+
+    } catch (error) {
+
+        alert("Толық экран үшін F11 басыңыз.");
+
+    }
+
+    updateZoom();
+
+}
+
+document.addEventListener(
+
+    "fullscreenchange",
+
+    updateZoom
+
+);
+
+/* =====================================
+   35. БЕС МИНУТТЫҚ ТАЙМЕР
+===================================== */
+
+let remaining = 300000;
+
+let deadline = 0;
+
+let timerInterval = null;
+
+function updateTimer() {
+
+    if (timerInterval !== null) {
+
+        remaining = Math.max(
+
+            0,
+
+            deadline - Date.now()
+
+        );
+
+    }
+
+    const seconds =
+
+        Math.ceil(remaining / 1000);
+
+    const minutes =
+
+        Math.floor(seconds / 60);
+
+    const rest = seconds % 60;
+
+    $("timer").textContent =
+
+        String(minutes).padStart(2, "0")
+
+        + ":" +
+
+        String(rest).padStart(2, "0");
+
+    $("timer").classList.toggle(
+
+        "warning",
+
+        seconds <= 60 && seconds > 0
+
+    );
+
+    $("timer").classList.toggle(
+
+        "finished",
+
+        seconds === 0
+
+    );
+
+    if (seconds === 0) {
+
+        clearInterval(timerInterval);
+
+        timerInterval = null;
+
+        $("startButton").textContent = "Аяқталды";
+
+    }
+
+}
+
+function toggleTimer() {
+
+    if (timerInterval !== null) {
+
+        remaining = Math.max(
+
+            0,
+
+            deadline - Date.now()
+
+        );
+
+        clearInterval(timerInterval);
+
+        timerInterval = null;
+
+        $("startButton").textContent = "Жалғастыру";
+
+    } else {
+
+        if (remaining <= 0) {
+
+            remaining = 300000;
+
+        }
+
+        deadline = Date.now() + remaining;
+
+        timerInterval = setInterval(
+
+            updateTimer,
+
+            200
+
+        );
+
+        $("startButton").textContent = "Тоқтату";
+
+    }
+
+    updateTimer();
+
+}
+
+function resetTimer() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    remaining = 300000;
+
+    $("startButton").textContent = "Бастау";
+
+    updateTimer();
+
+}
+
+/* =====================================
+   36. АЛМАТЫ УАҚЫТЫ
+===================================== */
+
+const clockFormatter = new Intl.DateTimeFormat(
+
+    "kk-KZ",
+
+    {
+
+        timeZone: "Etc/GMT-5",
+
+        hour: "2-digit",
+
+        minute: "2-digit",
+
+        second: "2-digit",
+
+        hourCycle: "h23"
+
+    }
+
+);
+
+function updateClock() {
+
+    $("clock").textContent =
+
+        clockFormatter.format(new Date());
+
+}
+
+setInterval(updateClock, 1000);
+
+/* =====================================
+   37. ФОТО ДЕРЕККӨЗДЕРІ
+===================================== */
+
+const photoSources = $("photoSources");
+
+function addPhotoSources(title, images) {
+
+    const paragraph = document.createElement("p");
+
+    paragraph.textContent = title + ": ";
+
+    images.forEach((image, index) => {
+
+        if (index > 0) {
+
+            paragraph.append(" • ");
+
+        }
+
+        const link = document.createElement("a");
+
+        link.href = image.source;
+
+        link.target = "_blank";
+
+        link.rel = "noopener noreferrer";
+
+        link.textContent =
+
+            "Фото " + (index + 1);
+
+        paragraph.appendChild(link);
+
+    });
+
+    photoSources.appendChild(paragraph);
+
+}
+
+addPhotoSources(
+
+    "Полиграфиялық өндірістің негізгі фотофоны",
+
+    backgroundPhotos
+
+);
+
+photos.forEach(photo => {
+
+    addPhotoSources(
+
+        photo.caption,
+
+        photo.images
+
+    );
+
+});
+
+function openSources() {
+
+    $("sourcesDialog").showModal();
+
+}
+
+/* =====================================
+   38. ПЕРНЕТАҚТАМЕН БАСҚАРУ
+===================================== */
+
+document.addEventListener("keydown", event => {
+
+    if (
+
+        event.ctrlKey ||
+
+        event.altKey ||
+
+        event.metaKey
+
+    ) return;
+
+    if ($("sourcesDialog").open) return;
+
+    if (event.target.closest("input, textarea")) {
+
+        return;
+
+    }
+
+    switch (event.key) {
+
+        case "ArrowRight":
+
+        case "PageDown":
+
+            event.preventDefault();
+
+            showSlide(currentSlide + 1);
+
+            break;
+
+        case "ArrowLeft":
+
+        case "PageUp":
+
+            event.preventDefault();
+
+            showSlide(currentSlide - 1);
+
+            break;
+
+        case "+":
+
+            changeZoom(25);
+
+            break;
+
+        case "-":
+
+            changeZoom(-25);
+
+            break;
+
+        case "Home":
+
+            event.preventDefault();
+
+            showSlide(0);
+
+            break;
+
+        case "End":
+
+            event.preventDefault();
+
+            showSlide(slides.length - 1);
+
+            break;
+
+        case " ":
+
+            if (event.target.closest("button, a")) {
+
+                return;
+
+            }
+
+            event.preventDefault();
+
+            showSlide(currentSlide + 1);
+
+            break;
+
+    }
+
+});
+
+/* =====================================
+   39. ФОТОЛАРДЫ АЛДЫН АЛА ЖҮКТЕУ
+===================================== */
+
+function preloadPhotos() {
+
+    photos.forEach(photo => {
+
+        findPhoto(photo.images);
+
+    });
+
+}
+
+/* =====================================
+   40. САЙТТЫ ІСКЕ ҚОСУ
+===================================== */
+
+if (window.innerWidth <= 760) {
+
+    document.body.classList.add("menu-hidden");
+
+}
+
+showSlide(0);
+
+loadBackground();
+
+updateTimer();
+
+updateClock();
+
+setTimeout(preloadPhotos, 300);
+
+</script>
+
+</body>
+</html>

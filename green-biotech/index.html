@@ -1,0 +1,3170 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+
+<title>Жасыл биотехнология – Қазақстанның тұрақты дамуының негізі</title>
+
+<style>
+
+/* =====================================
+   1. НЕГІЗГІ ДИЗАЙН
+===================================== */
+
+:root {
+    --green: #087b46;
+    --dark: #103e2c;
+    --blue: #1565c0;
+    --red: #c62828;
+    --gold: #a87512;
+    --purple: #7042b5;
+
+    --menu-width: 250px;
+    --bottom-height: 62px;
+    --arrow-width: 76px;
+
+    --photo-bg: url("https://images.pexels.com/photos/5230905/pexels-photo-5230905.jpeg?auto=compress&cs=tinysrgb&w=1920");
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #243e33;
+    background: #d9e8df;
+    overflow: hidden;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: .2s ease;
+}
+
+button:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: 3px solid #d8b654;
+    outline-offset: 2px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.green {
+    color: var(--green);
+    font-weight: 800;
+}
+
+.blue {
+    color: var(--blue);
+    font-weight: 800;
+}
+
+.red {
+    color: var(--red);
+    font-weight: 800;
+}
+
+.gold {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.purple {
+    color: var(--purple);
+    font-weight: 800;
+}
+
+/* =====================================
+   2. СОЛ ЖАҚ МӘЗІР
+===================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: var(--bottom-height);
+
+    width: var(--menu-width);
+    padding: 17px 13px;
+
+    background: #f6f9f7;
+    border-right: 1px solid #c5dfcc;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #96bca3 transparent;
+
+    z-index: 100;
+}
+
+.logo {
+    padding: 20px 15px;
+
+    background: linear-gradient(
+        135deg,
+        #104b32,
+        #199858
+    );
+
+    color: white;
+    border-radius: 18px;
+}
+
+.logo small {
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.logo h2 {
+    font-size: 21px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.logo p {
+    margin: 0;
+    color: #d5f5de;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.menu-label {
+    margin: 24px 7px 12px;
+
+    color: #648574;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.nav-button {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+    padding: 11px 9px;
+    margin-bottom: 6px;
+
+    background: transparent;
+    color: var(--dark);
+
+    text-align: left;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    border-radius: 12px;
+}
+
+.nav-number {
+    display: grid;
+    place-items: center;
+
+    min-width: 32px;
+    height: 32px;
+
+    background: #dff0e3;
+    color: var(--green);
+
+    border-radius: 9px;
+}
+
+.nav-button:hover {
+    background: #e1f2e6;
+}
+
+.nav-button.active {
+    color: white;
+
+    background: linear-gradient(
+        120deg,
+        #087b46,
+        #239858
+    );
+}
+
+.nav-button.active .nav-number {
+    color: white;
+    background: #ffffff30;
+}
+
+/* =====================================
+   3. МӘЗІР БАТЫРМАЛАРЫ
+===================================== */
+
+.tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.tool {
+    padding: 12px 8px;
+
+    color: var(--dark);
+    background: #e0f1e5;
+
+    border: 1px solid #c1dfc9;
+    border-radius: 11px;
+
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.tool:hover {
+    background: var(--green);
+    color: white;
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+#zoomValue {
+    padding: 13px;
+
+    text-align: center;
+
+    color: var(--green);
+
+    font-size: 23px;
+    font-weight: 800;
+}
+
+#zoomSlider {
+    width: 100%;
+    margin: 0 0 14px;
+
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+#openMenu {
+    position: fixed;
+
+    top: 10px;
+    left: 10px;
+
+    width: 44px;
+    height: 44px;
+
+    display: none;
+
+    color: white;
+    background: #104b33;
+
+    border-radius: 12px;
+
+    font-size: 23px;
+
+    box-shadow: 0 5px 15px #0003;
+
+    z-index: 300;
+}
+
+body.menu-hidden .sidebar {
+    display: none;
+}
+
+body.menu-hidden #openMenu {
+    display: block;
+}
+
+body.menu-hidden .workspace {
+    left: 0;
+}
+
+/* =====================================
+   4. ПРЕЗЕНТАЦИЯ ЭКРАНЫ
+
+   Сыртқы қайталанатын фотофон жоқ.
+===================================== */
+
+.workspace {
+    position: fixed;
+
+    top: 0;
+    left: var(--menu-width);
+    right: var(--arrow-width);
+    bottom: var(--bottom-height);
+
+    overflow: auto;
+
+    background: #d9e8df;
+
+    scrollbar-width: thin;
+    scrollbar-color: #8fb69b transparent;
+    scrollbar-gutter: stable;
+}
+
+#canvas {
+    display: grid;
+    place-items: center;
+}
+
+#stage {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 24px;
+}
+
+/* =====================================
+   5. БИОТЕХНОЛОГИЯҒА АРНАЛҒАН ФОН
+
+   Фото тек презентация ішінде.
+===================================== */
+
+#slide {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    padding: 25px 32px 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #b7ddbd;
+    background-image: var(--photo-bg);
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    border-radius: 24px;
+
+    transform-origin: top left;
+
+    --unit: 1px;
+}
+
+/* =====================================
+   6. КОЛЛЕДЖ АТАУЫ
+===================================== */
+
+.top-label {
+    align-self: flex-start;
+
+    padding: 9px 14px;
+    margin-bottom: 13px;
+
+    color: var(--dark);
+    background: #fffffff5;
+
+    border-radius: 9px;
+
+    font-size: calc(13 * var(--unit));
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+/* =====================================
+   7. ҮЛКЕН ТАҚЫРЫП
+===================================== */
+
+.slide-heading {
+    width: 100%;
+
+    margin: 0 0 17px;
+    padding: 15px 18px;
+
+    background: #fffffff7;
+    color: var(--dark);
+
+    font-size: calc(39 * var(--unit));
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    border-radius: 15px;
+
+    box-shadow: 0 5px 18px #103e2c15;
+}
+
+/* =====================================
+   8. МӘТІН СОЛ ЖАҚТА
+   ФОТО ОҢ ЖАҚТА
+===================================== */
+
+.columns {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.13fr)
+        minmax(0, 1fr);
+
+    gap: 21px;
+
+    flex: 1;
+
+    align-items: stretch;
+}
+
+.text-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: 23px;
+
+    background: rgba(255,255,255,.97);
+
+    border-top: 5px solid #168b58;
+    border-radius: 21px;
+
+    box-shadow: 0 10px 25px #103e2c20;
+}
+
+.reading-text {
+    font-size: calc(23 * var(--unit));
+
+    line-height: 1.53;
+    font-weight: 500;
+
+    overflow-wrap: break-word;
+}
+
+.reading-text p {
+    margin: 0 0 17px;
+}
+
+.reading-text p:last-child {
+    margin-bottom: 0;
+}
+
+.message {
+    padding: 14px 15px;
+
+    margin-top: 16px;
+
+    background: linear-gradient(
+        110deg,
+        #dff2e3,
+        #edf6db
+    );
+
+    border-left: 6px solid #087b46;
+    border-radius: 10px;
+
+    color: var(--dark);
+
+    font-size: calc(18 * var(--unit));
+    font-weight: 750;
+
+    line-height: 1.4;
+}
+
+/* =====================================
+   9. ҒЫЛЫМИ МЫСАЛДАР
+===================================== */
+
+.example {
+    margin-top: 15px;
+
+    padding: 15px;
+
+    background: #edf6ff;
+
+    border: 1px solid #c6dff4;
+    border-left: 5px solid #1565c0;
+
+    border-radius: 12px;
+
+    font-size: calc(19 * var(--unit));
+    line-height: 1.45;
+}
+
+.example strong {
+    color: var(--blue);
+}
+
+.example a {
+    color: var(--blue);
+}
+
+/* =====================================
+   10. ОҢ ЖАҚ ФОТОСУРЕТІ
+===================================== */
+
+.photo-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 350px;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    background: #c6dfce;
+
+    border: 5px solid white;
+    border-radius: 22px;
+
+    box-shadow: 0 10px 30px #103e2c25;
+}
+
+.photo-area {
+    position: relative;
+
+    flex: 1;
+    min-height: 280px;
+
+    overflow: hidden;
+
+    background: #bbd9c8;
+}
+
+.photo-blur {
+    position: absolute;
+    inset: -20px;
+
+    background-position: center;
+    background-size: cover;
+
+    filter: blur(18px);
+    opacity: .65;
+}
+
+.photo-area img {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    z-index: 2;
+}
+
+.photo-caption {
+    padding: 15px 17px;
+
+    background: linear-gradient(
+        120deg,
+        #0b5334,
+        #16834c
+    );
+
+    color: white;
+
+    font-size: calc(17 * var(--unit));
+    font-weight: 750;
+
+    line-height: 1.35;
+}
+
+.photo-credit {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #d2efda;
+
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.photo-credit a {
+    color: inherit;
+}
+
+.photo-status {
+    position: absolute;
+
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding: 20px;
+
+    text-align: center;
+
+    color: var(--dark);
+
+    font-size: 17px;
+    font-weight: 650;
+
+    z-index: 3;
+}
+
+/* =====================================
+   11. КІШІ МАСШТАБ
+
+   Мәтін жоғарыда,
+   фотосурет астында.
+===================================== */
+
+#slide.stacked {
+    padding: 23px;
+}
+
+#slide.stacked .columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+#slide.stacked .photo-card {
+    min-height: 0;
+}
+
+#slide.stacked .photo-area {
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+}
+
+/* =====================================
+   12. ТҰРАҚТЫ ДАМУ БАҒЫТТАРЫ
+===================================== */
+
+.eco-tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 17px;
+}
+
+.eco-tags span {
+    padding: 9px 13px;
+
+    background: #e3f3e6;
+    color: #12613d;
+
+    border: 1px solid #bfdec8;
+    border-radius: 9px;
+
+    font-size: calc(16 * var(--unit));
+
+    font-weight: 750;
+}
+
+/* =====================================
+   13. ҚОРЫТЫНДЫ
+===================================== */
+
+.thanks-title {
+    margin: 22px 0 0;
+
+    color: var(--green);
+
+    font-size: calc(35 * var(--unit));
+
+    line-height: 1.2;
+}
+
+/* =====================================
+   14. СЛАЙДТЫҢ ТӨМЕНГІ РАМКАСЫ
+===================================== */
+
+.slide-footer {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 10px 13px;
+    margin-top: 13px;
+
+    background: #fffffff5;
+    color: var(--dark);
+
+    border-radius: 10px;
+
+    font-size: calc(12 * var(--unit));
+    font-weight: 800;
+
+    letter-spacing: .5px;
+}
+
+/* =====================================
+   15. ОҢ ЖАҚТАҒЫ ЕКІ КӨРСЕТКІ
+===================================== */
+
+.arrows {
+    position: fixed;
+
+    top: 0;
+    right: 0;
+    bottom: var(--bottom-height);
+
+    width: var(--arrow-width);
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 13px;
+
+    background: #d9e8df;
+
+    z-index: 200;
+}
+
+.arrow {
+    display: grid;
+    place-items: center;
+
+    width: 55px;
+    height: 55px;
+
+    background: linear-gradient(
+        135deg,
+        #0d5a39,
+        #229657
+    );
+
+    color: white;
+
+    border: 1px solid #ffffff80;
+    border-radius: 17px;
+
+    font-size: 31px;
+
+    box-shadow: 0 6px 18px #103e2c25;
+}
+
+.arrow:hover:not(:disabled) {
+    transform: scale(1.08);
+    background: #087b46;
+}
+
+/* =====================================
+   16. ТӨМЕНГІ ПАНЕЛЬ
+===================================== */
+
+.bottom {
+    position: fixed;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: var(--bottom-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 8px 18px;
+
+    background: linear-gradient(
+        110deg,
+        #103e2c,
+        #176d44
+    );
+
+    color: white;
+
+    z-index: 400;
+}
+
+.bottom-group {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.bottom button {
+    padding: 10px 13px;
+
+    color: white;
+    background: #ffffff20;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bottom button:hover {
+    background: #ffffff35;
+}
+
+#timer {
+    color: #d9ffc4;
+
+    font-size: 26px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+}
+
+#timer.warning {
+    color: #ffda82;
+}
+
+#timer.finished {
+    color: #ff9797;
+}
+
+#clock,
+#pageNumber {
+    font-size: 17px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+    position: fixed;
+
+    left: 0;
+    right: 0;
+    bottom: var(--bottom-height);
+
+    height: 4px;
+
+    background: #b7d8bd;
+
+    z-index: 401;
+}
+
+#progress {
+    height: 100%;
+    background: #62c679;
+
+    transition: width .25s;
+}
+
+/* =====================================
+   17. МӘТІН АНИМАЦИЯСЫ
+===================================== */
+
+.reveal {
+    animation: reveal .5s ease both;
+}
+
+.reading-text p {
+    animation: reveal .6s ease both;
+}
+
+.reading-text p:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.reading-text p:nth-child(3) {
+    animation-delay: .24s;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   18. ДЕРЕККӨЗДЕР ТЕРЕЗЕСІ
+===================================== */
+
+dialog {
+    width: min(690px, 92vw);
+    max-height: 80vh;
+
+    padding: 25px;
+
+    overflow: auto;
+
+    background: #fafffa;
+    color: var(--dark);
+
+    border: 1px solid #bddbc5;
+    border-radius: 20px;
+
+    box-shadow: 0 20px 60px #0003;
+}
+
+dialog::backdrop {
+    background: #103e2c99;
+}
+
+dialog a {
+    color: var(--blue);
+}
+
+dialog p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.close-dialog {
+    float: right;
+
+    padding: 8px 13px;
+
+    color: var(--dark);
+    background: #e0f1e4;
+
+    border-radius: 9px;
+
+    font-size: 23px;
+}
+
+/* =====================================
+   19. ТЕЛЕФОНҒА БЕЙІМДЕУ
+===================================== */
+
+@media(max-width: 760px) {
+
+    :root {
+        --bottom-height: 100px;
+        --arrow-width: 47px;
+    }
+
+    .sidebar {
+        width: min(245px, 85vw);
+    }
+
+    .workspace {
+        left: 0;
+    }
+
+    #slide,
+    #slide.stacked {
+        padding: 15px;
+    }
+
+    body.menu-hidden #slide {
+        padding-top: 58px;
+    }
+
+    .text-card {
+        padding: 17px;
+    }
+
+    .slide-heading {
+        padding: 13px;
+    }
+
+    .columns {
+        gap: 15px;
+    }
+
+    #openMenu {
+        width: 38px;
+        height: 38px;
+    }
+
+    .arrow {
+        width: 37px;
+        height: 44px;
+
+        font-size: 25px;
+        border-radius: 11px;
+    }
+
+    .bottom {
+        flex-wrap: wrap;
+        justify-content: center;
+
+        padding: 8px;
+    }
+
+    .bottom-group {
+        gap: 6px;
+    }
+
+    .bottom button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .desktop-label {
+        display: none;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================
+     СОЛ ЖАҚ МӘЗІР
+====================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <small>КОНФЕРЕНЦИЯ • 2026</small>
+
+        <h2>GREEN BIOTECH</h2>
+
+        <p>
+            Жасыл биотехнология –
+            Қазақстанның тұрақты дамуының негізі
+        </p>
+
+    </div>
+
+    <div class="menu-label">
+        ПРЕЗЕНТАЦИЯ
+    </div>
+
+    <nav id="navigation"></nav>
+
+    <div class="menu-label">
+        ЭКРАН МАСШТАБЫ
+    </div>
+
+    <div class="tools">
+
+        <button class="tool"
+                onclick="changeZoom(-25)">
+            −
+        </button>
+
+        <button class="tool"
+                onclick="changeZoom(25)">
+            +
+        </button>
+
+    </div>
+
+    <div id="zoomValue">100%</div>
+
+    <input type="range"
+           id="zoomSlider"
+           min="25"
+           max="300"
+           step="25"
+           value="100"
+           aria-label="Экран масштабы">
+
+    <div class="tools">
+
+        <button class="tool"
+                onclick="setZoom(100)">
+            100%
+        </button>
+
+        <button class="tool"
+                onclick="fullScreen()">
+            ⛶ Экран
+        </button>
+
+        <button class="tool wide"
+                onclick="openSources()">
+            Дереккөздер
+        </button>
+
+        <button class="tool wide"
+                onclick="choosePhoto(false)">
+            Фотосуретті ауыстыру
+        </button>
+
+        <button class="tool wide"
+                onclick="choosePhoto(true)">
+            Фонды ауыстыру
+        </button>
+
+        <button class="tool wide"
+                onclick="toggleMenu()">
+            ☰ Мәзірді жасыру
+        </button>
+
+    </div>
+
+</aside>
+
+<button id="openMenu"
+        onclick="toggleMenu()"
+        aria-label="Мәзірді ашу">
+    ☰
+</button>
+
+<input type="file"
+       id="photoInput"
+       accept="image/*"
+       hidden>
+
+<!-- =====================================
+     ПРЕЗЕНТАЦИЯ
+====================================== -->
+
+<main class="workspace" id="workspace">
+
+    <div id="canvas">
+
+        <div id="stage">
+
+            <article id="slide"></article>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- =====================================
+     ОҢ ЖАҚТАҒЫ КӨРСЕТКІЛЕР
+====================================== -->
+
+<div class="arrows">
+
+    <button class="arrow"
+            id="prevButton"
+            onclick="showSlide(currentSlide - 1)"
+            aria-label="Алдыңғы бет"
+            title="Алдыңғы бет">
+        ←
+    </button>
+
+    <button class="arrow"
+            id="nextButton"
+            onclick="showSlide(currentSlide + 1)"
+            aria-label="Келесі бет"
+            title="Келесі бет">
+        →
+    </button>
+
+</div>
+
+<div class="progress-track">
+    <div id="progress"></div>
+</div>
+
+<!-- =====================================
+     ТӨМЕНГІ ПАНЕЛЬ
+====================================== -->
+
+<footer class="bottom">
+
+    <div class="bottom-group">
+
+        <span class="desktop-label">
+            GREEN BIOTECH
+        </span>
+
+        <span id="pageNumber">01 / 08</span>
+
+    </div>
+
+    <div class="bottom-group">
+
+        <span id="timer">05:00</span>
+
+        <button id="startButton"
+                onclick="toggleTimer()">
+            Бастау
+        </button>
+
+        <button onclick="resetTimer()"
+                aria-label="Таймерді жаңарту">
+            ↻
+        </button>
+
+    </div>
+
+    <div class="bottom-group">
+
+        <span>Алматы</span>
+
+        <span id="clock">00:00:00</span>
+
+    </div>
+
+</footer>
+
+<!-- =====================================
+     ДЕРЕККӨЗДЕР
+====================================== -->
+
+<dialog id="sourcesDialog">
+
+    <button class="close-dialog"
+            onclick="document.getElementById('sourcesDialog').close()"
+            aria-label="Жабу">
+        ×
+    </button>
+
+    <h2>Пайдаланылған дереккөздер</h2>
+
+    <p>
+
+        <a href="https://www.gov.kz/memleket/entities/sci/press/news/details/1305702?lang=kk"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            ҚР Ғылым және жоғары білім министрлігі.
+            Биотехнология арқылы жасыл инфрақұрылымды
+            дамыту және экожүйелерді қалпына келтіру.
+
+        </a>
+
+    </p>
+
+    <p>
+
+        <a href="https://www.gov.kz/memleket/entities/sci/press/news/details/1034025"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            QyzPU ғалымдарының экожүйені
+            қалпына келтіру жөніндегі зерттеулері.
+
+        </a>
+
+    </p>
+
+    <p>
+
+        <a href="https://www.gov.kz/org/moa/activities/173?lang=kk"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            ҚР Ауыл шаруашылығы министрлігі.
+            Ғылым және инновация.
+
+        </a>
+
+    </p>
+
+    <p>
+
+        <a href="https://sdgs.un.org/goals"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            БҰҰ-ның тұрақты даму мақсаттары.
+
+        </a>
+
+    </p>
+
+    <hr>
+
+    <h3>Фотосуреттердің дереккөздері</h3>
+
+    <div id="photoSources"></div>
+
+</dialog>
+
+<script>
+
+/* =====================================
+   20. ФОТОСУРЕТТЕР
+===================================== */
+
+function pexels(id, width = 1200) {
+
+    return "https://images.pexels.com/photos/"
+        + id
+        + "/pexels-photo-"
+        + id
+        + ".jpeg?auto=compress&cs=tinysrgb&w="
+        + width;
+
+}
+
+function makePhoto(id, width = 1200) {
+
+    return {
+
+        url: pexels(id, width),
+
+        source:
+            "https://www.pexels.com/photo/"
+            + id + "/"
+
+    };
+
+}
+
+/* ЖАСЫЛ ЖЫЛЫЖАЙ ФОНЫ */
+
+const backgroundPhotos = [
+
+    makePhoto(5230905, 1920),
+
+    makePhoto(12222961, 1920),
+
+    makePhoto(7728015, 1920)
+
+];
+
+/* ӘР БЕТКЕ ЖЕКЕ ФОТОСУРЕТ */
+
+const photos = [
+
+    /* 1. БИОТЕХНОЛОГИЯ */
+
+    {
+        caption:
+            "Өсімдіктерді биотехнологиялық зерттеу",
+
+        images: [
+            makePhoto(8851073),
+            makePhoto(29292680)
+        ]
+    },
+
+    /* 2. ҒЫЛЫМИ ЗЕРТТЕУЛЕР */
+
+    {
+        caption:
+            "Заманауи биологиялық зертхана",
+
+        images: [
+            makePhoto(8442806),
+            makePhoto(11210285)
+        ]
+    },
+
+    /* 3. АУЫЛ ШАРУАШЫЛЫҒЫ */
+
+    {
+        caption:
+            "Ауыл шаруашылығы және өсімдік ресурстары",
+
+        images: [
+            makePhoto(6566987),
+            makePhoto(7015343),
+            makePhoto(106162)
+        ]
+    },
+
+    /* 4. ӨСІМДІКТЕР БИОТЕХНОЛОГИЯСЫ */
+
+    {
+        caption:
+            "Өсімдік ұлпаларын зертханада өсіру",
+
+        images: [
+            makePhoto(29292680),
+            makePhoto(8851073)
+        ]
+    },
+
+    /* 5. БИОЛОГИЯЛЫҚ ТАЗАРТУ */
+
+    {
+        caption:
+            "Ағынды суларды тазарту технологиялары",
+
+        images: [
+            makePhoto(4741887),
+            makePhoto(4742023),
+            makePhoto(3808769)
+        ]
+    },
+
+    /* 6. ҚАЛДЫҚТАРДЫ ӨҢДЕУ */
+
+    {
+        caption:
+            "Органикалық қалдықтарды компосттау",
+
+        images: [
+            makePhoto(5503338),
+            makePhoto(5503336),
+            makePhoto(31416063)
+        ]
+    },
+
+    /* 7. ЭКОЖҮЙЕНІ ҚАЛПЫНА КЕЛТІРУ */
+
+    {
+        caption:
+            "Жас көшеттер және табиғатты қалпына келтіру",
+
+        images: [
+            makePhoto(7728015),
+            makePhoto(27644539),
+            makePhoto(7457205)
+        ]
+    },
+
+    /* 8. ЖАСЫЛ БОЛАШАҚ */
+
+    {
+        caption:
+            "Табиғатты сақтау – тұрақты дамудың негізі",
+
+        images: [
+            makePhoto(32449304),
+            makePhoto(14100322),
+            makePhoto(13130222)
+        ]
+    }
+
+];
+
+/* =====================================
+   21. ПРЕЗЕНТАЦИЯ МӘТІНДЕРІ
+
+   ЖАЛПЫ ҰЗАҚТЫҒЫ: 5 МИНУТ
+===================================== */
+
+const slides = [
+
+    /* =================================
+       1-БЕТ. КІРІСПЕ
+       25 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Кіріспе",
+
+        label:
+            "ПРИНТМЕДИА ТЕХНОЛОГИЯЛАР КОЛЛЕДЖІ",
+
+        duration: 25,
+
+        heading: `
+
+            <span class="green">
+                Жасыл биотехнология
+            </span>
+            – Қазақстанның тұрақты дамуының негізі
+
+        `,
+
+        text: `
+
+            <p>
+
+                Қайырлы күн, құрметті конференция
+                қатысушылары!
+
+            </p>
+
+            <p>
+
+                Бүгінгі баяндамамыздың тақырыбы —
+                <strong class="green">
+                    «Жасыл биотехнология –
+                    Қазақстанның тұрақты дамуының негізі».
+                </strong>
+
+            </p>
+
+            <p>
+
+                Баяндамамызда биотехнологияның
+                қоршаған ортаны қорғаудағы,
+                ауыл шаруашылығын дамытудағы және
+                еліміздің
+                <strong class="blue">
+                    экологиялық қауіпсіз болашағын
+                </strong>
+                қалыптастырудағы маңызын қарастырамыз.
+
+            </p>
+
+        `,
+
+        message:
+            "1 желтоқсан 2026 жыл • Конференция"
+
+    },
+
+    /* =================================
+       2-БЕТ. НЕГІЗГІ ТҮСІНІК
+       35 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Жасыл биотехнология ұғымы",
+
+        label:
+            "01 • НЕГІЗГІ ҒЫЛЫМИ ТҮСІНІК",
+
+        duration: 35,
+
+        heading: `
+
+            <span class="green">
+                Жасыл биотехнология
+            </span>
+            дегеніміз не?
+
+        `,
+
+        text: `
+
+            <p>
+
+                <strong class="green">
+                    Биотехнология
+                </strong>
+                — тірі ағзаларды, олардың жасушалары
+                мен биологиялық үдерістерін пайдалану
+                арқылы пайдалы өнімдер мен
+                технологияларды алу саласы.
+
+            </p>
+
+            <p>
+
+                Жасыл биотехнология негізінен
+                өсімдік шаруашылығы мен
+                <strong class="blue">
+                    ауыл шаруашылығына
+                </strong>
+                бағытталады.
+
+            </p>
+
+            <p>
+
+                Ал тұрақты даму аясында ол
+                экологиялық биотехнологиямен бірге
+                табиғи ресурстарды сақтауға,
+                қоршаған ортаны қорғауға және
+                өндірістің зиянды әсерін азайтуға
+                мүмкіндік береді.
+
+            </p>
+
+        `,
+
+        message: `
+
+            Биология + Технология + Экология =
+            Тұрақты даму
+
+        `
+
+    },
+
+    /* =================================
+       3-БЕТ. АУЫЛ ШАРУАШЫЛЫҒЫ
+       40 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Ауыл шаруашылығы",
+
+        label:
+            "02 • АГРОБИОТЕХНОЛОГИЯ",
+
+        duration: 40,
+
+        heading: `
+
+            <span class="green">
+                Ауыл шаруашылығындағы
+            </span>
+            жасыл биотехнология
+
+        `,
+
+        text: `
+
+            <p>
+
+                Қазақстан үшін ауыл шаруашылығы —
+                экономиканың маңызды салаларының бірі.
+                Алайда құрғақшылық, топырақтың тозуы
+                және
+                <strong class="red">
+                    су тапшылығы
+                </strong>
+                ауыл шаруашылығына әсер етеді.
+
+            </p>
+
+            <p>
+
+                Биотехнологиялық зерттеулер
+                қолайсыз климаттық жағдайларға
+                төзімді өсімдік сұрыптарын
+                дамытуға көмектеседі.
+
+            </p>
+
+            <p>
+
+                <strong class="green">
+                    Биотыңайтқыштар мен биологиялық
+                    өсімдік қорғау құралдары
+                </strong>
+                дұрыс қолданылған жағдайда
+                топырақ құнарлылығын сақтауға және
+                кейбір химиялық құралдарға
+                тәуелділікті азайтуға мүмкіндік береді.
+
+            </p>
+
+        `,
+
+        message: `
+
+            Тұрақты ауыл шаруашылығы —
+            азық-түлік қауіпсіздігінің негізі.
+
+        `
+
+    },
+
+    /* =================================
+       4-БЕТ. ӨСІМДІКТЕРДІ КӨБЕЙТУ
+       35 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Өсімдіктер биотехнологиясы",
+
+        label:
+            "03 • ЗАМАНАУИ БИОЛОГИЯЛЫҚ ӘДІСТЕР",
+
+        duration: 35,
+
+        heading: `
+
+            Өсімдіктерді
+            <span class="green">
+                биотехнологиялық әдіспен
+            </span>
+            көбейту
+
+        `,
+
+        text: `
+
+            <p>
+
+                <strong class="blue">
+                    In vitro
+                </strong>
+                технологиясы — өсімдік жасушалары
+                мен ұлпаларын зертханалық жағдайда
+                өсіру әдісі.
+
+            </p>
+
+            <p>
+
+                Бұл технология өсімдіктерді
+                жылдам көбейтуге, құнды сұрыптарды
+                сақтауға және сапалы отырғызу
+                материалдарын алуға мүмкіндік береді.
+
+            </p>
+
+            <p>
+
+                Мұндай зерттеулер Қазақстанның
+                <strong class="green">
+                    биологиялық әртүрлілігін
+                </strong>
+                сақтауда және сирек кездесетін
+                өсімдіктерді қорғауда маңызды
+                орын алады.
+
+            </p>
+
+        `,
+
+        message: `
+
+            Ғылым табиғи өсімдік ресурстарын
+            сақтауға көмектеседі.
+
+        `
+
+    },
+
+    /* =================================
+       5-БЕТ. БИОЛОГИЯЛЫҚ ТАЗАРТУ
+       40 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Су мен топырақты тазарту",
+
+        label:
+            "04 • ЭКОЛОГИЯЛЫҚ БИОТЕХНОЛОГИЯ",
+
+        duration: 40,
+
+        heading: `
+
+            Қоршаған ортаны
+            <span class="blue">
+                биологиялық тазарту
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                Қоршаған ортаны қорғауда
+                экологиялық биотехнологияның
+                маңызды бағыттарының бірі —
+                <strong class="blue">
+                    биоремедиация.
+                </strong>
+
+            </p>
+
+            <p>
+
+                Биоремедиация дегеніміз —
+                микроағзалар мен өсімдіктердің
+                көмегімен қоршаған ортадағы
+                кейбір ластаушы заттардың
+                мөлшерін немесе зиянды әсерін
+                төмендету.
+
+            </p>
+
+            <p>
+
+                Биологиялық әдістер ағынды суларды
+                тазартуда, мұнаймен ластанған
+                топырақты қалпына келтіруде және
+                <strong class="green">
+                    табиғи экожүйелерді қорғауда
+                </strong>
+                қолданылады.
+
+            </p>
+
+        `,
+
+        message: `
+
+            Таза су мен құнарлы топырақ —
+            экологиялық қауіпсіздіктің маңызды бөлігі.
+
+        `
+
+    },
+
+    /* =================================
+       6-БЕТ. ҚАЛДЫҚТАРДЫ ӨҢДЕУ
+       40 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Қалдықтар және биоресурстар",
+
+        label:
+            "05 • АЙНАЛМАЛЫ ЭКОНОМИКА",
+
+        duration: 40,
+
+        heading: `
+
+            Органикалық қалдықтарды
+            <span class="green">
+                биологиялық өңдеу
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                Ауыл шаруашылығы мен тамақ
+                өнеркәсібінде органикалық қалдықтар
+                көп мөлшерде түзіледі.
+
+                Оларды пайдалы ресурсқа айналдыру —
+                тұрақты дамудың маңызды бағыты.
+
+            </p>
+
+            <p>
+
+                <strong class="green">
+                    Компосттау
+                </strong>
+                арқылы органикалық қалдықтар
+                топыраққа пайдалы материалға
+                айналады.
+
+            </p>
+
+            <p>
+
+                Арнайы өндірістік жүйелерде
+                органикалық қалдықтардан
+                <strong class="gold">
+                    биогаз
+                </strong>
+                алуға да болады.
+
+                Бұл қалдықтардың көлемін азайтуға
+                және жаңартылатын энергия ресурстарын
+                пайдалануға мүмкіндік береді.
+
+            </p>
+
+        `,
+
+        message: `
+
+            Қалдық — дұрыс өңделген жағдайда
+            пайдалы ресурс.
+
+        `
+
+    },
+
+    /* =================================
+       7-БЕТ. ҚАЗАҚСТАНДАҒЫ ЗЕРТТЕУЛЕР
+       50 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Қазақстандағы ғылыми жобалар",
+
+        label:
+            "06 • ОТАНДЫҚ ҒЫЛЫМ ЖӘНЕ ИННОВАЦИЯ",
+
+        duration: 50,
+
+        heading: `
+
+            Қазақстандағы
+            <span class="green">
+                биотехнологиялық зерттеулер
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                Қазақстанда биотехнологияны дамыту
+                бағытында ғылыми жұмыстар
+                жүргізілуде.
+
+            </p>
+
+            <p>
+
+                Өсімдіктер биологиясы және
+                биотехнологиясы институты
+                <strong class="green">
+                    тораңғы ағаштарын
+                </strong>
+                биотехнологиялық әдіспен көбейту
+                бойынша зерттеулер жүргізуде.
+
+            </p>
+
+            <p>
+
+                Сонымен қатар QyzPU ғалымдары
+                <strong class="blue">
+                    ауыр металдармен ластанған
+                    топырақ пен өсімдіктерді
+                    биологиялық әдіспен тазарту
+                </strong>
+                бағытында ғылыми жобаны дамытуда.
+
+            </p>
+
+            <div class="example">
+
+                <strong>Нақты ғылыми мысал:</strong>
+
+                Тораңғы көшеттері 2026 жылы
+                Қызылорда облысының аумағына
+                да отырғызылған.
+
+                <br><br>
+
+                <a href="https://www.gov.kz/memleket/entities/sci/press/news/details/1305702?lang=kk"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Ресми дереккөз
+
+                </a>
+
+            </div>
+
+        `,
+
+        message: `
+
+            Отандық ғылым — Қазақстанның
+            жасыл болашағына салынған инвестиция.
+
+        `
+
+    },
+
+    /* =================================
+       8-БЕТ. ҚОРЫТЫНДЫ
+       35 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Қорытынды",
+
+        label:
+            "07 • ҚАЗАҚСТАННЫҢ ТҰРАҚТЫ БОЛАШАҒЫ",
+
+        duration: 35,
+
+        type: "thanks",
+
+        heading: `
+
+            <span class="green">
+                Жасыл биотехнология
+            </span>
+            – болашақтың ғылымы
+
+        `,
+
+        text: `
+
+            <p>
+
+                Қорытындылай келе,
+                жасыл және экологиялық биотехнология
+                Қазақстанның тұрақты дамуына
+                үлес қосатын маңызды ғылыми бағыттар.
+
+            </p>
+
+            <p>
+
+                Олар ауыл шаруашылығын дамытуға,
+                табиғи ресурстарды сақтауға,
+                қоршаған ортаны қорғауға және
+                <strong class="blue">
+                    инновациялық экономиканы
+                </strong>
+                қалыптастыруға мүмкіндік береді.
+
+            </p>
+
+            <p>
+
+                Ғылыми жаңалықтарды жауапкершілікпен
+                пайдалану арқылы болашақ ұрпаққа
+                таза әрі қауіпсіз қоршаған орта
+                қалдыра аламыз.
+
+            </p>
+
+            <div class="eco-tags">
+
+                <span>Ғылым</span>
+                <span>Экология</span>
+                <span>Инновация</span>
+                <span>Тұрақты даму</span>
+
+            </div>
+
+        `,
+
+        message:
+            "Назарларыңызға рақмет!"
+
+    }
+
+];
+
+/* =====================================
+   22. НЕГІЗГІ АЙНЫМАЛЫЛАР
+===================================== */
+
+const $ = id => document.getElementById(id);
+
+const slideElement = $("slide");
+
+const workspace = $("workspace");
+
+const stage = $("stage");
+
+const canvas = $("canvas");
+
+const navigation = $("navigation");
+
+let currentSlide = 0;
+
+let zoom = 100;
+
+let imageRequest = 0;
+
+let backgroundRequest = 0;
+
+const imageCache = new Map();
+
+const customPhotos = new Map();
+
+/* =====================================
+   23. ФОТОСУРЕТТЕРДІ ТЕКСЕРУ
+===================================== */
+
+function checkImage(url) {
+
+    if (imageCache.has(url)) {
+
+        return imageCache.get(url);
+
+    }
+
+    const promise = new Promise((resolve, reject) => {
+
+        const image = new Image();
+
+        image.referrerPolicy = "no-referrer";
+
+        const timeout = setTimeout(() => {
+
+            image.onload = null;
+            image.onerror = null;
+
+            reject(new Error("Фото жүктелмеді"));
+
+        }, 8000);
+
+        image.onload = () => {
+
+            clearTimeout(timeout);
+
+            if (image.naturalWidth > 0) {
+
+                resolve(url);
+
+            } else {
+
+                reject(new Error("Фото жарамсыз"));
+
+            }
+
+        };
+
+        image.onerror = () => {
+
+            clearTimeout(timeout);
+
+            reject(new Error("Фото ашылмады"));
+
+        };
+
+        image.src = url;
+
+    });
+
+    imageCache.set(url, promise);
+
+    promise.catch(() => {
+
+        imageCache.delete(url);
+
+    });
+
+    return promise;
+
+}
+
+/* Негізгі фото ашылмаса,
+   қосымша фотолар тексеріледі. */
+
+async function findPhoto(images) {
+
+    for (const image of images) {
+
+        try {
+
+            await checkImage(image.url);
+
+            return image;
+
+        } catch (error) {
+
+            console.warn("Фото ашылмады:", image.url);
+
+        }
+
+    }
+
+    return null;
+
+}
+
+/* =====================================
+   24. ПРЕЗЕНТАЦИЯНЫҢ ФОНЫ
+===================================== */
+
+async function loadBackground() {
+
+    const request = ++backgroundRequest;
+
+    const result = await findPhoto(backgroundPhotos);
+
+    if (request !== backgroundRequest) return;
+
+    if (result) {
+
+        document.documentElement.style.setProperty(
+
+            "--photo-bg",
+
+            `url("${result.url}")`
+
+        );
+
+    }
+
+}
+
+/* =====================================
+   25. ОҢ ЖАҚТАҒЫ ФОТО
+===================================== */
+
+async function loadSlidePhoto(index) {
+
+    const request = ++imageRequest;
+
+    const photo = photos[index];
+
+    const img = $("mainPhoto");
+
+    const blur =
+        slideElement.querySelector(".photo-blur");
+
+    const status =
+        slideElement.querySelector(".photo-status");
+
+    const source = $("currentPhotoSource");
+
+    if (!img || !blur || !status || !source) return;
+
+    status.hidden = false;
+
+    status.textContent = "Фотосурет жүктелуде...";
+
+    let result;
+
+    if (customPhotos.has(index)) {
+
+        result = {
+
+            url: customPhotos.get(index),
+
+            source: null
+
+        };
+
+    } else {
+
+        result = await findPhoto(photo.images);
+
+    }
+
+    if (request !== imageRequest) return;
+
+    if (result) {
+
+        img.src = result.url;
+
+        img.hidden = false;
+
+        blur.style.backgroundImage =
+            `url("${result.url}")`;
+
+        status.hidden = true;
+
+        if (result.source) {
+
+            source.href = result.source;
+
+            source.textContent =
+                "Фотосурет дереккөзі";
+
+        } else {
+
+            source.removeAttribute("href");
+
+            source.textContent =
+                "Компьютерден таңдалған фото";
+
+        }
+
+    } else {
+
+        img.hidden = true;
+
+        status.hidden = false;
+
+        status.innerHTML = `
+
+            <div>
+
+                <p>Фотосурет жүктелмеді.</p>
+
+                <button class="tool"
+                        onclick="loadSlidePhoto(currentSlide)">
+
+                    Қайта жүктеу
+
+                </button>
+
+                <br><br>
+
+                <button class="tool"
+                        onclick="choosePhoto(false)">
+
+                    Фото таңдау
+
+                </button>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+/* =====================================
+   26. ФОТО НЕМЕСЕ ФОНДЫ АУЫСТЫРУ
+===================================== */
+
+let chooseBackground = false;
+
+let selectedSlide = 0;
+
+function choosePhoto(isBackground) {
+
+    chooseBackground = isBackground;
+
+    selectedSlide = currentSlide;
+
+    $("photoInput").click();
+
+}
+
+$("photoInput").addEventListener("change", event => {
+
+    const file = event.target.files[0];
+
+    if (!file || !file.type.startsWith("image/")) {
+
+        return;
+
+    }
+
+    const isBackground = chooseBackground;
+
+    const index = selectedSlide;
+
+    const reader = new FileReader();
+
+    reader.onload = async () => {
+
+        const url = reader.result;
+
+        try {
+
+            await checkImage(url);
+
+        } catch {
+
+            alert("Фотосуретті ашу мүмкін болмады.");
+
+            return;
+
+        }
+
+        if (isBackground) {
+
+            backgroundRequest++;
+
+            document.documentElement.style.setProperty(
+
+                "--photo-bg",
+
+                `url("${url}")`
+
+            );
+
+        } else {
+
+            customPhotos.set(index, url);
+
+            if (currentSlide === index) {
+
+                loadSlidePhoto(index);
+
+            }
+
+        }
+
+    };
+
+    reader.readAsDataURL(file);
+
+    event.target.value = "";
+
+});
+
+/* =====================================
+   27. СЛАЙДТАРДЫ КӨРСЕТУ
+===================================== */
+
+function showSlide(index) {
+
+    if (index < 0 || index >= slides.length) {
+
+        return;
+
+    }
+
+    currentSlide = index;
+
+    const data = slides[index];
+
+    const photo = photos[index];
+
+    slideElement.className =
+        data.type || "normal";
+
+    const extra = data.type === "thanks"
+
+        ? `<h2 class="thanks-title">
+                ${data.message}
+           </h2>`
+
+        : `<div class="message">
+                ${data.message}
+           </div>`;
+
+    slideElement.innerHTML = `
+
+        <!-- КОЛЛЕДЖ НЕМЕСЕ БӨЛІМ АТАУЫ -->
+
+        <div class="top-label reveal">
+
+            ${data.label}
+
+        </div>
+
+        <!-- НЕГІЗГІ ТАҚЫРЫП -->
+
+        <h1 class="slide-heading reveal">
+
+            ${data.heading}
+
+        </h1>
+
+        <div class="columns">
+
+            <!-- СОЛ ЖАҚ МӘТІН -->
+
+            <section class="text-card reveal">
+
+                <div class="reading-text">
+
+                    ${data.text}
+
+                </div>
+
+                ${extra}
+
+            </section>
+
+            <!-- ОҢ ЖАҚ ФОТО -->
+
+            <figure class="photo-card reveal">
+
+                <div class="photo-area">
+
+                    <div class="photo-blur"></div>
+
+                    <img id="mainPhoto"
+                         alt="${photo.caption}"
+                         referrerpolicy="no-referrer"
+                         hidden>
+
+                    <div class="photo-status">
+
+                        Фотосурет жүктелуде...
+
+                    </div>
+
+                </div>
+
+                <figcaption class="photo-caption">
+
+                    ${photo.caption}
+
+                    <span class="photo-credit">
+
+                        <a id="currentPhotoSource"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Фотосурет дереккөзі
+
+                        </a>
+
+                    </span>
+
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+        <!-- ТӨМЕНГІ АҚ РАМКА -->
+
+        <div class="slide-footer">
+
+            <span>
+
+                ЖАСЫЛ БИОТЕХНОЛОГИЯ • ҚАЗАҚСТАН • 2026
+
+            </span>
+
+            <span>
+
+                ${index + 1} / ${slides.length}
+
+            </span>
+
+        </div>
+
+    `;
+
+    $("pageNumber").textContent =
+
+        String(index + 1).padStart(2, "0")
+
+        + " / " +
+
+        String(slides.length).padStart(2, "0");
+
+    $("prevButton").disabled = index === 0;
+
+    $("nextButton").disabled =
+        index === slides.length - 1;
+
+    $("progress").style.width =
+
+        ((index + 1) / slides.length * 100) + "%";
+
+    document.querySelectorAll(".nav-button")
+        .forEach((button, i) => {
+
+            button.classList.toggle(
+
+                "active",
+
+                i === index
+
+            );
+
+            if (i === index) {
+
+                button.setAttribute(
+                    "aria-current",
+                    "page"
+                );
+
+            } else {
+
+                button.removeAttribute("aria-current");
+
+            }
+
+        });
+
+    updateZoom();
+
+    workspace.scrollTo(0, 0);
+
+    loadSlidePhoto(index);
+
+}
+
+/* =====================================
+   28. СОЛ ЖАҚ МӘЗІРДІ ЖАСАУ
+===================================== */
+
+slides.forEach((data, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "nav-button";
+
+    button.innerHTML = `
+
+        <span class="nav-number">
+
+            ${String(index + 1).padStart(2, "0")}
+
+        </span>
+
+        <span>${data.title}</span>
+
+    `;
+
+    button.title =
+
+        data.title + " • " + data.duration + " секунд";
+
+    button.addEventListener("click", () => {
+
+        if (window.innerWidth <= 760) {
+
+            document.body.classList.add(
+                "menu-hidden"
+            );
+
+        }
+
+        showSlide(index);
+
+    });
+
+    navigation.appendChild(button);
+
+});
+
+/* =====================================
+   29. МАСШТАБ 25–300%
+
+   100% — қалыпты көрініс.
+   25–75% — фото мәтіннің астында.
+   125–300% — жақындату.
+===================================== */
+
+function updateZoom() {
+
+    const availableWidth = Math.max(
+
+        100,
+
+        workspace.clientWidth
+
+    );
+
+    const availableHeight = Math.max(
+
+        100,
+
+        workspace.clientHeight
+
+    );
+
+    const mobile = window.innerWidth <= 760;
+
+    const stacked = zoom < 100 || mobile;
+
+    slideElement.classList.toggle(
+
+        "stacked",
+
+        stacked
+
+    );
+
+    let naturalWidth;
+
+    if (stacked) {
+
+        naturalWidth = mobile
+
+            ? availableWidth
+
+            : Math.min(900, availableWidth);
+
+    } else {
+
+        naturalWidth = availableWidth;
+
+    }
+
+    slideElement.style.width =
+
+        naturalWidth + "px";
+
+    slideElement.style.minHeight =
+
+        stacked ? "0px" : availableHeight + "px";
+
+    const unit = mobile
+
+        ? .78
+
+        : Math.max(
+
+            .7,
+
+            Math.min(1.3, naturalWidth / 1050)
+
+        );
+
+    slideElement.style.setProperty(
+
+        "--unit",
+
+        unit + "px"
+
+    );
+
+    const naturalHeight = slideElement.offsetHeight;
+
+    const scale = zoom / 100;
+
+    const width = Math.ceil(naturalWidth * scale);
+
+    const height = Math.ceil(naturalHeight * scale);
+
+    slideElement.style.transform =
+
+        `scale(${scale})`;
+
+    stage.style.width = width + "px";
+
+    stage.style.height = height + "px";
+
+    canvas.style.width =
+
+        Math.max(width, availableWidth) + "px";
+
+    canvas.style.height =
+
+        Math.max(height, availableHeight) + "px";
+
+    $("zoomValue").textContent = zoom + "%";
+
+    $("zoomSlider").value = zoom;
+
+}
+
+function setZoom(value) {
+
+    zoom = Math.max(
+
+        25,
+
+        Math.min(300, Number(value))
+
+    );
+
+    updateZoom();
+
+    workspace.scrollTo(0, 0);
+
+}
+
+function changeZoom(amount) {
+
+    setZoom(zoom + amount);
+
+}
+
+$("zoomSlider").addEventListener("input", event => {
+
+    setZoom(event.target.value);
+
+});
+
+window.addEventListener("resize", updateZoom);
+
+if ("ResizeObserver" in window) {
+
+    const observer = new ResizeObserver(() => {
+
+        updateZoom();
+
+    });
+
+    observer.observe(workspace);
+
+}
+
+if (document.fonts) {
+
+    document.fonts.ready.then(updateZoom);
+
+}
+
+/* =====================================
+   30. МӘЗІРДІ АШУ ЖӘНЕ ЖАСЫРУ
+===================================== */
+
+function toggleMenu() {
+
+    document.body.classList.toggle(
+
+        "menu-hidden"
+
+    );
+
+    requestAnimationFrame(updateZoom);
+
+}
+
+/* =====================================
+   31. ТОЛЫҚ ЭКРАН
+===================================== */
+
+async function fullScreen() {
+
+    try {
+
+        if (!document.fullscreenElement) {
+
+            if (document.documentElement.requestFullscreen) {
+
+                await document.documentElement.requestFullscreen();
+
+            } else {
+
+                alert("Толық экран үшін F11 басыңыз.");
+
+            }
+
+        } else {
+
+            await document.exitFullscreen();
+
+        }
+
+    } catch (error) {
+
+        alert("Толық экран үшін F11 басыңыз.");
+
+    }
+
+    updateZoom();
+
+}
+
+document.addEventListener(
+
+    "fullscreenchange",
+
+    updateZoom
+
+);
+
+/* =====================================
+   32. БЕС МИНУТТЫҚ ТАЙМЕР
+===================================== */
+
+let remaining = 300000;
+
+let deadline = 0;
+
+let timerInterval = null;
+
+function updateTimer() {
+
+    if (timerInterval !== null) {
+
+        remaining = Math.max(
+
+            0,
+
+            deadline - Date.now()
+
+        );
+
+    }
+
+    const seconds = Math.ceil(remaining / 1000);
+
+    const minutes = Math.floor(seconds / 60);
+
+    const rest = seconds % 60;
+
+    $("timer").textContent =
+
+        String(minutes).padStart(2, "0")
+
+        + ":" +
+
+        String(rest).padStart(2, "0");
+
+    $("timer").classList.toggle(
+
+        "warning",
+
+        seconds <= 60 && seconds > 0
+
+    );
+
+    $("timer").classList.toggle(
+
+        "finished",
+
+        seconds === 0
+
+    );
+
+    if (seconds === 0) {
+
+        clearInterval(timerInterval);
+
+        timerInterval = null;
+
+        $("startButton").textContent = "Аяқталды";
+
+    }
+
+}
+
+function toggleTimer() {
+
+    if (timerInterval !== null) {
+
+        remaining = Math.max(
+
+            0,
+
+            deadline - Date.now()
+
+        );
+
+        clearInterval(timerInterval);
+
+        timerInterval = null;
+
+        $("startButton").textContent = "Жалғастыру";
+
+    } else {
+
+        if (remaining <= 0) {
+
+            remaining = 300000;
+
+        }
+
+        deadline = Date.now() + remaining;
+
+        timerInterval = setInterval(
+
+            updateTimer,
+
+            200
+
+        );
+
+        $("startButton").textContent = "Тоқтату";
+
+    }
+
+    updateTimer();
+
+}
+
+function resetTimer() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    remaining = 300000;
+
+    $("startButton").textContent = "Бастау";
+
+    updateTimer();
+
+}
+
+/* =====================================
+   33. АЛМАТЫ УАҚЫТЫ
+===================================== */
+
+const clockFormatter = new Intl.DateTimeFormat(
+
+    "kk-KZ",
+
+    {
+
+        timeZone: "Etc/GMT-5",
+
+        hour: "2-digit",
+
+        minute: "2-digit",
+
+        second: "2-digit",
+
+        hourCycle: "h23"
+
+    }
+
+);
+
+function updateClock() {
+
+    $("clock").textContent =
+
+        clockFormatter.format(new Date());
+
+}
+
+setInterval(updateClock, 1000);
+
+/* =====================================
+   34. ДЕРЕККӨЗДЕР
+===================================== */
+
+const photoSources = $("photoSources");
+
+function addPhotoSources(title, images) {
+
+    const paragraph = document.createElement("p");
+
+    paragraph.textContent = title + ": ";
+
+    images.forEach((image, index) => {
+
+        if (index > 0) {
+
+            paragraph.append(" • ");
+
+        }
+
+        const link = document.createElement("a");
+
+        link.href = image.source;
+
+        link.target = "_blank";
+
+        link.rel = "noopener noreferrer";
+
+        link.textContent = "Фото " + (index + 1);
+
+        paragraph.appendChild(link);
+
+    });
+
+    photoSources.appendChild(paragraph);
+
+}
+
+addPhotoSources(
+
+    "Негізгі фотофон",
+
+    backgroundPhotos
+
+);
+
+photos.forEach(photo => {
+
+    addPhotoSources(
+
+        photo.caption,
+
+        photo.images
+
+    );
+
+});
+
+function openSources() {
+
+    $("sourcesDialog").showModal();
+
+}
+
+/* =====================================
+   35. ПЕРНЕТАҚТАМЕН БАСҚАРУ
+===================================== */
+
+document.addEventListener("keydown", event => {
+
+    if (
+
+        event.ctrlKey ||
+
+        event.altKey ||
+
+        event.metaKey
+
+    ) return;
+
+    if ($("sourcesDialog").open) return;
+
+    if (event.target.closest("input, textarea")) {
+
+        return;
+
+    }
+
+    switch (event.key) {
+
+        case "ArrowRight":
+
+        case "PageDown":
+
+            event.preventDefault();
+
+            showSlide(currentSlide + 1);
+
+            break;
+
+        case "ArrowLeft":
+
+        case "PageUp":
+
+            event.preventDefault();
+
+            showSlide(currentSlide - 1);
+
+            break;
+
+        case "+":
+
+            changeZoom(25);
+
+            break;
+
+        case "-":
+
+            changeZoom(-25);
+
+            break;
+
+        case "Home":
+
+            event.preventDefault();
+
+            showSlide(0);
+
+            break;
+
+        case "End":
+
+            event.preventDefault();
+
+            showSlide(slides.length - 1);
+
+            break;
+
+        case " ":
+
+            if (event.target.closest("button, a")) {
+
+                return;
+
+            }
+
+            event.preventDefault();
+
+            showSlide(currentSlide + 1);
+
+            break;
+
+    }
+
+});
+
+/* =====================================
+   36. ФОТОЛАРДЫ АЛДЫН АЛА ЖҮКТЕУ
+===================================== */
+
+async function preloadPhotos() {
+
+    for (const photo of photos) {
+
+        await findPhoto(photo.images);
+
+    }
+
+}
+
+/* =====================================
+   37. САЙТТЫ ІСКЕ ҚОСУ
+===================================== */
+
+if (window.innerWidth <= 760) {
+
+    document.body.classList.add(
+
+        "menu-hidden"
+
+    );
+
+}
+
+showSlide(0);
+
+loadBackground();
+
+updateTimer();
+
+updateClock();
+
+setTimeout(preloadPhotos, 300);
+
+</script>
+
+</body>
+</html>

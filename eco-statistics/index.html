@@ -1,0 +1,4605 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+
+<title>Қазақстанның экологиялық трендтері сандар тілімен</title>
+
+<style>
+
+/* =====================================
+   1. НЕГІЗГІ ДИЗАЙН
+===================================== */
+
+:root {
+    --green: #087b46;
+    --dark: #103e2c;
+    --blue: #1565c0;
+    --red: #c62828;
+    --gold: #a87512;
+    --purple: #7042b5;
+
+    --menu: 250px;
+    --bottom: 62px;
+    --arrows: 76px;
+
+    --photo-bg: url("https://images.pexels.com/photos/24974885/pexels-photo-24974885.jpeg?auto=compress&cs=tinysrgb&w=1920");
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #d9e8df;
+    color: #243e33;
+    overflow: hidden;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: .2s;
+}
+
+button:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: 3px solid #d5af47;
+    outline-offset: 2px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.green {
+    color: var(--green);
+    font-weight: 800;
+}
+
+.blue {
+    color: var(--blue);
+    font-weight: 800;
+}
+
+.red {
+    color: var(--red);
+    font-weight: 800;
+}
+
+.gold {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.purple {
+    color: var(--purple);
+    font-weight: 800;
+}
+
+/* =====================================
+   2. СОЛ ЖАҚ МӘЗІР
+===================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: var(--bottom);
+
+    width: var(--menu);
+    padding: 17px 13px;
+
+    background: #f6f9f7;
+    border-right: 1px solid #c5dfcc;
+
+    overflow-y: auto;
+    scrollbar-width: thin;
+
+    z-index: 100;
+}
+
+.logo {
+    padding: 20px 15px;
+
+    background: linear-gradient(
+        135deg,
+        #104b32,
+        #199858
+    );
+
+    color: white;
+    border-radius: 18px;
+}
+
+.logo small {
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.logo h2 {
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.logo p {
+    margin: 0;
+    color: #d5f5de;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.menu-label {
+    margin: 23px 7px 12px;
+
+    color: #648574;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.nav-button {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 9px;
+    margin-bottom: 6px;
+
+    background: transparent;
+    color: var(--dark);
+
+    text-align: left;
+    font-size: 14px;
+    font-weight: 700;
+
+    border-radius: 12px;
+}
+
+.nav-number {
+    display: grid;
+    place-items: center;
+
+    min-width: 32px;
+    height: 32px;
+
+    background: #dff0e3;
+    color: var(--green);
+
+    border-radius: 9px;
+}
+
+.nav-button:hover {
+    background: #e1f2e6;
+}
+
+.nav-button.active {
+    background: linear-gradient(
+        120deg,
+        #087b46,
+        #239858
+    );
+
+    color: white;
+}
+
+.nav-button.active .nav-number {
+    background: #ffffff30;
+    color: white;
+}
+
+/* =====================================
+   3. БАСҚАРУ БАТЫРМАЛАРЫ
+===================================== */
+
+.tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.tool {
+    padding: 12px 8px;
+
+    background: #e0f1e5;
+    color: var(--dark);
+
+    border: 1px solid #c1dfc9;
+    border-radius: 11px;
+
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.tool:hover {
+    background: var(--green);
+    color: white;
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+#zoomValue {
+    padding: 13px;
+    text-align: center;
+
+    color: var(--green);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+#zoomSlider {
+    width: 100%;
+    margin-bottom: 14px;
+
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+#openMenu {
+    position: fixed;
+
+    top: 10px;
+    left: 10px;
+
+    width: 44px;
+    height: 44px;
+
+    display: none;
+
+    background: #104b33;
+    color: white;
+
+    border-radius: 12px;
+    font-size: 23px;
+
+    box-shadow: 0 5px 15px #0003;
+
+    z-index: 300;
+}
+
+body.menu-hidden .sidebar {
+    display: none;
+}
+
+body.menu-hidden #openMenu {
+    display: block;
+}
+
+body.menu-hidden .workspace {
+    left: 0;
+}
+
+/* =====================================
+   4. НЕГІЗГІ ПРЕЗЕНТАЦИЯ ЭКРАНЫ
+===================================== */
+
+.workspace {
+    position: fixed;
+
+    top: 0;
+    left: var(--menu);
+    right: var(--arrows);
+    bottom: var(--bottom);
+
+    overflow: auto;
+
+    background: #d9e8df;
+
+    scrollbar-width: thin;
+    scrollbar-color: #8fb69b transparent;
+    scrollbar-gutter: stable;
+}
+
+#canvas {
+    display: grid;
+    place-items: center;
+}
+
+#stage {
+    position: relative;
+    overflow: hidden;
+
+    border-radius: 24px;
+}
+
+/* =====================================
+   5. ҚАЗАҚСТАННЫҢ ФОТОФОНЫ
+
+   Фото тек презентацияның ішінде.
+===================================== */
+
+#slide {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    padding: 25px 30px 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #b8d8bb;
+    background-image: var(--photo-bg);
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    border-radius: 24px;
+
+    transform-origin: top left;
+
+    --unit: 1px;
+}
+
+/* =====================================
+   6. ТАҚЫРЫП
+===================================== */
+
+.top-label {
+    align-self: flex-start;
+
+    padding: 9px 14px;
+    margin-bottom: 13px;
+
+    background: #fffffff5;
+    color: var(--dark);
+
+    border-radius: 9px;
+
+    font-size: calc(13 * var(--unit));
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+body.menu-hidden .top-label {
+    margin-left: 35px;
+}
+
+.slide-heading {
+    width: 100%;
+
+    margin: 0 0 17px;
+    padding: 15px 18px;
+
+    background: #fffffff7;
+    color: var(--dark);
+
+    font-size: calc(38 * var(--unit));
+    font-weight: 800;
+    line-height: 1.2;
+
+    border-radius: 15px;
+
+    box-shadow: 0 5px 18px #103e2c15;
+}
+
+/* =====================================
+   7. МӘТІН СОЛ ЖАҚТА
+      ФОТО ОҢ ЖАҚТА
+===================================== */
+
+.columns {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.13fr)
+        minmax(0, 1fr);
+
+    gap: 21px;
+
+    flex: 1;
+    align-items: stretch;
+}
+
+.text-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: 23px;
+
+    background: rgba(255,255,255,.97);
+
+    border-top: 5px solid #168b58;
+    border-radius: 21px;
+
+    box-shadow: 0 10px 25px #103e2c20;
+}
+
+.reading-text {
+    font-size: calc(23 * var(--unit));
+
+    line-height: 1.5;
+    font-weight: 500;
+
+    overflow-wrap: break-word;
+}
+
+.reading-text p {
+    margin: 0 0 16px;
+}
+
+.reading-text p:last-child {
+    margin-bottom: 0;
+}
+
+.message {
+    padding: 14px 15px;
+    margin-top: 16px;
+
+    background: linear-gradient(
+        110deg,
+        #dff2e3,
+        #edf6db
+    );
+
+    border-left: 6px solid #087b46;
+    border-radius: 10px;
+
+    color: var(--dark);
+
+    font-size: calc(18 * var(--unit));
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+/* =====================================
+   8. МАТЕМАТИКАЛЫҚ ФОРМУЛАЛАР
+===================================== */
+
+.formula-card {
+    margin: 15px 0;
+
+    padding: 15px;
+
+    background: #edf6ff;
+
+    border: 1px solid #c4dbee;
+    border-left: 5px solid #1565c0;
+
+    border-radius: 13px;
+
+    text-align: center;
+}
+
+.formula-title {
+    margin-bottom: 13px;
+
+    color: var(--blue);
+
+    font-size: calc(16 * var(--unit));
+    font-weight: 800;
+}
+
+.formula {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+    gap: 9px;
+
+    color: #163f65;
+
+    font-size: calc(25 * var(--unit));
+
+    font-family: "Cambria Math", "Times New Roman", serif;
+}
+
+.fraction {
+    display: inline-flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    vertical-align: middle;
+
+    line-height: 1.45;
+}
+
+.numerator {
+    padding: 2px 8px;
+
+    border-bottom: 2px solid currentColor;
+}
+
+.denominator {
+    padding: 2px 8px;
+}
+
+.formula-result {
+    margin-top: 13px;
+
+    color: var(--green);
+
+    font-size: calc(28 * var(--unit));
+    font-weight: 800;
+}
+
+.formula-note {
+    margin-top: 8px;
+
+    color: #57718a;
+
+    font-size: calc(14 * var(--unit));
+}
+
+/* =====================================
+   9. СТАТИСТИКАЛЫҚ РАМКАЛАР
+===================================== */
+
+.stat-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 11px;
+    margin: 15px 0;
+}
+
+.stat-card {
+    padding: 15px;
+
+    background: #edf8ef;
+
+    border: 1px solid #c9e5cf;
+    border-radius: 13px;
+
+    text-align: center;
+}
+
+.stat-card.blue-card {
+    background: #edf6ff;
+    border-color: #c8dff2;
+}
+
+.stat-card.red-card {
+    background: #fff0ed;
+    border-color: #f1ceca;
+}
+
+.stat-number {
+    display: block;
+
+    color: var(--green);
+
+    font-size: calc(33 * var(--unit));
+    font-weight: 850;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.blue-card .stat-number {
+    color: var(--blue);
+}
+
+.red-card .stat-number {
+    color: var(--red);
+}
+
+.stat-unit {
+    font-size: calc(15 * var(--unit));
+    font-weight: 750;
+}
+
+.stat-label {
+    margin-top: 7px;
+
+    color: #526b5c;
+
+    font-size: calc(14 * var(--unit));
+}
+
+/* =====================================
+   10. ОҢ ЖАҚ ФОТОСУРЕТ
+===================================== */
+
+.photo-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 350px;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    background: #c6dfce;
+
+    border: 5px solid white;
+    border-radius: 22px;
+
+    box-shadow: 0 10px 30px #103e2c25;
+}
+
+.photo-area {
+    position: relative;
+
+    flex: 1;
+    min-height: 280px;
+
+    overflow: hidden;
+
+    background: #bbd9c8;
+}
+
+.photo-card.has-chart .photo-area {
+    min-height: 200px;
+}
+
+.photo-blur {
+    position: absolute;
+    inset: -20px;
+
+    background-position: center;
+    background-size: cover;
+
+    filter: blur(18px);
+    opacity: .65;
+}
+
+.photo-area img {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    z-index: 2;
+}
+
+.photo-caption {
+    padding: 15px 17px;
+
+    background: linear-gradient(
+        120deg,
+        #0b5334,
+        #16834c
+    );
+
+    color: white;
+
+    font-size: calc(17 * var(--unit));
+    font-weight: 750;
+
+    line-height: 1.35;
+}
+
+.photo-credit {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #d2efda;
+
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.photo-credit a {
+    color: inherit;
+}
+
+.photo-status {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding: 20px;
+
+    color: var(--dark);
+
+    font-size: 17px;
+    font-weight: 650;
+
+    text-align: center;
+
+    z-index: 3;
+}
+
+/* =====================================
+   11. СТАТИСТИКАЛЫҚ ГРАФИКТЕР
+===================================== */
+
+.chart-box {
+    padding: 16px;
+
+    background: #fafffa;
+
+    border-top: 1px solid #c7dfcd;
+}
+
+.chart-title {
+    margin-bottom: 12px;
+
+    color: var(--dark);
+
+    font-size: calc(17 * var(--unit));
+    font-weight: 800;
+
+    text-align: center;
+}
+
+.chart-subtitle {
+    margin-bottom: 12px;
+
+    text-align: center;
+
+    color: #60786a;
+    font-size: calc(13 * var(--unit));
+}
+
+.line-chart {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+.chart-source {
+    margin-top: 10px;
+
+    text-align: center;
+
+    font-size: 11px;
+    color: #637a6d;
+}
+
+.chart-source a {
+    color: var(--blue);
+}
+
+/* =====================================
+   12. БАҒАНДЫ ДИАГРАММА
+===================================== */
+
+.bar-row {
+    margin: 0 0 12px;
+}
+
+.bar-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 5px;
+
+    font-size: calc(16 * var(--unit));
+    font-weight: 750;
+}
+
+.track {
+    height: 20px;
+
+    background: #e1ebe3;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    width: var(--value);
+
+    background: var(--color, #168b58);
+
+    border-radius: 8px;
+
+    animation: grow .8s ease both;
+}
+
+@keyframes grow {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: var(--value);
+    }
+}
+
+/* =====================================
+   13. ДӨҢГЕЛЕК ДИАГРАММА
+===================================== */
+
+.donut-layout {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.donut {
+    position: relative;
+
+    width: 175px;
+    height: 175px;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+}
+
+.donut-center {
+    position: absolute;
+
+    inset: 25%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    background: white;
+
+    color: var(--dark);
+
+    border-radius: 50%;
+
+    font-weight: 800;
+}
+
+.donut-center strong {
+    font-size: 24px;
+}
+
+.donut-center small {
+    font-size: 11px;
+}
+
+.legend {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: calc(14 * var(--unit));
+    font-weight: 650;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+/* =====================================
+   14. ИНТЕРАКТИВТІ ЭКОКАЛЬКУЛЯТОР
+===================================== */
+
+.calculator {
+    margin-top: 15px;
+    padding: 17px;
+
+    background: linear-gradient(
+        135deg,
+        #edf7ee,
+        #f4f9e8
+    );
+
+    border: 1px solid #c1dfc9;
+    border-radius: 15px;
+}
+
+.calculator h3 {
+    margin: 0 0 14px;
+
+    color: var(--green);
+
+    font-size: calc(22 * var(--unit));
+}
+
+.calculator label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: calc(15 * var(--unit));
+    font-weight: 750;
+}
+
+.calculator input[type="number"] {
+    width: 100%;
+
+    padding: 12px;
+
+    background: white;
+
+    border: 1px solid #b9d7c2;
+    border-radius: 9px;
+
+    font-size: 20px;
+    color: var(--dark);
+}
+
+.calculator input[type="range"] {
+    width: 100%;
+
+    margin: 12px 0;
+
+    accent-color: var(--green);
+}
+
+.calculator-value {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 14px;
+
+    font-size: calc(16 * var(--unit));
+    font-weight: 750;
+}
+
+.calc-result {
+    padding: 14px;
+
+    margin-top: 12px;
+
+    background: white;
+
+    border: 1px solid #c1dfc9;
+    border-radius: 11px;
+
+    text-align: center;
+}
+
+.calc-result strong {
+    display: block;
+
+    color: var(--green);
+
+    font-size: calc(29 * var(--unit));
+}
+
+.calc-result small {
+    color: #60786a;
+    font-size: 13px;
+}
+
+/* =====================================
+   15. ҚОРЫТЫНДЫ
+===================================== */
+
+.eco-tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 17px;
+}
+
+.eco-tags span {
+    padding: 9px 12px;
+
+    background: #e3f3e6;
+    color: #12613d;
+
+    border: 1px solid #bfdec8;
+    border-radius: 9px;
+
+    font-size: calc(16 * var(--unit));
+    font-weight: 750;
+}
+
+.thanks-title {
+    margin: 22px 0 0;
+
+    color: var(--green);
+
+    font-size: calc(35 * var(--unit));
+    line-height: 1.2;
+}
+
+/* =====================================
+   16. КІШІ МАСШТАБ
+
+   Фото мәтіннің астына түседі.
+===================================== */
+
+#slide.stacked {
+    padding: 23px;
+}
+
+#slide.stacked .columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+#slide.stacked .photo-card {
+    min-height: 0;
+}
+
+#slide.stacked .photo-area {
+    flex: none;
+    min-height: 0;
+
+    aspect-ratio: 16 / 10;
+}
+
+#slide.stacked .chart-box {
+    padding: 20px;
+}
+
+/* =====================================
+   17. СЛАЙДТЫҢ ТӨМЕНГІ РАМКАСЫ
+===================================== */
+
+.slide-footer {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 10px 13px;
+    margin-top: 13px;
+
+    background: #fffffff5;
+    color: var(--dark);
+
+    border-radius: 10px;
+
+    font-size: calc(12 * var(--unit));
+    font-weight: 800;
+
+    letter-spacing: .5px;
+}
+
+/* =====================================
+   18. ОҢ ЖАҚТАҒЫ КӨРСЕТКІЛЕР
+===================================== */
+
+.arrows {
+    position: fixed;
+
+    top: 0;
+    right: 0;
+    bottom: var(--bottom);
+
+    width: var(--arrows);
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 13px;
+
+    background: #d9e8df;
+
+    z-index: 200;
+}
+
+.arrow {
+    display: grid;
+    place-items: center;
+
+    width: 55px;
+    height: 55px;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #0d5a39,
+        #229657
+    );
+
+    border: 1px solid #ffffff80;
+    border-radius: 17px;
+
+    font-size: 31px;
+
+    box-shadow: 0 6px 18px #103e2c25;
+}
+
+.arrow:hover:not(:disabled) {
+    transform: scale(1.08);
+    background: #087b46;
+}
+
+/* =====================================
+   19. ТӨМЕНГІ ПАНЕЛЬ
+===================================== */
+
+.bottom {
+    position: fixed;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: var(--bottom);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    padding: 8px 18px;
+
+    background: linear-gradient(
+        110deg,
+        #103e2c,
+        #176d44
+    );
+
+    color: white;
+
+    z-index: 400;
+}
+
+.bottom-group {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.bottom button {
+    padding: 10px 13px;
+
+    background: #ffffff20;
+    color: white;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bottom button:hover {
+    background: #ffffff35;
+}
+
+#timer {
+    color: #d9ffc4;
+
+    font-size: 26px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+}
+
+#timer.warning {
+    color: #ffda82;
+}
+
+#timer.finished {
+    color: #ff9797;
+}
+
+#clock,
+#pageNumber {
+    font-size: 17px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+    position: fixed;
+
+    left: 0;
+    right: 0;
+    bottom: var(--bottom);
+
+    height: 4px;
+
+    background: #b7d8bd;
+
+    z-index: 401;
+}
+
+#progress {
+    height: 100%;
+    background: #62c679;
+    transition: width .25s;
+}
+
+/* =====================================
+   20. МӘТІН АНИМАЦИЯСЫ
+===================================== */
+
+.reveal {
+    animation: reveal .5s ease both;
+}
+
+.reading-text p {
+    animation: reveal .6s ease both;
+}
+
+.reading-text p:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.reading-text p:nth-child(3) {
+    animation-delay: .24s;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   21. ДЕРЕККӨЗДЕР
+===================================== */
+
+dialog {
+    width: min(700px, 92vw);
+    max-height: 80vh;
+
+    padding: 25px;
+
+    overflow: auto;
+
+    background: #fafffa;
+    color: var(--dark);
+
+    border: 1px solid #bddbc5;
+    border-radius: 20px;
+
+    box-shadow: 0 20px 60px #0003;
+}
+
+dialog::backdrop {
+    background: #103e2c99;
+}
+
+dialog a {
+    color: var(--blue);
+}
+
+dialog p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.close-dialog {
+    float: right;
+
+    padding: 8px 13px;
+
+    background: #e0f1e4;
+    color: var(--dark);
+
+    border-radius: 9px;
+
+    font-size: 23px;
+}
+
+/* =====================================
+   22. ТЕЛЕФОНҒА БЕЙІМДЕУ
+===================================== */
+
+@media(max-width: 760px) {
+
+    :root {
+        --bottom: 100px;
+        --arrows: 47px;
+    }
+
+    .sidebar {
+        width: min(245px, 85vw);
+    }
+
+    .workspace {
+        left: 0;
+    }
+
+    #slide,
+    #slide.stacked {
+        padding: 15px;
+    }
+
+    body.menu-hidden #slide {
+        padding-top: 58px;
+    }
+
+    body.menu-hidden .top-label {
+        margin-left: 0;
+    }
+
+    .text-card {
+        padding: 16px;
+    }
+
+    .slide-heading {
+        padding: 13px;
+    }
+
+    .columns {
+        gap: 15px;
+    }
+
+    .stat-grid {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 10px;
+    }
+
+    #openMenu {
+        width: 38px;
+        height: 38px;
+    }
+
+    .arrow {
+        width: 37px;
+        height: 44px;
+
+        font-size: 25px;
+        border-radius: 11px;
+    }
+
+    .bottom {
+        flex-wrap: wrap;
+        justify-content: center;
+
+        padding: 8px;
+    }
+
+    .bottom-group {
+        gap: 6px;
+    }
+
+    .bottom button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .desktop-label {
+        display: none;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================
+     СОЛ ЖАҚ МӘЗІР
+====================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <small>КОНФЕРЕНЦИЯ • 2026</small>
+
+        <h2>ECO STATISTICS</h2>
+
+        <p>
+            Қазақстанның экологиялық
+            трендтері сандар тілімен
+        </p>
+
+    </div>
+
+    <div class="menu-label">
+        ПРЕЗЕНТАЦИЯ
+    </div>
+
+    <nav id="navigation"></nav>
+
+    <div class="menu-label">
+        ЭКРАН МАСШТАБЫ
+    </div>
+
+    <div class="tools">
+
+        <button class="tool"
+                onclick="changeZoom(-25)">
+            −
+        </button>
+
+        <button class="tool"
+                onclick="changeZoom(25)">
+            +
+        </button>
+
+    </div>
+
+    <div id="zoomValue">100%</div>
+
+    <input type="range"
+           id="zoomSlider"
+           min="25"
+           max="300"
+           step="25"
+           value="100"
+           aria-label="Экран масштабы">
+
+    <div class="tools">
+
+        <button class="tool"
+                onclick="setZoom(100)">
+            100%
+        </button>
+
+        <button class="tool"
+                onclick="fullScreen()">
+            ⛶ Экран
+        </button>
+
+        <button class="tool wide"
+                onclick="showSlide(6)">
+            Эко-калькулятор
+        </button>
+
+        <button class="tool wide"
+                onclick="openSources()">
+            Дереккөздер
+        </button>
+
+        <button class="tool wide"
+                onclick="choosePhoto(false)">
+            Фотосуретті ауыстыру
+        </button>
+
+        <button class="tool wide"
+                onclick="choosePhoto(true)">
+            Фонды ауыстыру
+        </button>
+
+        <button class="tool wide"
+                onclick="toggleMenu()">
+            ☰ Мәзірді жасыру
+        </button>
+
+    </div>
+
+</aside>
+
+<button id="openMenu"
+        onclick="toggleMenu()"
+        aria-label="Мәзірді ашу">
+    ☰
+</button>
+
+<input type="file"
+       id="photoInput"
+       accept="image/*"
+       hidden>
+
+<!-- =====================================
+     НЕГІЗГІ ПРЕЗЕНТАЦИЯ
+====================================== -->
+
+<main class="workspace" id="workspace">
+
+    <div id="canvas">
+
+        <div id="stage">
+
+            <article id="slide"></article>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- =====================================
+     ОҢ ЖАҚТАҒЫ ЕКІ КӨРСЕТКІ
+====================================== -->
+
+<div class="arrows">
+
+    <button class="arrow"
+            id="prevButton"
+            onclick="showSlide(currentSlide - 1)"
+            aria-label="Алдыңғы бет"
+            title="Алдыңғы бет">
+        ←
+    </button>
+
+    <button class="arrow"
+            id="nextButton"
+            onclick="showSlide(currentSlide + 1)"
+            aria-label="Келесі бет"
+            title="Келесі бет">
+        →
+    </button>
+
+</div>
+
+<div class="progress-track">
+    <div id="progress"></div>
+</div>
+
+<!-- =====================================
+     ТӨМЕНГІ ПАНЕЛЬ
+====================================== -->
+
+<footer class="bottom">
+
+    <div class="bottom-group">
+
+        <span class="desktop-label">
+            ECO STATISTICS
+        </span>
+
+        <span id="pageNumber">01 / 08</span>
+
+    </div>
+
+    <div class="bottom-group">
+
+        <span id="timer">05:00</span>
+
+        <button id="startButton"
+                onclick="toggleTimer()">
+            Бастау
+        </button>
+
+        <button onclick="resetTimer()"
+                aria-label="Таймерді жаңарту">
+            ↻
+        </button>
+
+    </div>
+
+    <div class="bottom-group">
+
+        <span>Алматы</span>
+
+        <span id="clock">00:00:00</span>
+
+    </div>
+
+</footer>
+
+<!-- =====================================
+     ДЕРЕККӨЗДЕР ТЕРЕЗЕСІ
+====================================== -->
+
+<dialog id="sourcesDialog">
+
+    <button class="close-dialog"
+            onclick="document.getElementById('sourcesDialog').close()"
+            aria-label="Жабу">
+        ×
+    </button>
+
+    <h2>Ресми статистикалық дереккөздер</h2>
+
+    <div id="officialSources"></div>
+
+    <hr>
+
+    <h3>Фотосуреттердің дереккөздері</h3>
+
+    <div id="photoSources"></div>
+
+</dialog>
+
+<script>
+
+/* =====================================
+   23. НЕГІЗГІ АЙНЫМАЛЫЛАР
+===================================== */
+
+const $ = id => document.getElementById(id);
+
+const slideElement = $("slide");
+const workspace = $("workspace");
+const stage = $("stage");
+const canvas = $("canvas");
+
+let currentSlide = 0;
+let zoom = 100;
+let imageRequest = 0;
+let backgroundRequest = 0;
+
+/* =====================================
+   24. РЕСМИ ДЕРЕККӨЗДЕР
+===================================== */
+
+const sources = {
+
+    air: {
+
+        title:
+            "ҚР Ұлттық статистика бюросы — Атмосфералық ауаны қорғау, 2025 жыл",
+
+        url:
+            "https://stat.gov.kz/industries/environment/stat-eco/publications/304408/"
+
+    },
+
+    waste: {
+
+        title:
+            "ҚР Ұлттық статистика бюросы — Коммуналдық қалдықтар, 2025 жыл",
+
+        url:
+            "https://stat.gov.kz/news/zhinal-an-kommunaldy-aldy-tar-k-lemi-7-7-artty/"
+
+    },
+
+    energy: {
+
+        title:
+            "ҚР Энергетика министрлігі — Жаңартылатын энергетика көрсеткіштері",
+
+        url:
+            "https://www.gov.kz/memleket/entities/energo/press/news/details/1267234"
+
+    },
+
+    energy2024: {
+
+        title:
+            "ҚР Энергетика министрлігі — 2024 жылғы ЖЭК көрсеткіштері",
+
+        url:
+            "https://www.gov.kz/org/energo/press/news/details/1024332"
+
+    },
+
+    finance: {
+
+        title:
+            "ҚР Ұлттық статистика бюросы — Қоршаған ортаны қорғауға жұмсалған шығындар шоты, 2025 жыл",
+
+        url:
+            "https://stat.gov.kz/industries/environment/stat-speu/publications/513982/"
+
+    },
+
+    balance: {
+
+        title:
+            "ҚР Ұлттық статистика бюросы — Отын-энергетикалық баланс, 2025 жыл",
+
+        url:
+            "https://stat.gov.kz/industries/business-statistics/stat-energy/publications/509792/"
+
+    }
+
+};
+
+/* =====================================
+   25. НАҚТЫ СТАТИСТИКАЛЫҚ ДЕРЕКТЕР
+===================================== */
+
+const data = {
+
+    air: [
+
+        {year: 2021, value: 2407.5},
+
+        {year: 2022, value: 2314.7},
+
+        {year: 2023, value: 2257.5},
+
+        {year: 2024, value: 2271.4},
+
+        {year: 2025, value: 2280.9}
+
+    ],
+
+    regions: [
+
+        {name: "Павлодар облысы", value: 660},
+
+        {name: "Қарағанды облысы", value: 452.8},
+
+        {name: "Атырау облысы", value: 160.8},
+
+        {name: "Алматы қаласы", value: 49.6}
+
+    ],
+
+    waste: {
+
+        collected: 4.1,
+
+        sorted: 1.5,
+
+        collectedGrowth: 7.7,
+
+        sortedGrowth: 16.3,
+
+        paper: 9.4,
+
+        plastic: 9,
+
+        other: 81.6
+
+    },
+
+    energy: [
+
+        {year: 2022, value: 4.5},
+
+        {year: 2024, value: 6.43},
+
+        {year: 2025, value: 7}
+
+    ],
+
+    finance: {
+
+        total: 813.3,
+
+        current: 436.7,
+
+        investment: 376.6
+
+    }
+
+};
+
+/* Сандарды қазақша форматтау */
+
+function formatNumber(value, digits = 1) {
+
+    return Number(value).toLocaleString("kk-KZ", {
+
+        minimumFractionDigits: 0,
+
+        maximumFractionDigits: digits
+
+    });
+
+}
+
+function changePercent(oldValue, newValue) {
+
+    return (newValue - oldValue)
+        / oldValue * 100;
+
+}
+
+const airChange = changePercent(
+
+    data.air[3].value,
+
+    data.air[4].value
+
+);
+
+const energyChange = changePercent(4.5, 7);
+
+const energyPoints = 7 - 4.5;
+
+const regionShare =
+
+    (660 + 452.8) / 2280.9 * 100;
+
+const investmentShare =
+
+    data.finance.investment
+    / data.finance.total * 100;
+
+/* =====================================
+   26. ФОТОСУРЕТТЕР
+===================================== */
+
+function pexels(id, width = 1200) {
+
+    return "https://images.pexels.com/photos/"
+
+        + id
+
+        + "/pexels-photo-"
+
+        + id
+
+        + ".jpeg?auto=compress&cs=tinysrgb&w="
+
+        + width;
+
+}
+
+function makePhoto(id, width = 1200) {
+
+    return {
+
+        url: pexels(id, width),
+
+        source:
+            "https://www.pexels.com/photo/"
+            + id + "/"
+
+    };
+
+}
+
+/* ҚАЗАҚСТАННЫҢ ТАБИҒАТЫ — НЕГІЗГІ ФОН */
+
+const backgroundPhotos = [
+
+    makePhoto(24974885, 1920),
+
+    makePhoto(17301026, 1920),
+
+    makePhoto(17903416, 1920)
+
+];
+
+/* ӘР БЕТТЕ ӘРТҮРЛІ ФОТО */
+
+const photos = [
+
+    {
+        caption:
+            "Қазақстан табиғаты және тұрақты даму",
+
+        images: [
+            makePhoto(27706773),
+            makePhoto(27706770)
+        ]
+    },
+
+    {
+        caption:
+            "Атмосфералық шығарындылар — тақырыптық фото",
+
+        images: [
+            makePhoto(9861245),
+            makePhoto(9886297)
+        ]
+    },
+
+    {
+        caption:
+            "Өнеркәсіптік аймақтардың экологиялық әсері",
+
+        images: [
+            makePhoto(9209011),
+            makePhoto(6675078)
+        ]
+    },
+
+    {
+        caption:
+            "Қалдықтарды сұрыптау және қайта өңдеу",
+
+        images: [
+            makePhoto(9508986),
+            makePhoto(3735212)
+        ]
+    },
+
+    {
+        caption:
+            "Күн және жел энергетикасы",
+
+        images: [
+            makePhoto(29056690),
+            makePhoto(31635212)
+        ]
+    },
+
+    {
+        caption:
+            "Жасыл технологиялар және инвестициялар",
+
+        images: [
+            makePhoto(31635212),
+            makePhoto(29056690)
+        ]
+    },
+
+    {
+        caption:
+            "Қалдықтарды бөлек жинау",
+
+        images: [
+            makePhoto(3735212),
+            makePhoto(9508986)
+        ]
+    },
+
+    {
+        caption:
+            "Қазақстанның жасыл болашағы",
+
+        images: [
+            makePhoto(17301026),
+            makePhoto(9399130)
+        ]
+    }
+
+];
+
+/* =====================================
+   27. БӨЛШЕКТЕР МЕН ФОРМУЛАЛАР
+===================================== */
+
+function fraction(top, bottom) {
+
+    return `
+
+        <span class="fraction">
+
+            <span class="numerator">
+
+                ${top}
+
+            </span>
+
+            <span class="denominator">
+
+                ${bottom}
+
+            </span>
+
+        </span>
+
+    `;
+
+}
+
+function formulaCard(title, formula, result, note = "") {
+
+    return `
+
+        <div class="formula-card">
+
+            <div class="formula-title">
+
+                ${title}
+
+            </div>
+
+            <div class="formula">
+
+                ${formula}
+
+            </div>
+
+            <div class="formula-result">
+
+                ${result}
+
+            </div>
+
+            ${note
+                ? `<div class="formula-note">${note}</div>`
+                : ""}
+
+        </div>
+
+    `;
+
+}
+
+/* =====================================
+   28. СЫЗЫҚТЫҚ ГРАФИК
+
+   Атмосфералық шығарындылар.
+===================================== */
+
+function airChart() {
+
+    const values = data.air;
+
+    const min = 2200;
+    const max = 2500;
+
+    const x = i => 65 + i * 119;
+
+    const y = value =>
+
+        215 - (value - min)
+        / (max - min) * 175;
+
+    const points = values.map(
+
+        (item, i) =>
+
+            `${x(i)},${y(item.value)}`
+
+    ).join(" ");
+
+    const grid = [2200, 2300, 2400, 2500]
+        .map(value => `
+
+            <line x1="60"
+                  y1="${y(value)}"
+                  x2="550"
+                  y2="${y(value)}"
+                  stroke="#d6e5da"/>
+
+            <text x="49"
+                  y="${y(value) + 4}"
+                  text-anchor="end"
+                  fill="#63796b"
+                  font-size="12">
+
+                ${value}
+
+            </text>
+
+        `).join("");
+
+    const dots = values.map((item, i) => `
+
+        <circle cx="${x(i)}"
+                cy="${y(item.value)}"
+                r="5"
+                fill="#087b46"
+                stroke="white"
+                stroke-width="2">
+
+            <title>
+
+                ${item.year}: ${item.value} мың тонна
+
+            </title>
+
+        </circle>
+
+        <text x="${x(i)}"
+              y="${y(item.value) - 13}"
+              text-anchor="middle"
+              fill="#103e2c"
+              font-size="13"
+              font-weight="bold">
+
+            ${formatNumber(item.value)}
+
+        </text>
+
+        <text x="${x(i)}"
+              y="240"
+              text-anchor="middle"
+              fill="#526b5c"
+              font-size="13">
+
+            ${item.year}
+
+        </text>
+
+    `).join("");
+
+    return `
+
+        <div class="chart-box">
+
+            <div class="chart-title">
+
+                Атмосфералық шығарындылар динамикасы
+
+            </div>
+
+            <div class="chart-subtitle">
+
+                Мың тонна • 2021–2025 жылдар
+
+            </div>
+
+            <svg class="line-chart"
+                 viewBox="0 0 580 265"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img"
+                 aria-label="2021–2025 жылдардағы стационарлық шығарындылар графигі">
+
+                <rect width="580"
+                      height="265"
+                      rx="10"
+                      fill="#f4faf5"/>
+
+                ${grid}
+
+                <polyline points="${points}"
+                          fill="none"
+                          stroke="#168b58"
+                          stroke-width="4"
+                          stroke-linejoin="round"
+                          stroke-linecap="round"/>
+
+                ${dots}
+
+            </svg>
+
+            <div class="chart-source">
+
+                Тік ось 2200 мың тоннадан басталады.
+
+                <br>
+
+                <a href="${sources.air.url}"
+                   target="_blank"
+                   rel="noopener">
+
+                    ҚР Ұлттық статистика бюросы
+
+                </a>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+/* =====================================
+   29. БАҒАНДЫ ДИАГРАММАЛАР
+===================================== */
+
+function barChart(title, subtitle, items, max, source) {
+
+    const rows = items.map(item => `
+
+        <div class="bar-row">
+
+            <div class="bar-label">
+
+                <span>${item.label}</span>
+
+                <strong style="color:${item.color || "#087b46"}">
+
+                    ${item.display}
+
+                </strong>
+
+            </div>
+
+            <div class="track">
+
+                <div class="bar"
+                     style="
+                        --value:${item.value / max * 100}%;
+                        --color:${item.color || "#087b46"};
+                     ">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+    return `
+
+        <div class="chart-box">
+
+            <div class="chart-title">
+
+                ${title}
+
+            </div>
+
+            <div class="chart-subtitle">
+
+                ${subtitle}
+
+            </div>
+
+            ${rows}
+
+            <div class="chart-source">
+
+                <a href="${source.url}"
+                   target="_blank"
+                   rel="noopener">
+
+                    Ресми дереккөз
+
+                </a>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+function regionChart() {
+
+    const colors = [
+
+        "#c62828",
+
+        "#d88726",
+
+        "#1565c0",
+
+        "#168b58"
+
+    ];
+
+    return barChart(
+
+        "Өңірлер бойынша шығарындылар",
+
+        "2025 жыл • мың тонна • таңдалған өңірлер",
+
+        data.regions.map((item, i) => ({
+
+            label: item.name,
+
+            value: item.value,
+
+            display: formatNumber(item.value),
+
+            color: colors[i]
+
+        })),
+
+        660,
+
+        sources.air
+
+    );
+
+}
+
+function energyChart() {
+
+    return barChart(
+
+        "Жаңартылатын энергия үлесі",
+
+        "Жалпы электр энергиясы өндірісіндегі үлесі",
+
+        data.energy.map((item, i) => ({
+
+            label: item.year + " жыл",
+
+            value: item.value,
+
+            display:
+                formatNumber(item.value, 2) + "%",
+
+            color:
+                ["#75a8dc", "#53b47d", "#087b46"][i]
+
+        })),
+
+        10,
+
+        sources.energy
+
+    );
+
+}
+
+/* =====================================
+   30. ДӨҢГЕЛЕК ДИАГРАММАЛАР
+===================================== */
+
+function donutChart(title, subtitle, items, center, source) {
+
+    let start = 0;
+
+    const segments = items.map(item => {
+
+        const end = start + item.value;
+
+        const result =
+
+            `${item.color} ${start}% ${end}%`;
+
+        start = end;
+
+        return result;
+
+    }).join(",");
+
+    const legend = items.map(item => `
+
+        <div class="legend-item">
+
+            <span class="legend-color"
+                  style="background:${item.color}">
+
+            </span>
+
+            <span>
+
+                ${item.label} —
+
+                <strong>
+
+                    ${formatNumber(item.value)}%
+
+                </strong>
+
+            </span>
+
+        </div>
+
+    `).join("");
+
+    return `
+
+        <div class="chart-box">
+
+            <div class="chart-title">
+
+                ${title}
+
+            </div>
+
+            <div class="chart-subtitle">
+
+                ${subtitle}
+
+            </div>
+
+            <div class="donut-layout">
+
+                <div class="donut"
+                     role="img"
+                     aria-label="${title}"
+                     style="background:conic-gradient(${segments})">
+
+                    <div class="donut-center">
+
+                        <strong>${center}</strong>
+
+                        <small>2025 жыл</small>
+
+                    </div>
+
+                </div>
+
+                <div class="legend">
+
+                    ${legend}
+
+                </div>
+
+            </div>
+
+            <div class="chart-source">
+
+                <a href="${source.url}"
+                   target="_blank"
+                   rel="noopener">
+
+                    ҚР Ұлттық статистика бюросы
+
+                </a>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+function wasteChart() {
+
+    return donutChart(
+
+        "Сұрыпталған қалдықтардың құрамы",
+
+        "Жалпы сұрыпталған қалдық көлемінің үлесі",
+
+        [
+
+            {
+                label: "Қағаз және картон",
+                value: 9.4,
+                color: "#168b58"
+            },
+
+            {
+                label: "Пластик",
+                value: 9,
+                color: "#1565c0"
+            },
+
+            {
+                label: "Басқа қалдықтар",
+                value: 81.6,
+                color: "#c5d7c9"
+            }
+
+        ],
+
+        "100%",
+
+        sources.waste
+
+    );
+
+}
+
+function financeChart() {
+
+    return donutChart(
+
+        "Экологиялық шығындардың құрылымы",
+
+        "Жалпы шығындар — 813,3 млрд теңге",
+
+        [
+
+            {
+
+                label: "Ағымдағы шығындар",
+
+                value:
+                    data.finance.current
+                    / data.finance.total * 100,
+
+                color: "#1565c0"
+
+            },
+
+            {
+
+                label: "Инвестициялар",
+
+                value: investmentShare,
+
+                color: "#168b58"
+
+            }
+
+        ],
+
+        "100%",
+
+        sources.finance
+
+    );
+
+}
+
+/* =====================================
+   31. ИНТЕРАКТИВТІ КАЛЬКУЛЯТОР
+===================================== */
+
+let calculatorState = {
+
+    amount: 1000,
+
+    percent: 20
+
+};
+
+function calculatorHTML() {
+
+    return `
+
+        <div class="calculator">
+
+            <h3>
+
+                Экологиялық математикалық модель
+
+            </h3>
+
+            <label for="wasteAmount">
+
+                Бастапқы қалдық көлемі, кг
+
+            </label>
+
+            <input type="number"
+                   id="wasteAmount"
+                   min="0"
+                   max="1000000000"
+                   value="${calculatorState.amount}"
+                   oninput="calculateEco()">
+
+            <div class="calculator-value">
+
+                <span>Қалдықтарды азайту</span>
+
+                <strong class="green"
+                        id="percentValue">
+
+                    ${calculatorState.percent}%
+
+                </strong>
+
+            </div>
+
+            <input type="range"
+                   id="reducePercent"
+                   min="0"
+                   max="100"
+                   step="1"
+                   value="${calculatorState.percent}"
+                   aria-label="Қалдықтарды азайту пайызы"
+                   oninput="calculateEco()">
+
+            <div class="calc-result">
+
+                <small>
+
+                    Алдын алынатын қалдық көлемі
+
+                </small>
+
+                <strong id="savedWaste">
+
+                    200 кг
+
+                </strong>
+
+            </div>
+
+            <div class="calc-result">
+
+                <small>
+
+                    Қалған қалдық көлемі
+
+                </small>
+
+                <strong id="remainingWaste"
+                        class="blue">
+
+                    800 кг
+
+                </strong>
+
+            </div>
+
+            <div class="formula-note">
+
+                Бұл — математикалық үлгі,
+                нақты статистикалық болжам емес.
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+function calculateEco() {
+
+    if (!$("wasteAmount")) return;
+
+    const raw = Number($("wasteAmount").value);
+
+    const amount = Number.isFinite(raw)
+
+        ? Math.max(0, Math.min(1000000000, raw))
+
+        : 0;
+
+    const percent = Number(
+
+        $("reducePercent").value
+
+    );
+
+    calculatorState.amount = amount;
+
+    calculatorState.percent = percent;
+
+    const saved = amount * percent / 100;
+
+    const remaining = amount - saved;
+
+    $("percentValue").textContent =
+
+        percent + "%";
+
+    $("savedWaste").textContent =
+
+        formatNumber(saved, 2) + " кг";
+
+    $("remainingWaste").textContent =
+
+        formatNumber(remaining, 2) + " кг";
+
+}
+
+/* =====================================
+   32. ПРЕЗЕНТАЦИЯНЫҢ 8 БЕТІ
+===================================== */
+
+const slides = [
+
+    /* =================================
+       1-БЕТ. КІРІСПЕ
+       25 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Кіріспе",
+
+        label:
+            "ПРИНТМЕДИА ТЕХНОЛОГИЯЛАР КОЛЛЕДЖІ",
+
+        duration: 25,
+
+        heading: `
+
+            <span class="green">
+                Қазақстанның экологиялық
+                трендтері
+            </span>
+
+            сандар тілімен
+
+        `,
+
+        text: `
+
+            <p>
+
+                Қайырлы күн, құрметті конференция
+                қатысушылары!
+
+            </p>
+
+            <p>
+
+                Бүгінгі баяндамамыздың тақырыбы —
+                <strong class="green">
+                    «Қазақстанның экологиялық
+                    трендтері сандар тілімен».
+                </strong>
+
+            </p>
+
+            <p>
+
+                Математика бізге қоршаған ортадағы
+                өзгерістерді нақты бағалауға
+                мүмкіндік береді.
+
+                Статистикалық деректер,
+                <strong class="blue">
+                    пайыздық көрсеткіштер,
+                    графиктер мен диаграммалар
+                </strong>
+                арқылы еліміздің экологиялық
+                жағдайын талдаймыз.
+
+            </p>
+
+        `,
+
+        message:
+            "1 желтоқсан 2026 жыл • Конференция"
+
+    },
+
+    /* =================================
+       2-БЕТ. АТМОСФЕРАЛЫҚ АУА
+       35 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Атмосфералық шығарындылар",
+
+        label:
+            "01 • СТАТИСТИКА ЖӘНЕ ДИНАМИКА",
+
+        duration: 35,
+
+        heading: `
+
+            Қазақстандағы
+
+            <span class="red">
+                атмосфералық шығарындылар
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                Ұлттық статистика бюросының
+                мәліметі бойынша, 2025 жылы
+                Қазақстандағы стационарлық
+                көздерден атмосфераға
+
+                <strong class="red">
+                    2 280,9 мың тонна
+                </strong>
+
+                ластаушы зат шығарылған.
+
+            </p>
+
+            <p>
+
+                2024 жылы бұл көрсеткіш
+                2 271,4 мың тонна болған.
+
+                Пайыздық өзгерісті математикалық
+                формула арқылы анықтаймыз.
+
+            </p>
+
+            ${formulaCard(
+
+                "2024–2025 жылдардағы өзгеріс",
+
+                fraction(
+                    "2280,9 − 2271,4",
+                    "2271,4"
+                ) + " × 100%",
+
+                "≈ " + formatNumber(airChange) + "%",
+
+                "Шығарындылар көлемінің өсуі"
+
+            )}
+
+            <p>
+
+                Графиктен 2021–2023 жылдардағы
+                төмендеуді және кейінгі екі жылдағы
+                аздаған өсімді көреміз.
+
+            </p>
+
+        `,
+
+        chart: airChart,
+
+        message: `
+
+            Экологиялық өзгерістерді бағалау үшін
+            бірнеше жылдың деректерін салыстыру қажет.
+
+        `
+
+    },
+
+    /* =================================
+       3-БЕТ. ӨҢІРЛЕРДІ САЛЫСТЫРУ
+       40 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Өңірлік статистика",
+
+        label:
+            "02 • САЛЫСТЫРМАЛЫ ТАЛДАУ",
+
+        duration: 40,
+
+        heading: `
+
+            Өңірлердің
+
+            <span class="blue">
+                экологиялық көрсеткіштері
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                Қазақстанның әр өңіріндегі
+                стационарлық шығарындылар
+                көлемі әртүрлі.
+
+                Бұл өнеркәсіптің орналасуы
+                мен өндіріс құрылымына байланысты.
+
+            </p>
+
+            <div class="stat-grid">
+
+                <div class="stat-card red-card">
+
+                    <span class="stat-number">
+
+                        660
+
+                    </span>
+
+                    <span class="stat-unit">
+
+                        мың тонна
+
+                    </span>
+
+                    <div class="stat-label">
+
+                        Павлодар облысы
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card blue-card">
+
+                    <span class="stat-number">
+
+                        452,8
+
+                    </span>
+
+                    <span class="stat-unit">
+
+                        мың тонна
+
+                    </span>
+
+                    <div class="stat-label">
+
+                        Қарағанды облысы
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p>
+
+                Осы екі облыстың республикалық
+                көрсеткіштегі жиынтық үлесін
+                анықтайық.
+
+            </p>
+
+            ${formulaCard(
+
+                "Жалпы көлемдегі үлес",
+
+                fraction(
+                    "660 + 452,8",
+                    "2280,9"
+                ) + " × 100%",
+
+                "≈ " + formatNumber(regionShare) + "%"
+
+            )}
+
+            <p>
+
+                Демек, бұл екі облыс елдегі
+                стационарлық шығарындылардың
+                жартысына жуық бөлігін құрайды.
+
+            </p>
+
+        `,
+
+        chart: regionChart,
+
+        message: `
+
+            Салыстырмалы талдау экологиялық
+            шаралардың қай өңірлерде маңызды
+            екенін анықтауға көмектеседі.
+
+        `
+
+    },
+
+    /* =================================
+       4-БЕТ. ҚАЛДЫҚТАР
+       40 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Қалдықтар статистикасы",
+
+        label:
+            "03 • ҚАЛДЫҚТАР ЖӘНЕ ПАЙЫЗДАР",
+
+        duration: 40,
+
+        heading: `
+
+            Қазақстандағы
+
+            <span class="green">
+                коммуналдық қалдықтар
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                2025 жылы елімізде жиналған
+                коммуналдық қалдықтардың көлемі
+                <strong class="red">
+                    4,1 миллион тоннаға
+                </strong>
+                жетті.
+
+                Бұл алдыңғы жылмен салыстырғанда
+                7,7 пайызға жоғары.
+
+            </p>
+
+            <div class="stat-grid">
+
+                <div class="stat-card red-card">
+
+                    <span class="stat-number">
+
+                        4,1
+
+                    </span>
+
+                    <span class="stat-unit">
+
+                        млн тонна
+
+                    </span>
+
+                    <div class="stat-label">
+
+                        Жиналған қалдықтар
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span class="stat-number">
+
+                        1,5
+
+                    </span>
+
+                    <span class="stat-unit">
+
+                        млн тонна
+
+                    </span>
+
+                    <div class="stat-label">
+
+                        Сұрыпталған қалдықтар
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p>
+
+                Сұрыпталған қалдықтар көлемі бір жылда
+
+                <strong class="green">
+                    16,3%-ға
+                </strong>
+
+                артқан.
+
+            </p>
+
+            <p>
+
+                Олардың құрамында қағаз бен картонның
+                үлесі 9,4%, ал пластиктің үлесі 9%
+                болды.
+
+                Бұл көрсеткіштерді дөңгелек
+                диаграмма арқылы көре аламыз.
+
+            </p>
+
+        `,
+
+        chart: wasteChart,
+
+        message: `
+
+            Қалдықтарды сұрыптау мен олардың
+            нақты қайта өңделуі — екі түрлі көрсеткіш.
+
+        `
+
+    },
+
+    /* =================================
+       5-БЕТ. ЖАСЫЛ ЭНЕРГИЯ
+       40 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Жаңартылатын энергия",
+
+        label:
+            "04 • ОҢ ЭКОЛОГИЯЛЫҚ ТРЕНД",
+
+        duration: 40,
+
+        heading: `
+
+            Қазақстандағы
+
+            <span class="green">
+                жасыл энергетиканың өсуі
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                Жаңартылатын энергетика —
+                Қазақстанның экологиялық
+                дамуындағы маңызды бағыттардың бірі.
+
+            </p>
+
+            <p>
+
+                2022 жылы жаңартылатын энергия
+                көздерінің электр энергиясын
+                өндірудегі үлесі 4,5% болса,
+                2025 жылы
+
+                <strong class="green">
+                    7%-ға
+                </strong>
+
+                жетті.
+
+            </p>
+
+            ${formulaCard(
+
+                "Салыстырмалы пайыздық өсім",
+
+                fraction(
+                    "7 − 4,5",
+                    "4,5"
+                ) + " × 100%",
+
+                "≈ " + formatNumber(energyChange) + "%"
+
+            )}
+
+            <p>
+
+                Бұл көрсеткіштің үлесі
+
+                <strong class="blue">
+                    ${formatNumber(energyPoints)}
+                    пайыздық тармаққа
+                </strong>
+
+                өскенін білдіреді.
+
+                Ал салыстырмалы өсім 55,6%-ды құрайды.
+
+            </p>
+
+        `,
+
+        chart: energyChart,
+
+        message: `
+
+            Пайыз бен пайыздық тармақты
+            бір-бірінен ажырата білу маңызды.
+
+        `
+
+    },
+
+    /* =================================
+       6-БЕТ. ЭКОЛОГИЯЛЫҚ ШЫҒЫНДАР
+       40 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Экологиялық инвестициялар",
+
+        label:
+            "05 • ЭКОНОМИКА ЖӘНЕ МАТЕМАТИКА",
+
+        duration: 40,
+
+        heading: `
+
+            Қоршаған ортаны қорғауға
+
+            <span class="green">
+                жұмсалған қаражат
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                2025 жылғы қоршаған ортаны қорғау
+                шығындары шоты бойынша Қазақстанда
+                табиғатты қорғауға жұмсалған
+                жалпы шығындар
+
+                <strong class="green">
+                    813,3 миллиард теңгені
+                </strong>
+
+                құрады.
+
+            </p>
+
+            <div class="stat-grid">
+
+                <div class="stat-card blue-card">
+
+                    <span class="stat-number">
+
+                        436,7
+
+                    </span>
+
+                    <span class="stat-unit">
+
+                        млрд теңге
+
+                    </span>
+
+                    <div class="stat-label">
+
+                        Ағымдағы шығындар
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span class="stat-number">
+
+                        376,6
+
+                    </span>
+
+                    <span class="stat-unit">
+
+                        млрд теңге
+
+                    </span>
+
+                    <div class="stat-label">
+
+                        Инвестициялар
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            ${formulaCard(
+
+                "Инвестициялардың жалпы шығындардағы үлесі",
+
+                fraction(
+                    "376,6",
+                    "813,3"
+                ) + " × 100%",
+
+                "≈ " + formatNumber(investmentShare) + "%"
+
+            )}
+
+            <p>
+
+                Қаржының көлемін ғана емес,
+                жұмсалу тиімділігін де бағалау қажет.
+
+            </p>
+
+        `,
+
+        chart: financeChart,
+
+        message: `
+
+            Математикалық талдау экологиялық
+            инвестицияларды бағалауға мүмкіндік береді.
+
+        `
+
+    },
+
+    /* =================================
+       7-БЕТ. ИНТЕРАКТИВТІ ЕСЕП
+       45 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Математикалық модель",
+
+        label:
+            "06 • ИНТЕРАКТИВТІ ЭКОКАЛЬКУЛЯТОР",
+
+        duration: 45,
+
+        heading: `
+
+            Экологиялық мәселені
+
+            <span class="blue">
+                математика арқылы бағалау
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                Математикалық модель арқылы
+                қалдықтарды азайтудың ықтимал
+                нәтижесін есептеуге болады.
+
+            </p>
+
+            <p>
+
+                Мысалы, кәсіпорында 1000 килограмм
+                қалдық түзіледі деп алайық.
+
+                Егер оның көлемін 20 пайызға
+                азайтсақ, нәтижесі қандай болады?
+
+            </p>
+
+            ${formulaCard(
+
+                "Қалдық көлемінің азаюы",
+
+                "1000 × " + fraction("20", "100"),
+
+                "200 кг"
+
+            )}
+
+            <p>
+
+                Демек, 200 килограмм қалдықтың
+                түзілуіне жол берілмейді,
+                ал қалған көлем 800 килограмм болады.
+
+                Бұл — қарапайым математикалық модель.
+
+            </p>
+
+        `,
+
+        chart: calculatorHTML,
+
+        message: `
+
+            Бастапқы деректерді өзгертіп,
+            әртүрлі математикалық нәтижелерді
+            салыстыруға болады.
+
+        `
+
+    },
+
+    /* =================================
+       8-БЕТ. ҚОРЫТЫНДЫ
+       35 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Қорытынды",
+
+        type: "thanks",
+
+        label:
+            "07 • МАТЕМАТИКА ЖӘНЕ ТҰРАҚТЫ ДАМУ",
+
+        duration: 35,
+
+        heading: `
+
+            <span class="green">
+                Нақты деректер
+            </span>
+
+            — тұрақты болашақтың негізі
+
+        `,
+
+        text: `
+
+            <p>
+
+                Қорытындылай келе, Қазақстанның
+                экологиялық жағдайын бағалауда
+                математиканың маңызы зор.
+
+            </p>
+
+            <p>
+
+                Статистикалық талдау атмосфералық
+                ластану мен қалдықтар көлемінің
+                өзгерісін анықтауға, жаңартылатын
+                энергетиканың дамуын бағалауға
+                мүмкіндік береді.
+
+            </p>
+
+            <p>
+
+                <strong class="green">
+                    Математика, ғылым және
+                    экологиялық жауапкершілік
+                </strong>
+
+                біріккенде тұрақты даму үшін
+                негізделген шешімдер қабылдай аламыз.
+
+            </p>
+
+            <div class="eco-tags">
+
+                <span>Математика</span>
+
+                <span>Статистика</span>
+
+                <span>Экология</span>
+
+                <span>Тұрақты даму</span>
+
+            </div>
+
+        `,
+
+        message:
+
+            "Назарларыңызға рақмет!"
+
+    }
+
+];
+
+/* =====================================
+   33. ФОТОСУРЕТТЕРДІ ЖҮКТЕУ
+===================================== */
+
+const imageCache = new Map();
+
+const customPhotos = new Map();
+
+function checkImage(url) {
+
+    if (imageCache.has(url)) {
+
+        return imageCache.get(url);
+
+    }
+
+    const promise = new Promise((resolve, reject) => {
+
+        const image = new Image();
+
+        image.referrerPolicy = "no-referrer";
+
+        const timeout = setTimeout(() => {
+
+            image.onload = null;
+            image.onerror = null;
+
+            reject(new Error("Фото жүктелмеді"));
+
+        }, 6000);
+
+        image.onload = () => {
+
+            clearTimeout(timeout);
+
+            if (image.naturalWidth > 0) {
+
+                resolve(url);
+
+            } else {
+
+                reject(new Error("Фото жарамсыз"));
+
+            }
+
+        };
+
+        image.onerror = () => {
+
+            clearTimeout(timeout);
+
+            reject(new Error("Фото ашылмады"));
+
+        };
+
+        image.src = url;
+
+    });
+
+    imageCache.set(url, promise);
+
+    promise.catch(() => {
+
+        imageCache.delete(url);
+
+    });
+
+    return promise;
+
+}
+
+async function findPhoto(images) {
+
+    for (const image of images) {
+
+        try {
+
+            await checkImage(image.url);
+
+            return image;
+
+        } catch {
+
+            console.warn(
+
+                "Фото ашылмады:",
+
+                image.url
+
+            );
+
+        }
+
+    }
+
+    return null;
+
+}
+
+/* =====================================
+   34. НЕГІЗГІ ФОТОФОН
+===================================== */
+
+async function loadBackground() {
+
+    const request = ++backgroundRequest;
+
+    const result = await findPhoto(backgroundPhotos);
+
+    if (request !== backgroundRequest) return;
+
+    if (result) {
+
+        document.documentElement.style.setProperty(
+
+            "--photo-bg",
+
+            `url("${result.url}")`
+
+        );
+
+    }
+
+}
+
+/* =====================================
+   35. ОҢ ЖАҚТАҒЫ ФОТО
+===================================== */
+
+async function loadSlidePhoto(index) {
+
+    const request = ++imageRequest;
+
+    const photo = photos[index];
+
+    const img = $("mainPhoto");
+
+    const blur =
+        slideElement.querySelector(".photo-blur");
+
+    const status =
+        slideElement.querySelector(".photo-status");
+
+    const source = $("currentPhotoSource");
+
+    if (!img || !blur || !status || !source) return;
+
+    status.hidden = false;
+
+    status.textContent = "Фотосурет жүктелуде...";
+
+    let result;
+
+    if (customPhotos.has(index)) {
+
+        result = {
+
+            url: customPhotos.get(index),
+
+            source: null
+
+        };
+
+    } else {
+
+        result = await findPhoto(photo.images);
+
+    }
+
+    if (request !== imageRequest) return;
+
+    if (result) {
+
+        img.src = result.url;
+
+        img.hidden = false;
+
+        blur.style.backgroundImage =
+
+            `url("${result.url}")`;
+
+        status.hidden = true;
+
+        if (result.source) {
+
+            source.href = result.source;
+
+            source.textContent =
+                "Фотосурет дереккөзі";
+
+        } else {
+
+            source.removeAttribute("href");
+
+            source.textContent =
+                "Компьютерден таңдалған фото";
+
+        }
+
+    } else {
+
+        img.hidden = true;
+
+        status.hidden = false;
+
+        status.innerHTML = `
+
+            <div>
+
+                <p>Фотосурет жүктелмеді.</p>
+
+                <button class="tool"
+                        onclick="loadSlidePhoto(currentSlide)">
+
+                    Қайта жүктеу
+
+                </button>
+
+                <br><br>
+
+                <button class="tool"
+                        onclick="choosePhoto(false)">
+
+                    Фото таңдау
+
+                </button>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+/* =====================================
+   36. ФОТО НЕМЕСЕ ФОНДЫ АУЫСТЫРУ
+===================================== */
+
+let chooseBackground = false;
+
+let selectedSlide = 0;
+
+function choosePhoto(isBackground) {
+
+    chooseBackground = isBackground;
+
+    selectedSlide = currentSlide;
+
+    $("photoInput").click();
+
+}
+
+$("photoInput").addEventListener("change", event => {
+
+    const file = event.target.files[0];
+
+    if (!file || !file.type.startsWith("image/")) {
+
+        return;
+
+    }
+
+    const isBackground = chooseBackground;
+
+    const index = selectedSlide;
+
+    const reader = new FileReader();
+
+    reader.onload = async () => {
+
+        const url = reader.result;
+
+        try {
+
+            await checkImage(url);
+
+        } catch {
+
+            alert("Фотосуретті ашу мүмкін болмады.");
+
+            return;
+
+        }
+
+        if (isBackground) {
+
+            backgroundRequest++;
+
+            document.documentElement.style.setProperty(
+
+                "--photo-bg",
+
+                `url("${url}")`
+
+            );
+
+        } else {
+
+            customPhotos.set(index, url);
+
+            if (currentSlide === index) {
+
+                loadSlidePhoto(index);
+
+            }
+
+        }
+
+    };
+
+    reader.readAsDataURL(file);
+
+    event.target.value = "";
+
+});
+
+/* =====================================
+   37. СЛАЙДТАРДЫ КӨРСЕТУ
+===================================== */
+
+function showSlide(index) {
+
+    if (index < 0 || index >= slides.length) {
+
+        return;
+
+    }
+
+    currentSlide = index;
+
+    const item = slides[index];
+
+    const photo = photos[index];
+
+    slideElement.className =
+        item.type || "normal";
+
+    const extra = item.type === "thanks"
+
+        ? `<h2 class="thanks-title">
+                ${item.message}
+           </h2>`
+
+        : `<div class="message">
+                ${item.message}
+           </div>`;
+
+    const chart = item.chart
+
+        ? item.chart()
+
+        : "";
+
+    slideElement.innerHTML = `
+
+        <!-- БӨЛІМ АТАУЫ -->
+
+        <div class="top-label reveal">
+
+            ${item.label}
+
+        </div>
+
+        <!-- НЕГІЗГІ ТАҚЫРЫП -->
+
+        <h1 class="slide-heading reveal">
+
+            ${item.heading}
+
+        </h1>
+
+        <div class="columns">
+
+            <!-- СОЛ ЖАҚТАҒЫ МӘТІН -->
+
+            <section class="text-card reveal">
+
+                <div class="reading-text">
+
+                    ${item.text}
+
+                </div>
+
+                ${extra}
+
+            </section>
+
+            <!-- ОҢ ЖАҚТАҒЫ ФОТО -->
+
+            <figure class="photo-card reveal
+                    ${chart ? "has-chart" : ""}">
+
+                <div class="photo-area">
+
+                    <div class="photo-blur"></div>
+
+                    <img id="mainPhoto"
+                         alt="${photo.caption}"
+                         referrerpolicy="no-referrer"
+                         hidden>
+
+                    <div class="photo-status">
+
+                        Фотосурет жүктелуде...
+
+                    </div>
+
+                </div>
+
+                <figcaption class="photo-caption">
+
+                    ${photo.caption}
+
+                    <span class="photo-credit">
+
+                        <a id="currentPhotoSource"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Фотосурет дереккөзі
+
+                        </a>
+
+                    </span>
+
+                </figcaption>
+
+                ${chart}
+
+            </figure>
+
+        </div>
+
+        <!-- ТӨМЕНГІ АҚ РАМКА -->
+
+        <div class="slide-footer">
+
+            <span>
+
+                ЭКОЛОГИЯ • МАТЕМАТИКА • ҚАЗАҚСТАН • 2026
+
+            </span>
+
+            <span>
+
+                ${index + 1} / ${slides.length}
+
+            </span>
+
+        </div>
+
+    `;
+
+    $("pageNumber").textContent =
+
+        String(index + 1).padStart(2, "0")
+
+        + " / " +
+
+        String(slides.length).padStart(2, "0");
+
+    $("prevButton").disabled = index === 0;
+
+    $("nextButton").disabled =
+
+        index === slides.length - 1;
+
+    $("progress").style.width =
+
+        ((index + 1) / slides.length * 100) + "%";
+
+    document.querySelectorAll(".nav-button")
+
+        .forEach((button, i) => {
+
+            button.classList.toggle(
+
+                "active",
+
+                i === index
+
+            );
+
+            if (i === index) {
+
+                button.setAttribute(
+                    "aria-current",
+                    "page"
+                );
+
+            } else {
+
+                button.removeAttribute("aria-current");
+
+            }
+
+        });
+
+    if (index === 6) {
+
+        calculateEco();
+
+    }
+
+    updateZoom();
+
+    workspace.scrollTo(0, 0);
+
+    loadSlidePhoto(index);
+
+}
+
+/* =====================================
+   38. СОЛ ЖАҚ МӘЗІР
+===================================== */
+
+slides.forEach((item, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "nav-button";
+
+    button.innerHTML = `
+
+        <span class="nav-number">
+
+            ${String(index + 1).padStart(2, "0")}
+
+        </span>
+
+        <span>${item.title}</span>
+
+    `;
+
+    button.title =
+
+        item.title + " • " + item.duration + " секунд";
+
+    button.addEventListener("click", () => {
+
+        if (window.innerWidth <= 760) {
+
+            document.body.classList.add("menu-hidden");
+
+        }
+
+        showSlide(index);
+
+    });
+
+    $("navigation").appendChild(button);
+
+});
+
+/* =====================================
+   39. МАСШТАБ 25–300%
+
+   100% — қалыпты көрініс.
+   25–75% — фото мәтіннің астында.
+   125–300% — жақындату.
+===================================== */
+
+function updateZoom() {
+
+    const availableWidth = Math.max(
+
+        100,
+
+        workspace.clientWidth
+
+    );
+
+    const availableHeight = Math.max(
+
+        100,
+
+        workspace.clientHeight
+
+    );
+
+    const mobile = window.innerWidth <= 760;
+
+    const stacked = zoom < 100 || mobile;
+
+    slideElement.classList.toggle(
+
+        "stacked",
+
+        stacked
+
+    );
+
+    const naturalWidth = stacked
+
+        ? (
+
+            mobile
+
+                ? availableWidth
+
+                : Math.min(900, availableWidth)
+
+          )
+
+        : availableWidth;
+
+    slideElement.style.width =
+
+        naturalWidth + "px";
+
+    slideElement.style.minHeight =
+
+        stacked ? "0px" : availableHeight + "px";
+
+    const unit = mobile
+
+        ? .78
+
+        : Math.max(
+
+            .7,
+
+            Math.min(1.3, naturalWidth / 1050)
+
+        );
+
+    slideElement.style.setProperty(
+
+        "--unit",
+
+        unit + "px"
+
+    );
+
+    const naturalHeight =
+
+        slideElement.offsetHeight;
+
+    const scale = zoom / 100;
+
+    const width =
+
+        Math.ceil(naturalWidth * scale);
+
+    const height =
+
+        Math.ceil(naturalHeight * scale);
+
+    slideElement.style.transform =
+
+        `scale(${scale})`;
+
+    stage.style.width = width + "px";
+
+    stage.style.height = height + "px";
+
+    canvas.style.width =
+
+        Math.max(width, availableWidth) + "px";
+
+    canvas.style.height =
+
+        Math.max(height, availableHeight) + "px";
+
+    $("zoomValue").textContent = zoom + "%";
+
+    $("zoomSlider").value = zoom;
+
+}
+
+function setZoom(value) {
+
+    zoom = Math.max(
+
+        25,
+
+        Math.min(300, Number(value))
+
+    );
+
+    updateZoom();
+
+    workspace.scrollTo(0, 0);
+
+}
+
+function changeZoom(amount) {
+
+    setZoom(zoom + amount);
+
+}
+
+$("zoomSlider").addEventListener("input", event => {
+
+    setZoom(event.target.value);
+
+});
+
+window.addEventListener("resize", updateZoom);
+
+if ("ResizeObserver" in window) {
+
+    const observer = new ResizeObserver(() => {
+
+        updateZoom();
+
+    });
+
+    observer.observe(workspace);
+
+    observer.observe(slideElement);
+
+}
+
+if (document.fonts) {
+
+    document.fonts.ready.then(updateZoom);
+
+}
+
+/* =====================================
+   40. МӘЗІРДІ ЖАСЫРУ
+===================================== */
+
+function toggleMenu() {
+
+    document.body.classList.toggle(
+
+        "menu-hidden"
+
+    );
+
+    requestAnimationFrame(updateZoom);
+
+}
+
+/* =====================================
+   41. ТОЛЫҚ ЭКРАН
+===================================== */
+
+async function fullScreen() {
+
+    try {
+
+        if (!document.fullscreenElement) {
+
+            if (document.documentElement.requestFullscreen) {
+
+                await document.documentElement.requestFullscreen();
+
+            } else {
+
+                alert("Толық экран үшін F11 басыңыз.");
+
+            }
+
+        } else {
+
+            await document.exitFullscreen();
+
+        }
+
+    } catch {
+
+        alert("Толық экран үшін F11 басыңыз.");
+
+    }
+
+    updateZoom();
+
+}
+
+document.addEventListener(
+
+    "fullscreenchange",
+
+    updateZoom
+
+);
+
+/* =====================================
+   42. БЕС МИНУТТЫҚ ТАЙМЕР
+===================================== */
+
+let remaining = 300000;
+
+let deadline = 0;
+
+let timerInterval = null;
+
+function updateTimer() {
+
+    if (timerInterval !== null) {
+
+        remaining = Math.max(
+
+            0,
+
+            deadline - Date.now()
+
+        );
+
+    }
+
+    const seconds =
+
+        Math.ceil(remaining / 1000);
+
+    const minutes =
+
+        Math.floor(seconds / 60);
+
+    const rest = seconds % 60;
+
+    $("timer").textContent =
+
+        String(minutes).padStart(2, "0")
+
+        + ":" +
+
+        String(rest).padStart(2, "0");
+
+    $("timer").classList.toggle(
+
+        "warning",
+
+        seconds <= 60 && seconds > 0
+
+    );
+
+    $("timer").classList.toggle(
+
+        "finished",
+
+        seconds === 0
+
+    );
+
+    if (seconds === 0) {
+
+        clearInterval(timerInterval);
+
+        timerInterval = null;
+
+        $("startButton").textContent = "Аяқталды";
+
+    }
+
+}
+
+function toggleTimer() {
+
+    if (timerInterval !== null) {
+
+        remaining = Math.max(
+
+            0,
+
+            deadline - Date.now()
+
+        );
+
+        clearInterval(timerInterval);
+
+        timerInterval = null;
+
+        $("startButton").textContent =
+
+            "Жалғастыру";
+
+    } else {
+
+        if (remaining <= 0) {
+
+            remaining = 300000;
+
+        }
+
+        deadline = Date.now() + remaining;
+
+        timerInterval = setInterval(
+
+            updateTimer,
+
+            200
+
+        );
+
+        $("startButton").textContent =
+
+            "Тоқтату";
+
+    }
+
+    updateTimer();
+
+}
+
+function resetTimer() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    remaining = 300000;
+
+    $("startButton").textContent = "Бастау";
+
+    updateTimer();
+
+}
+
+/* =====================================
+   43. АЛМАТЫНЫҢ УАҚЫТЫ
+===================================== */
+
+const clockFormatter = new Intl.DateTimeFormat(
+
+    "kk-KZ",
+
+    {
+
+        timeZone: "Etc/GMT-5",
+
+        hour: "2-digit",
+
+        minute: "2-digit",
+
+        second: "2-digit",
+
+        hourCycle: "h23"
+
+    }
+
+);
+
+function updateClock() {
+
+    $("clock").textContent =
+
+        clockFormatter.format(new Date());
+
+}
+
+setInterval(updateClock, 1000);
+
+/* =====================================
+   44. РЕСМИ ДЕРЕККӨЗДЕРДІ КӨРСЕТУ
+===================================== */
+
+Object.values(sources).forEach(source => {
+
+    const paragraph = document.createElement("p");
+
+    const link = document.createElement("a");
+
+    link.href = source.url;
+
+    link.target = "_blank";
+
+    link.rel = "noopener noreferrer";
+
+    link.textContent = source.title;
+
+    paragraph.appendChild(link);
+
+    $("officialSources").appendChild(paragraph);
+
+});
+
+function addPhotoSources(title, images) {
+
+    const paragraph = document.createElement("p");
+
+    paragraph.textContent = title + ": ";
+
+    images.forEach((image, index) => {
+
+        if (index > 0) {
+
+            paragraph.append(" • ");
+
+        }
+
+        const link = document.createElement("a");
+
+        link.href = image.source;
+
+        link.target = "_blank";
+
+        link.rel = "noopener noreferrer";
+
+        link.textContent =
+
+            "Фото " + (index + 1);
+
+        paragraph.appendChild(link);
+
+    });
+
+    $("photoSources").appendChild(paragraph);
+
+}
+
+addPhotoSources(
+
+    "Қазақстан табиғаты — негізгі фон",
+
+    backgroundPhotos
+
+);
+
+photos.forEach(photo => {
+
+    addPhotoSources(
+
+        photo.caption,
+
+        photo.images
+
+    );
+
+});
+
+function openSources() {
+
+    $("sourcesDialog").showModal();
+
+}
+
+/* =====================================
+   45. ПЕРНЕТАҚТАМЕН БАСҚАРУ
+===================================== */
+
+document.addEventListener("keydown", event => {
+
+    if (
+
+        event.ctrlKey ||
+
+        event.altKey ||
+
+        event.metaKey
+
+    ) return;
+
+    if ($("sourcesDialog").open) return;
+
+    if (event.target.closest("input, textarea")) {
+
+        return;
+
+    }
+
+    switch (event.key) {
+
+        case "ArrowRight":
+
+        case "PageDown":
+
+            event.preventDefault();
+
+            showSlide(currentSlide + 1);
+
+            break;
+
+        case "ArrowLeft":
+
+        case "PageUp":
+
+            event.preventDefault();
+
+            showSlide(currentSlide - 1);
+
+            break;
+
+        case "+":
+
+            changeZoom(25);
+
+            break;
+
+        case "-":
+
+            changeZoom(-25);
+
+            break;
+
+        case "Home":
+
+            event.preventDefault();
+
+            showSlide(0);
+
+            break;
+
+        case "End":
+
+            event.preventDefault();
+
+            showSlide(slides.length - 1);
+
+            break;
+
+        case " ":
+
+            if (event.target.closest("button, a")) {
+
+                return;
+
+            }
+
+            event.preventDefault();
+
+            showSlide(currentSlide + 1);
+
+            break;
+
+    }
+
+});
+
+/* =====================================
+   46. ФОТОЛАРДЫ АЛДЫН АЛА ЖҮКТЕУ
+===================================== */
+
+function preloadPhotos() {
+
+    photos.forEach(photo => {
+
+        findPhoto(photo.images);
+
+    });
+
+}
+
+/* =====================================
+   47. САЙТТЫ ІСКЕ ҚОСУ
+===================================== */
+
+if (window.innerWidth <= 760) {
+
+    document.body.classList.add("menu-hidden");
+
+}
+
+showSlide(0);
+
+loadBackground();
+
+updateTimer();
+
+updateClock();
+
+setTimeout(preloadPhotos, 300);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,3674 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+
+<title>Алматының тұншыққан ауасы</title>
+
+<style>
+
+/* =====================================
+   1. НЕГІЗГІ ДИЗАЙН
+===================================== */
+
+:root {
+    --green: #087b46;
+    --dark: #103e2c;
+    --blue: #1565c0;
+    --red: #c62828;
+    --gold: #a87512;
+    --purple: #7042b5;
+
+    --menu: 250px;
+    --bottom: 62px;
+    --arrows: 76px;
+
+    --photo-bg: url("https://images.pexels.com/photos/16970664/pexels-photo-16970664.jpeg?auto=compress&cs=tinysrgb&w=1920");
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #d9e8df;
+    color: #243e33;
+    overflow: hidden;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: .2s ease;
+}
+
+button:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: 3px solid #dbb958;
+    outline-offset: 2px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.green {
+    color: var(--green);
+    font-weight: 800;
+}
+
+.blue {
+    color: var(--blue);
+    font-weight: 800;
+}
+
+.red {
+    color: var(--red);
+    font-weight: 800;
+}
+
+.gold {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.purple {
+    color: var(--purple);
+    font-weight: 800;
+}
+
+/* =====================================
+   2. СОЛ ЖАҚ МӘЗІР
+===================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: var(--bottom);
+
+    width: var(--menu);
+    padding: 17px 13px;
+
+    background: #f6f9f7;
+    border-right: 1px solid #c5dfcc;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #96bca3 transparent;
+
+    z-index: 100;
+}
+
+.logo {
+    padding: 20px 15px;
+
+    background: linear-gradient(
+        135deg,
+        #104b32,
+        #199858
+    );
+
+    color: white;
+    border-radius: 18px;
+}
+
+.logo small {
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.logo h2 {
+    margin: 12px 0;
+    font-size: 23px;
+}
+
+.logo p {
+    margin: 0;
+
+    color: #d5f5de;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.menu-label {
+    margin: 24px 7px 12px;
+
+    color: #648574;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.nav-button {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+    padding: 11px 9px;
+
+    margin-bottom: 6px;
+
+    background: transparent;
+    color: var(--dark);
+
+    text-align: left;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    border-radius: 12px;
+}
+
+.nav-number {
+    display: grid;
+    place-items: center;
+
+    min-width: 32px;
+    height: 32px;
+
+    background: #dff0e3;
+    color: var(--green);
+
+    border-radius: 9px;
+}
+
+.nav-button:hover {
+    background: #e1f2e6;
+}
+
+.nav-button.active {
+    color: white;
+
+    background: linear-gradient(
+        120deg,
+        #087b46,
+        #239858
+    );
+}
+
+.nav-button.active .nav-number {
+    color: white;
+    background: #ffffff30;
+}
+
+/* =====================================
+   3. БАСҚАРУ БАТЫРМАЛАРЫ
+===================================== */
+
+.tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 8px;
+}
+
+.tool {
+    padding: 12px 8px;
+
+    color: var(--dark);
+    background: #e0f1e5;
+
+    border: 1px solid #c1dfc9;
+    border-radius: 11px;
+
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.tool:hover {
+    background: var(--green);
+    color: white;
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+#zoomValue {
+    padding: 13px;
+
+    text-align: center;
+
+    color: var(--green);
+
+    font-size: 23px;
+    font-weight: 800;
+}
+
+#zoomSlider {
+    width: 100%;
+
+    margin-bottom: 14px;
+
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+#openMenu {
+    position: fixed;
+
+    top: 10px;
+    left: 10px;
+
+    display: none;
+
+    width: 44px;
+    height: 44px;
+
+    background: #104b33;
+    color: white;
+
+    font-size: 23px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 15px #0003;
+
+    z-index: 300;
+}
+
+body.menu-hidden .sidebar {
+    display: none;
+}
+
+body.menu-hidden #openMenu {
+    display: block;
+}
+
+body.menu-hidden .workspace {
+    left: 0;
+}
+
+/* =====================================
+   4. ПРЕЗЕНТАЦИЯ ЭКРАНЫ
+
+   Сыртқы қайталанатын фотофон жоқ.
+===================================== */
+
+.workspace {
+    position: fixed;
+
+    top: 0;
+    left: var(--menu);
+    right: var(--arrows);
+    bottom: var(--bottom);
+
+    overflow: auto;
+
+    background: #d9e8df;
+
+    scrollbar-width: thin;
+    scrollbar-color: #8fb69b transparent;
+    scrollbar-gutter: stable;
+}
+
+#canvas {
+    display: grid;
+    place-items: center;
+}
+
+#stage {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 24px;
+}
+
+/* =====================================
+   5. АЛМАТЫ ҚАЛАСЫНЫҢ ФОТОФОНЫ
+
+   Фото тек презентацияның ішінде.
+===================================== */
+
+#slide {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    padding: 25px 32px 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #a8cfe2;
+
+    background-image: var(--photo-bg);
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    border-radius: 24px;
+
+    transform-origin: top left;
+
+    --unit: 1px;
+}
+
+/* =====================================
+   6. КОЛЛЕДЖ АТАУЫ
+===================================== */
+
+.top-label {
+    align-self: flex-start;
+
+    padding: 9px 14px;
+    margin-bottom: 13px;
+
+    background: #fffffff5;
+    color: var(--dark);
+
+    border-radius: 9px;
+
+    font-size: calc(13 * var(--unit));
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+body.menu-hidden .top-label {
+    margin-left: 35px;
+}
+
+/* =====================================
+   7. НЕГІЗГІ ТАҚЫРЫП
+===================================== */
+
+.slide-heading {
+    width: 100%;
+
+    margin: 0 0 17px;
+    padding: 15px 18px;
+
+    background: #fffffff7;
+    color: var(--dark);
+
+    font-size: calc(38 * var(--unit));
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    border-radius: 15px;
+
+    box-shadow: 0 5px 18px #103e2c15;
+}
+
+.cover .slide-heading {
+    font-size: calc(35 * var(--unit));
+}
+
+/* =====================================
+   8. МӘТІН СОЛ ЖАҚТА
+   ФОТО ОҢ ЖАҚТА
+===================================== */
+
+.columns {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.13fr)
+        minmax(0, 1fr);
+
+    gap: 21px;
+
+    flex: 1;
+
+    align-items: stretch;
+}
+
+.text-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: 23px;
+
+    background: rgba(255,255,255,.97);
+
+    border-top: 5px solid #168b58;
+    border-radius: 21px;
+
+    box-shadow: 0 10px 25px #103e2c20;
+}
+
+.reading-text {
+    font-size: calc(23 * var(--unit));
+
+    line-height: 1.52;
+
+    font-weight: 500;
+
+    overflow-wrap: break-word;
+}
+
+.reading-text p {
+    margin: 0 0 16px;
+}
+
+.reading-text p:last-child {
+    margin-bottom: 0;
+}
+
+.message {
+    padding: 14px 15px;
+
+    margin-top: 16px;
+
+    background: linear-gradient(
+        110deg,
+        #dff2e3,
+        #edf6db
+    );
+
+    border-left: 6px solid #087b46;
+    border-radius: 10px;
+
+    color: var(--dark);
+
+    font-size: calc(18 * var(--unit));
+    font-weight: 750;
+
+    line-height: 1.4;
+}
+
+/* =====================================
+   9. СТАТИСТИКА
+===================================== */
+
+.statistics {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    margin: 15px 0;
+}
+
+.stat-card {
+    padding: 16px;
+
+    text-align: center;
+
+    background: #fff0ee;
+
+    border: 1px solid #efc7c3;
+    border-radius: 13px;
+}
+
+.stat-card.safe {
+    background: #e7f5e8;
+    border-color: #c3dfc5;
+}
+
+.stat-number {
+    display: block;
+
+    color: var(--red);
+
+    font-size: calc(35 * var(--unit));
+    font-weight: 850;
+}
+
+.stat-card.safe .stat-number {
+    color: var(--green);
+}
+
+.stat-unit {
+    font-size: calc(15 * var(--unit));
+    font-weight: 700;
+}
+
+.stat-label {
+    margin-top: 8px;
+
+    color: #53685c;
+
+    font-size: calc(15 * var(--unit));
+}
+
+.chart {
+    margin-top: 12px;
+
+    padding: 15px;
+
+    background: #f0f6f1;
+
+    border: 1px solid #d2e4d6;
+    border-radius: 13px;
+}
+
+.chart-label {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 6px;
+
+    font-size: calc(16 * var(--unit));
+    font-weight: 700;
+}
+
+.track {
+    height: 20px;
+
+    margin-bottom: 14px;
+
+    overflow: hidden;
+
+    background: #dce8df;
+
+    border-radius: 8px;
+}
+
+.bar {
+    height: 100%;
+    width: var(--value);
+
+    background: linear-gradient(
+        90deg,
+        #d84343,
+        #f08065
+    );
+
+    border-radius: 8px;
+
+    animation: grow 1s ease both;
+}
+
+.bar.safe {
+    background: linear-gradient(
+        90deg,
+        #087b46,
+        #86ca79
+    );
+}
+
+@keyframes grow {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: var(--value);
+    }
+}
+
+.source {
+    margin-top: 8px;
+
+    font-size: 12px;
+}
+
+.source a {
+    color: var(--blue);
+}
+
+/* =====================================
+   10. ФИЗИКАЛЫҚ ТЕХНОЛОГИЯЛАР
+===================================== */
+
+.method {
+    padding: 12px 14px;
+
+    margin-bottom: 12px;
+
+    background: #edf6ff;
+
+    border: 1px solid #ccdfef;
+    border-left: 5px solid #1565c0;
+
+    border-radius: 11px;
+}
+
+.method:last-child {
+    margin-bottom: 0;
+}
+
+.method h3 {
+    margin: 0 0 7px;
+
+    color: var(--blue);
+
+    font-size: calc(21 * var(--unit));
+}
+
+.method p {
+    margin: 0;
+
+    font-size: calc(20 * var(--unit));
+    line-height: 1.45;
+}
+
+/* =====================================
+   11. ОҢ ЖАҚТАҒЫ ФОТОСУРЕТ
+===================================== */
+
+.photo-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 350px;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    background: #c6dfce;
+
+    border: 5px solid white;
+    border-radius: 22px;
+
+    box-shadow: 0 10px 30px #103e2c25;
+}
+
+.photo-area {
+    position: relative;
+
+    flex: 1;
+
+    min-height: 280px;
+
+    overflow: hidden;
+
+    background: #bbd9c8;
+}
+
+.photo-blur {
+    position: absolute;
+
+    inset: -20px;
+
+    background-position: center;
+    background-size: cover;
+
+    filter: blur(18px);
+
+    opacity: .65;
+}
+
+.photo-area img {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    z-index: 2;
+}
+
+.photo-caption {
+    padding: 15px 17px;
+
+    background: linear-gradient(
+        120deg,
+        #0b5334,
+        #16834c
+    );
+
+    color: white;
+
+    font-size: calc(17 * var(--unit));
+    font-weight: 750;
+
+    line-height: 1.35;
+}
+
+.photo-credit {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #d2efda;
+
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.photo-credit a {
+    color: inherit;
+}
+
+.photo-status {
+    position: absolute;
+
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding: 20px;
+
+    text-align: center;
+
+    color: var(--dark);
+
+    font-size: 17px;
+    font-weight: 650;
+
+    z-index: 3;
+}
+
+/* =====================================
+   12. ҚОСЫМША ФИЗИКАЛЫҚ СЫЗБА
+===================================== */
+
+.inversion-diagram {
+    padding: 12px;
+
+    background: #eef6ff;
+
+    border-top: 1px solid #c3dbea;
+}
+
+.inversion-diagram svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    max-height: 170px;
+}
+
+.inversion-caption {
+    margin-top: 8px;
+
+    text-align: center;
+
+    color: #1565c0;
+
+    font-size: calc(14 * var(--unit));
+    font-weight: 700;
+}
+
+/* =====================================
+   13. КІШІ МАСШТАБ
+
+   Фото мәтіннің астына түседі.
+===================================== */
+
+#slide.stacked {
+    padding: 23px;
+}
+
+#slide.stacked .columns {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+}
+
+#slide.stacked .photo-card {
+    min-height: 0;
+}
+
+#slide.stacked .photo-area {
+    flex: none;
+
+    min-height: 0;
+
+    aspect-ratio: 16 / 10;
+}
+
+/* =====================================
+   14. ҚОРЫТЫНДЫ
+===================================== */
+
+.eco-tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 17px;
+}
+
+.eco-tags span {
+    padding: 9px 12px;
+
+    color: #12613d;
+    background: #e3f3e6;
+
+    border: 1px solid #bfdec8;
+    border-radius: 9px;
+
+    font-size: calc(16 * var(--unit));
+    font-weight: 750;
+}
+
+.thanks-title {
+    margin: 22px 0 0;
+
+    color: var(--green);
+
+    font-size: calc(35 * var(--unit));
+
+    line-height: 1.2;
+}
+
+/* =====================================
+   15. СЛАЙДТЫҢ ТӨМЕНГІ АҚ РАМКАСЫ
+===================================== */
+
+.slide-footer {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 10px 13px;
+    margin-top: 13px;
+
+    background: #fffffff5;
+    color: var(--dark);
+
+    border-radius: 10px;
+
+    font-size: calc(12 * var(--unit));
+    font-weight: 800;
+
+    letter-spacing: .5px;
+}
+
+/* =====================================
+   16. ОҢ ЖАҚТАҒЫ ЕКІ КӨРСЕТКІ
+===================================== */
+
+.arrows {
+    position: fixed;
+
+    top: 0;
+    right: 0;
+    bottom: var(--bottom);
+
+    width: var(--arrows);
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 13px;
+
+    background: #d9e8df;
+
+    z-index: 200;
+}
+
+.arrow {
+    display: grid;
+    place-items: center;
+
+    width: 55px;
+    height: 55px;
+
+    background: linear-gradient(
+        135deg,
+        #0d5a39,
+        #229657
+    );
+
+    color: white;
+
+    font-size: 31px;
+
+    border: 1px solid #ffffff80;
+    border-radius: 17px;
+
+    box-shadow: 0 6px 18px #103e2c25;
+}
+
+.arrow:hover:not(:disabled) {
+    transform: scale(1.08);
+    background: #087b46;
+}
+
+/* =====================================
+   17. ТӨМЕНГІ ПАНЕЛЬ
+===================================== */
+
+.bottom {
+    position: fixed;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: var(--bottom);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 8px 18px;
+
+    background: linear-gradient(
+        110deg,
+        #103e2c,
+        #176d44
+    );
+
+    color: white;
+
+    z-index: 400;
+}
+
+.bottom-group {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+}
+
+.bottom button {
+    padding: 10px 13px;
+
+    color: white;
+    background: #ffffff20;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bottom button:hover {
+    background: #ffffff35;
+}
+
+#timer {
+    color: #d9ffc4;
+
+    font-size: 26px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+}
+
+#timer.warning {
+    color: #ffda82;
+}
+
+#timer.finished {
+    color: #ff9797;
+}
+
+#clock,
+#pageNumber {
+    font-size: 17px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+    position: fixed;
+
+    left: 0;
+    right: 0;
+    bottom: var(--bottom);
+
+    height: 4px;
+
+    background: #b7d8bd;
+
+    z-index: 401;
+}
+
+#progress {
+    height: 100%;
+
+    background: #62c679;
+
+    transition: width .25s;
+}
+
+/* =====================================
+   18. МӘТІН АНИМАЦИЯСЫ
+===================================== */
+
+.reveal {
+    animation: reveal .5s ease both;
+}
+
+.reading-text p {
+    animation: reveal .55s ease both;
+}
+
+.reading-text p:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.reading-text p:nth-child(3) {
+    animation-delay: .24s;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   19. ДЕРЕККӨЗДЕР ТЕРЕЗЕСІ
+===================================== */
+
+dialog {
+    width: min(690px, 92vw);
+
+    max-height: 80vh;
+
+    overflow: auto;
+
+    padding: 25px;
+
+    background: #fafffa;
+    color: var(--dark);
+
+    border: 1px solid #bddbc5;
+    border-radius: 20px;
+
+    box-shadow: 0 20px 60px #0003;
+}
+
+dialog::backdrop {
+    background: #103e2c99;
+}
+
+dialog a {
+    color: var(--blue);
+}
+
+dialog p {
+    font-size: 16px;
+
+    line-height: 1.6;
+}
+
+.close-dialog {
+    float: right;
+
+    padding: 8px 13px;
+
+    color: var(--dark);
+    background: #e0f1e4;
+
+    border-radius: 9px;
+
+    font-size: 23px;
+}
+
+/* =====================================
+   20. ТЕЛЕФОНҒА БЕЙІМДЕУ
+===================================== */
+
+@media(max-width: 760px) {
+
+    :root {
+        --bottom: 100px;
+        --arrows: 47px;
+    }
+
+    .sidebar {
+        width: min(245px, 85vw);
+    }
+
+    .workspace {
+        left: 0;
+    }
+
+    #slide,
+    #slide.stacked {
+        padding: 15px;
+    }
+
+    body.menu-hidden #slide {
+        padding-top: 58px;
+    }
+
+    body.menu-hidden .top-label {
+        margin-left: 0;
+    }
+
+    .text-card {
+        padding: 16px;
+    }
+
+    .slide-heading {
+        padding: 13px;
+    }
+
+    .columns {
+        gap: 15px;
+    }
+
+    .statistics {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 10px;
+    }
+
+    #openMenu {
+        width: 38px;
+        height: 38px;
+    }
+
+    .arrow {
+        width: 37px;
+        height: 44px;
+
+        font-size: 25px;
+
+        border-radius: 11px;
+    }
+
+    .bottom {
+        flex-wrap: wrap;
+        justify-content: center;
+
+        padding: 8px;
+    }
+
+    .bottom-group {
+        gap: 6px;
+    }
+
+    .bottom button {
+        padding: 8px 10px;
+
+        font-size: 12px;
+    }
+
+    .desktop-label {
+        display: none;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================
+     СОЛ ЖАҚ МӘЗІР
+====================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <small>КОНФЕРЕНЦИЯ • 2026</small>
+
+        <h2>CLEAN AIR ALMATY</h2>
+
+        <p>
+            Алматының тұншыққан ауасы:
+            физикалық және жасыл технологиялар
+        </p>
+
+    </div>
+
+    <div class="menu-label">
+        ПРЕЗЕНТАЦИЯ
+    </div>
+
+    <nav id="navigation"></nav>
+
+    <div class="menu-label">
+        ЭКРАН МАСШТАБЫ
+    </div>
+
+    <div class="tools">
+
+        <button class="tool"
+                onclick="changeZoom(-25)">
+            −
+        </button>
+
+        <button class="tool"
+                onclick="changeZoom(25)">
+            +
+        </button>
+
+    </div>
+
+    <div id="zoomValue">100%</div>
+
+    <input type="range"
+           id="zoomSlider"
+           min="25"
+           max="300"
+           step="25"
+           value="100"
+           aria-label="Экран масштабы">
+
+    <div class="tools">
+
+        <button class="tool"
+                onclick="setZoom(100)">
+            100%
+        </button>
+
+        <button class="tool"
+                onclick="fullScreen()">
+            ⛶ Экран
+        </button>
+
+        <button class="tool wide"
+                onclick="openSources()">
+            Дереккөздер
+        </button>
+
+        <button class="tool wide"
+                onclick="choosePhoto(false)">
+            Фотосуретті ауыстыру
+        </button>
+
+        <button class="tool wide"
+                onclick="choosePhoto(true)">
+            Фонды ауыстыру
+        </button>
+
+        <button class="tool wide"
+                onclick="toggleMenu()">
+            ☰ Мәзірді жасыру
+        </button>
+
+    </div>
+
+</aside>
+
+<button id="openMenu"
+        onclick="toggleMenu()"
+        aria-label="Мәзірді ашу">
+    ☰
+</button>
+
+<input type="file"
+       id="photoInput"
+       accept="image/*"
+       hidden>
+
+<!-- =====================================
+     НЕГІЗГІ ПРЕЗЕНТАЦИЯ
+====================================== -->
+
+<main class="workspace" id="workspace">
+
+    <div id="canvas">
+
+        <div id="stage">
+
+            <article id="slide"></article>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- =====================================
+     ОҢ ЖАҚТАҒЫ КӨРСЕТКІЛЕР
+====================================== -->
+
+<div class="arrows">
+
+    <button class="arrow"
+            id="prevButton"
+            onclick="showSlide(currentSlide - 1)"
+            aria-label="Алдыңғы бет"
+            title="Алдыңғы бет">
+        ←
+    </button>
+
+    <button class="arrow"
+            id="nextButton"
+            onclick="showSlide(currentSlide + 1)"
+            aria-label="Келесі бет"
+            title="Келесі бет">
+        →
+    </button>
+
+</div>
+
+<div class="progress-track">
+    <div id="progress"></div>
+</div>
+
+<!-- =====================================
+     ТӨМЕНГІ ПАНЕЛЬ
+====================================== -->
+
+<footer class="bottom">
+
+    <div class="bottom-group">
+
+        <span class="desktop-label">
+            CLEAN AIR ALMATY
+        </span>
+
+        <span id="pageNumber">01 / 08</span>
+
+    </div>
+
+    <div class="bottom-group">
+
+        <span id="timer">05:00</span>
+
+        <button id="startButton"
+                onclick="toggleTimer()">
+            Бастау
+        </button>
+
+        <button onclick="resetTimer()"
+                aria-label="Таймерді жаңарту">
+            ↻
+        </button>
+
+    </div>
+
+    <div class="bottom-group">
+
+        <span>Алматы</span>
+
+        <span id="clock">00:00:00</span>
+
+    </div>
+
+</footer>
+
+<!-- =====================================
+     ДЕРЕККӨЗДЕР
+====================================== -->
+
+<dialog id="sourcesDialog">
+
+    <button class="close-dialog"
+            onclick="document.getElementById('sourcesDialog').close()"
+            aria-label="Жабу">
+        ×
+    </button>
+
+    <h2>Пайдаланылған дереккөздер</h2>
+
+    <p>
+        <a href="https://www.gov.kz/org/almaty/press/news/details/1114325?lang=kk"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Алматы қаласының әкімдігі —
+            ауа сапасы және температуралық инверсия.
+
+        </a>
+    </p>
+
+    <p>
+        <a href="https://www.gov.kz/org/almaty/press/news/details/1115678?lang=kk"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Алматыда ауаның ластануын төмендету
+            бағытындағы шаралар.
+
+        </a>
+    </p>
+
+    <p>
+        <a href="https://air.org.kz/en/research/what-was-air-quality-like-in-almaty-in-2025/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Almaty Air Initiative —
+            2025 жылғы Алматы ауасының сапасы.
+
+        </a>
+    </p>
+
+    <p>
+        <a href="https://www.who.int/publications/i/item/9789240034228"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Дүниежүзілік денсаулық сақтау ұйымының
+            ауа сапасына қатысты ұсынымдары.
+
+        </a>
+    </p>
+
+    <p>
+        <a href="https://www.worldbank.org/en/region/eca/publication/air-quality-management-in-central-asia"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Дүниежүзілік банк —
+            Орталық Азиядағы ауа сапасын жақсарту.
+
+        </a>
+    </p>
+
+    <p>
+        <a href="https://www.kazhydromet.kz/kk/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Қазгидромет —
+            атмосфералық ауа сапасының мониторингі.
+
+        </a>
+    </p>
+
+    <hr>
+
+    <h3>Фотосуреттердің дереккөздері</h3>
+
+    <div id="photoSources"></div>
+
+</dialog>
+
+<script>
+
+/* =====================================
+   21. ФОТОСУРЕТТЕР
+===================================== */
+
+function pexels(id, width = 1200) {
+
+    return "https://images.pexels.com/photos/"
+        + id
+        + "/pexels-photo-"
+        + id
+        + ".jpeg?auto=compress&cs=tinysrgb&w="
+        + width;
+
+}
+
+function makePhoto(id, width = 1200) {
+
+    return {
+
+        url: pexels(id, width),
+
+        source:
+            "https://www.pexels.com/photo/"
+            + id + "/"
+
+    };
+
+}
+
+/* АЛМАТЫ ҚАЛАСЫНЫҢ ПАНОРАМАСЫ */
+
+const backgroundPhotos = [
+
+    makePhoto(16970664, 1920),
+
+    makePhoto(31189131, 1920),
+
+    makePhoto(27706773, 1920)
+
+];
+
+/* ӘР БЕТКЕ ЖЕКЕ ФОТОСУРЕТ */
+
+const photos = [
+
+    /* 1. АЛМАТЫДАҒЫ СМОГ */
+
+    {
+        caption: "Алматы қаласының тұманды көрінісі",
+
+        images: [
+
+            makePhoto(14511075),
+
+            {
+                url: "https://www.airgradient.com/blog/almaty-air-initiative/Almaty-air-pollution_hu_7619154c949c433d.png",
+
+                source: "https://www.airgradient.com/blog/almaty-air-initiative/"
+            }
+
+        ]
+    },
+
+    /* 2. ЛАСТАНУ КӨЗДЕРІ */
+
+    {
+        caption: "Өнеркәсіптік шығарындылар — тақырыптық фото",
+
+        images: [
+
+            makePhoto(9861245),
+
+            makePhoto(9209011),
+
+            makePhoto(15982692)
+
+        ]
+    },
+
+    /* 3. ТЕМПЕРАТУРАЛЫҚ ИНВЕРСИЯ */
+
+    {
+        caption: "Алматының таулы жер бедері",
+
+        images: [
+
+            makePhoto(16970658),
+
+            makePhoto(28856115)
+
+        ]
+    },
+
+    /* 4. АУАНЫҢ САПАСЫ */
+
+    {
+        caption: "Ауа сапасын өлшейтін құрылғының үлгісі",
+
+        images: [
+
+            makePhoto(32079708),
+
+            makePhoto(32079711)
+
+        ]
+    },
+
+    /* 5. ФИЗИКАЛЫҚ СҮЗГІЛЕР */
+
+    {
+        caption: "Ауаны сүзуге арналған материалдар",
+
+        images: [
+
+            makePhoto(33693530),
+
+            makePhoto(36861984)
+
+        ]
+    },
+
+    /* 6. ЖАСЫЛ КӨЛІК */
+
+    {
+        caption: "Электр автобусы — жасыл көлік үлгісі",
+
+        images: [
+
+            makePhoto(13046474),
+
+            makePhoto(8814456)
+
+        ]
+    },
+
+    /* 7. ҚАЛАНЫ КӨГАЛДАНДЫРУ */
+
+    {
+        caption: "Алматы қаласындағы жасыл аймақ",
+
+        images: [
+
+            makePhoto(28852113),
+
+            makePhoto(29265551),
+
+            makePhoto(35814799)
+
+        ]
+    },
+
+    /* 8. ТАЗА АЛМАТЫ */
+
+    {
+        caption: "Алматының табиғаты және қала көрінісі",
+
+        images: [
+
+            makePhoto(27706773),
+
+            makePhoto(28958886)
+
+        ]
+    }
+
+];
+
+/* =====================================
+   22. ТЕМПЕРАТУРАЛЫҚ ИНВЕРСИЯ СЫЗБАСЫ
+===================================== */
+
+function inversionDiagram() {
+
+    return `
+
+        <div class="inversion-diagram">
+
+            <svg viewBox="0 0 600 200"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img"
+                 aria-label="Температуралық инверсияның шартты сызбасы">
+
+                <rect width="600"
+                      height="200"
+                      rx="12"
+                      fill="#dceeff"/>
+
+                <path d="M0 145 L110 25 L230 150
+                         L330 75 L470 150 L600 50
+                         V200 H0Z"
+                      fill="#86a7a0"/>
+
+                <rect x="0"
+                      y="48"
+                      width="600"
+                      height="38"
+                      fill="#ffc87d"
+                      opacity=".92"/>
+
+                <text x="300"
+                      y="72"
+                      text-anchor="middle"
+                      fill="#813b06"
+                      font-size="17"
+                      font-weight="bold">
+                    Жылы ауа қабаты
+                </text>
+
+                <rect x="0"
+                      y="90"
+                      width="600"
+                      height="100"
+                      fill="#94c1d8"
+                      opacity=".7"/>
+
+                <g fill="#526471"
+                   opacity=".55">
+
+                    <ellipse cx="100" cy="128"
+                             rx="82" ry="19"/>
+
+                    <ellipse cx="260" cy="128"
+                             rx="104" ry="20"/>
+
+                    <ellipse cx="440" cy="130"
+                             rx="110" ry="20"/>
+
+                </g>
+
+                <g fill="#304e57">
+
+                    <rect x="60" y="150"
+                          width="65" height="50"/>
+
+                    <rect x="145" y="160"
+                          width="55" height="40"/>
+
+                    <rect x="220" y="140"
+                          width="72" height="60"/>
+
+                    <rect x="315" y="155"
+                          width="62" height="45"/>
+
+                    <rect x="400" y="145"
+                          width="60" height="55"/>
+
+                    <rect x="485" y="155"
+                          width="55" height="45"/>
+
+                </g>
+
+                <text x="300"
+                      y="112"
+                      text-anchor="middle"
+                      font-size="16"
+                      font-weight="bold"
+                      fill="#173c57">
+                    Суық ауа және смог
+                </text>
+
+                <g stroke="#c62828"
+                   stroke-width="4"
+                   fill="none">
+
+                    <path d="M170 144 V94"/>
+
+                    <path d="M158 106 L170 94 L182 106"/>
+
+                    <path d="M430 144 V94"/>
+
+                    <path d="M418 106 L430 94 L442 106"/>
+
+                    <path d="M155 90 H185"/>
+
+                    <path d="M415 90 H445"/>
+
+                </g>
+
+            </svg>
+
+            <div class="inversion-caption">
+
+                Температуралық инверсия кезінде
+                тік ауа алмасуы әлсірейді.
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+/* =====================================
+   23. СТАТИСТИКАЛЫҚ ДИАГРАММА
+===================================== */
+
+function statisticsHTML() {
+
+    return `
+
+        <div class="statistics">
+
+            <div class="stat-card">
+
+                <span class="stat-number">
+                    31,2
+                </span>
+
+                <span class="stat-unit">
+                    мкг/м³
+                </span>
+
+                <div class="stat-label">
+                    Алматы • 2025 жыл
+                </div>
+
+            </div>
+
+            <div class="stat-card safe">
+
+                <span class="stat-number">
+                    5
+                </span>
+
+                <span class="stat-unit">
+                    мкг/м³
+                </span>
+
+                <div class="stat-label">
+                    ДДҰ ұсынымы
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="chart">
+
+            <div class="chart-label">
+
+                <span>Алматы</span>
+
+                <strong class="red">
+                    31,2 мкг/м³
+                </strong>
+
+            </div>
+
+            <div class="track">
+
+                <div class="bar"
+                     style="--value:100%">
+                </div>
+
+            </div>
+
+            <div class="chart-label">
+
+                <span>ДДҰ ұсынымы</span>
+
+                <strong class="green">
+                    5 мкг/м³
+                </strong>
+
+            </div>
+
+            <div class="track">
+
+                <div class="bar safe"
+                     style="--value:16.03%">
+                </div>
+
+            </div>
+
+            <div class="source">
+
+                <a href="https://air.org.kz/en/research/what-was-air-quality-like-in-almaty-in-2025/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Almaty Air Initiative, 2025 жылғы талдау
+
+                </a>
+
+                •
+
+                <a href="https://www.who.int/publications/i/item/9789240034228"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    ДДҰ, 2021
+
+                </a>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+/* =====================================
+   24. ПРЕЗЕНТАЦИЯНЫҢ 8 БЕТІ
+===================================== */
+
+const slides = [
+
+    /* =================================
+       1-БЕТ. КІРІСПЕ
+       25 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Кіріспе",
+
+        type: "cover",
+
+        label:
+            "ПРИНТМЕДИА ТЕХНОЛОГИЯЛАР КОЛЛЕДЖІ",
+
+        duration: 25,
+
+        heading: `
+
+            <span class="green">
+                Алматының тұншыққан ауасы:
+            </span>
+
+            атмосфералық ластанумен күресудің
+            физикалық және жасыл технологиялары
+
+        `,
+
+        text: `
+
+            <p>
+
+                Қайырлы күн, құрметті конференция
+                қатысушылары!
+
+            </p>
+
+            <p>
+
+                Бүгінгі баяндамамыз Алматы қаласының
+                ең өзекті экологиялық мәселелерінің
+                бірі —
+                <strong class="red">
+                    атмосфералық ауаның ластануына
+                </strong>
+                арналады.
+
+            </p>
+
+            <p>
+
+                Біз смогтың пайда болу себептерін,
+                оның физикалық ерекшеліктерін
+                және ауа сапасын жақсартуға
+                мүмкіндік беретін
+                <strong class="green">
+                    заманауи жасыл технологияларды
+                </strong>
+                қарастырамыз.
+
+            </p>
+
+        `,
+
+        message:
+            "1 желтоқсан 2026 жыл • Конференция"
+
+    },
+
+    /* =================================
+       2-БЕТ. ЛАСТАНУ СЕБЕПТЕРІ
+       40 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Ауаның ластану себептері",
+
+        label:
+            "01 • АЛМАТЫНЫҢ ЭКОЛОГИЯЛЫҚ МӘСЕЛЕСІ",
+
+        duration: 40,
+
+        heading: `
+
+            Алматының ауасы
+            <span class="red">
+                неліктен ластанады?
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                Алматыдағы атмосфералық ластанудың
+                негізгі көздеріне автокөліктер,
+                жылу электр орталықтары,
+                жеке үйлердің жылыту жүйелері
+                және шаң жатады.
+
+            </p>
+
+            <p>
+
+                Қала әкімдігінің мәліметтері бойынша,
+                автокөліктердің үлесі жалпы зиянды
+                шығарындылар көлемінің
+                <strong class="red">
+                    60%-ына дейін
+                </strong>
+                жетеді.
+
+            </p>
+
+            <p>
+
+                Сонымен қатар көмір жағу кезінде
+                ауаға ұсақ қатты бөлшектер мен
+                зиянды газдар бөлінеді.
+
+                Әсіресе
+                <strong class="blue">
+                    қысқы жылыту маусымында
+                </strong>
+                бұл мәселе күшейеді.
+
+            </p>
+
+        `,
+
+        message: `
+
+            Ауаны тазартудың алғашқы қадамы —
+            ластану көздерін азайту.
+
+        `
+
+    },
+
+    /* =================================
+       3-БЕТ. ТЕМПЕРАТУРАЛЫҚ ИНВЕРСИЯ
+       40 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Смогтың пайда болу физикасы",
+
+        label:
+            "02 • АТМОСФЕРАЛЫҚ ФИЗИКА",
+
+        type: "inversion",
+
+        duration: 40,
+
+        heading: `
+
+            <span class="blue">
+                Температуралық инверсия
+            </span>
+
+            және смогтың қалыптасуы
+
+        `,
+
+        text: `
+
+            <p>
+
+                Алматы Іле Алатауының етегінде
+                орналасқан. Қаланың жер бедері мен
+                желсіз ауа райы ластаушы заттардың
+                таралуын қиындатуы мүмкін.
+
+            </p>
+
+            <p>
+
+                Қалыпты жағдайда жылы ауа жоғары
+                көтеріліп, атмосферада
+                <strong class="blue">
+                    конвекция
+                </strong>
+                үдерісі жүреді.
+
+            </p>
+
+            <p>
+
+                Температуралық инверсия кезінде
+                төменгі суық ауа қабатының үстінде
+                жылы ауа орналасады.
+
+                Нәтижесінде тік ауа алмасуы әлсіреп,
+                <strong class="red">
+                    зиянды бөлшектер жер бетіне
+                    жақын жиналады.
+                </strong>
+
+            </p>
+
+        `,
+
+        message: `
+
+            Температуралық инверсия —
+            ластанудың жиналуына ықпал ететін
+            физикалық құбылыс.
+
+        `
+
+    },
+
+    /* =================================
+       4-БЕТ. PM2.5 ЖӘНЕ СТАТИСТИКА
+       40 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "PM₂.₅ және ауа сапасы",
+
+        label:
+            "03 • ҒЫЛЫМИ ЗЕРТТЕУ НӘТИЖЕЛЕРІ",
+
+        type: "statistics",
+
+        duration: 40,
+
+        heading: `
+
+            <span class="red">
+                PM₂.₅ бөлшектері
+            </span>
+
+            және адам денсаулығы
+
+        `,
+
+        text: `
+
+            <p>
+
+                PM₂.₅ — аэродинамикалық диаметрі
+                2,5 микрометрден аспайтын
+                өте ұсақ бөлшектер.
+
+                Олар тыныс алу жүйесіне терең еніп,
+                денсаулыққа зиян келтіруі мүмкін.
+
+            </p>
+
+            ${statisticsHTML()}
+
+            <p style="margin-top:14px">
+
+                2025 жылғы зерттеу бойынша,
+                Алматыдағы орташа жылдық көрсеткіш
+                ДДҰ ұсынымынан шамамен
+                <strong class="red">
+                    6,2 есе жоғары
+                </strong>
+                болған.
+
+            </p>
+
+        `,
+
+        message: `
+
+            Ауа сапасын тұрақты өлшеу —
+            мәселені ғылыми тұрғыдан бағалаудың негізі.
+
+        `
+
+    },
+
+    /* =================================
+       5-БЕТ. ФИЗИКАЛЫҚ ТЕХНОЛОГИЯЛАР
+       45 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Физикалық технологиялар",
+
+        label:
+            "04 • АУАНЫ ТАЗАРТУ ФИЗИКАСЫ",
+
+        duration: 45,
+
+        heading: `
+
+            Ауаны тазартудың
+            <span class="blue">
+                физикалық әдістері
+            </span>
+
+        `,
+
+        text: `
+
+            <div class="method">
+
+                <h3>
+                    1. Механикалық сүзу
+                </h3>
+
+                <p>
+
+                    Арнайы талшықты сүзгілер
+                    ауадағы шаң мен ұсақ қатты
+                    бөлшектерді ұстап қалады.
+
+                </p>
+
+            </div>
+
+            <div class="method">
+
+                <h3>
+                    2. Электростатикалық тазарту
+                </h3>
+
+                <p>
+
+                    Өнеркәсіптік электрсүзгілер
+                    зарядталған бөлшектерді электр
+                    өрісінің көмегімен жинайды.
+
+                </p>
+
+            </div>
+
+            <div class="method">
+
+                <h3>
+                    3. Оптикалық мониторинг
+                </h3>
+
+                <p>
+
+                    Датчиктер жарықтың бөлшектерден
+                    шашырауын өлшеу арқылы ауадағы
+                    ұсақ бөлшектердің концентрациясын
+                    бағалайды.
+
+                </p>
+
+            </div>
+
+            <p>
+
+                Бұл технологиялар ластануды
+                бақылауға және белгілі бір
+                шығарындыларды азайтуға көмектеседі.
+
+            </p>
+
+        `,
+
+        message: `
+
+            Физика — ауа сапасын өлшеу мен
+            тазарту технологияларының негізі.
+
+        `
+
+    },
+
+    /* =================================
+       6-БЕТ. ЖАСЫЛ ТЕХНОЛОГИЯЛАР
+       40 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Жасыл технологиялар",
+
+        label:
+            "05 • ЭКОЛОГИЯЛЫҚ ИННОВАЦИЯЛАР",
+
+        duration: 40,
+
+        heading: `
+
+            Атмосфералық ластанумен күресудегі
+
+            <span class="green">
+                жасыл технологиялар
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                Қаладағы ауаны жақсартудың маңызды
+                жолдарының бірі —
+                <strong class="green">
+                    электрлі қоғамдық көлікті дамыту.
+                </strong>
+
+                Электр автобустары қозғалыс кезінде
+                жанармайдың жануынан шығатын
+                түтін шығармайды.
+
+            </p>
+
+            <p>
+
+                Жылу электр орталықтарын жаңғырту,
+                көмірді пайдалануды қысқарту және
+                ғимараттардың энергия тиімділігін
+                арттыру да маңызды.
+
+            </p>
+
+            <p>
+
+                Сонымен қатар
+                <strong class="blue">
+                    жаңартылатын энергия көздерін
+                    дамыту
+                </strong>
+                қазба отындарына тәуелділікті
+                төмендетуге көмектеседі.
+
+            </p>
+
+        `,
+
+        message: `
+
+            Таза көлік + Тиімді энергетика =
+            Ауа сапасын жақсарту
+
+        `
+
+    },
+
+    /* =================================
+       7-БЕТ. АЛМАТЫ ҮШІН ШЕШІМДЕР
+       40 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Алматы үшін нақты шешімдер",
+
+        label:
+            "06 • ТҰРАҚТЫ ҚАЛАЛЫҚ ДАМУ",
+
+        duration: 40,
+
+        heading: `
+
+            Алматының
+            <span class="green">
+                жасыл болашағы
+            </span>
+
+        `,
+
+        text: `
+
+            <p>
+
+                Алматыда қоғамдық көлік жүйесін
+                жетілдіру, электр автобустарын
+                көбейту және жаяу жүргіншілерге
+                қолайлы орта қалыптастыру қажет.
+
+            </p>
+
+            <p>
+
+                <strong class="green">
+                    Ағаш отырғызу, саябақтар мен
+                    жасыл аймақтарды көбейту
+                </strong>
+                қалалық ортаны жақсартып, шаңның
+                бір бөлігін ұстап қалуға көмектеседі.
+
+                Бірақ көгалдандыру шығарындыларды
+                азайтудың орнын баса алмайды.
+
+            </p>
+
+            <p>
+
+                Ауа сапасын бақылайтын датчиктер
+                мен ашық цифрлық карталар
+                экологиялық жағдайды бағалауға
+                және тиімді шешімдер қабылдауға
+                мүмкіндік береді.
+
+            </p>
+
+        `,
+
+        message: `
+
+            Ғылым, технология және қоғамның
+            бірлескен әрекеті маңызды.
+
+        `
+
+    },
+
+    /* =================================
+       8-БЕТ. ҚОРЫТЫНДЫ
+       30 СЕКУНД
+    ================================= */
+
+    {
+
+        title: "Қорытынды",
+
+        label:
+            "07 • ТАЗА АЛМАТЫ – ТҰРАҚТЫ БОЛАШАҚ",
+
+        type: "thanks",
+
+        duration: 30,
+
+        heading: `
+
+            <span class="green">
+                Таза ауа
+            </span>
+
+            — Алматының тұрақты болашағы
+
+        `,
+
+        text: `
+
+            <p>
+
+                Қорытындылай келе, Алматыдағы
+                атмосфералық ластану мәселесін
+                бір ғана технология арқылы
+                толық шешу мүмкін емес.
+
+            </p>
+
+            <p>
+
+                Физикалық тазарту әдістерін,
+                жасыл энергетиканы, экологиялық
+                көлікті және ғылыми мониторингті
+                кешенді түрде дамыту қажет.
+
+            </p>
+
+            <p>
+
+                <strong class="green">
+                    Таза ауа — адам денсаулығының,
+                    өмір сапасының және тұрақты
+                    дамудың маңызды негізі.
+                </strong>
+
+            </p>
+
+            <div class="eco-tags">
+
+                <span>Таза ауа</span>
+                <span>Физика</span>
+                <span>Жасыл технология</span>
+                <span>Экология</span>
+
+            </div>
+
+        `,
+
+        message:
+            "Назарларыңызға рақмет!"
+
+    }
+
+];
+
+/* =====================================
+   25. НЕГІЗГІ АЙНЫМАЛЫЛАР
+===================================== */
+
+const $ = id => document.getElementById(id);
+
+const slideElement = $("slide");
+
+const workspace = $("workspace");
+
+const stage = $("stage");
+
+const canvas = $("canvas");
+
+const navigation = $("navigation");
+
+let currentSlide = 0;
+
+let zoom = 100;
+
+let imageRequest = 0;
+
+let backgroundRequest = 0;
+
+const imageCache = new Map();
+
+const customPhotos = new Map();
+
+/* =====================================
+   26. ФОТОСУРЕТТЕРДІ ТЕКСЕРУ
+===================================== */
+
+function checkImage(url) {
+
+    if (imageCache.has(url)) {
+
+        return imageCache.get(url);
+
+    }
+
+    const promise = new Promise((resolve, reject) => {
+
+        const image = new Image();
+
+        image.referrerPolicy = "no-referrer";
+
+        const timeout = setTimeout(() => {
+
+            image.onload = null;
+
+            image.onerror = null;
+
+            reject(new Error("Фото жүктелмеді"));
+
+        }, 8000);
+
+        image.onload = () => {
+
+            clearTimeout(timeout);
+
+            if (image.naturalWidth > 0) {
+
+                resolve(url);
+
+            } else {
+
+                reject(new Error("Фото жарамсыз"));
+
+            }
+
+        };
+
+        image.onerror = () => {
+
+            clearTimeout(timeout);
+
+            reject(new Error("Фото ашылмады"));
+
+        };
+
+        image.src = url;
+
+    });
+
+    imageCache.set(url, promise);
+
+    promise.catch(() => {
+
+        imageCache.delete(url);
+
+    });
+
+    return promise;
+
+}
+
+/* Негізгі фотоға басымдық беріледі */
+
+async function findPhoto(images) {
+
+    for (const image of images) {
+
+        try {
+
+            await checkImage(image.url);
+
+            return image;
+
+        } catch (error) {
+
+            console.warn("Фото ашылмады:", image.url);
+
+        }
+
+    }
+
+    return null;
+
+}
+
+/* =====================================
+   27. НЕГІЗГІ ФОТОФОН
+===================================== */
+
+async function loadBackground() {
+
+    const request = ++backgroundRequest;
+
+    const result = await findPhoto(backgroundPhotos);
+
+    if (request !== backgroundRequest) return;
+
+    if (result) {
+
+        document.documentElement.style.setProperty(
+
+            "--photo-bg",
+
+            `url("${result.url}")`
+
+        );
+
+    }
+
+}
+
+/* =====================================
+   28. ОҢ ЖАҚТАҒЫ ФОТО
+===================================== */
+
+async function loadSlidePhoto(index) {
+
+    const request = ++imageRequest;
+
+    const photo = photos[index];
+
+    const img = $("mainPhoto");
+
+    const blur =
+        slideElement.querySelector(".photo-blur");
+
+    const status =
+        slideElement.querySelector(".photo-status");
+
+    const source = $("currentPhotoSource");
+
+    if (!img || !blur || !status || !source) return;
+
+    status.hidden = false;
+
+    status.textContent = "Фотосурет жүктелуде...";
+
+    let result;
+
+    if (customPhotos.has(index)) {
+
+        result = {
+
+            url: customPhotos.get(index),
+
+            source: null
+
+        };
+
+    } else {
+
+        result = await findPhoto(photo.images);
+
+    }
+
+    if (request !== imageRequest) return;
+
+    if (result) {
+
+        img.src = result.url;
+
+        img.hidden = false;
+
+        blur.style.backgroundImage =
+            `url("${result.url}")`;
+
+        status.hidden = true;
+
+        if (result.source) {
+
+            source.href = result.source;
+
+            source.textContent =
+                "Фотосурет дереккөзі";
+
+        } else {
+
+            source.removeAttribute("href");
+
+            source.textContent =
+                "Компьютерден таңдалған фото";
+
+        }
+
+    } else {
+
+        img.hidden = true;
+
+        status.hidden = false;
+
+        status.innerHTML = `
+
+            <div>
+
+                <p>Фотосурет жүктелмеді.</p>
+
+                <button class="tool"
+                        onclick="loadSlidePhoto(currentSlide)">
+
+                    Қайта жүктеу
+
+                </button>
+
+                <br><br>
+
+                <button class="tool"
+                        onclick="choosePhoto(false)">
+
+                    Фото таңдау
+
+                </button>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+/* =====================================
+   29. ФОТО НЕМЕСЕ ФОНДЫ АУЫСТЫРУ
+===================================== */
+
+let chooseBackground = false;
+
+let selectedSlide = 0;
+
+function choosePhoto(isBackground) {
+
+    chooseBackground = isBackground;
+
+    selectedSlide = currentSlide;
+
+    $("photoInput").click();
+
+}
+
+$("photoInput").addEventListener("change", event => {
+
+    const file = event.target.files[0];
+
+    if (!file || !file.type.startsWith("image/")) {
+
+        return;
+
+    }
+
+    const isBackground = chooseBackground;
+
+    const index = selectedSlide;
+
+    const reader = new FileReader();
+
+    reader.onload = async () => {
+
+        const url = reader.result;
+
+        try {
+
+            await checkImage(url);
+
+        } catch {
+
+            alert("Фотосуретті ашу мүмкін болмады.");
+
+            return;
+
+        }
+
+        if (isBackground) {
+
+            backgroundRequest++;
+
+            document.documentElement.style.setProperty(
+
+                "--photo-bg",
+
+                `url("${url}")`
+
+            );
+
+        } else {
+
+            customPhotos.set(index, url);
+
+            if (currentSlide === index) {
+
+                loadSlidePhoto(index);
+
+            }
+
+        }
+
+    };
+
+    reader.readAsDataURL(file);
+
+    event.target.value = "";
+
+});
+
+/* =====================================
+   30. СЛАЙДТАРДЫ КӨРСЕТУ
+===================================== */
+
+function showSlide(index) {
+
+    if (index < 0 || index >= slides.length) {
+
+        return;
+
+    }
+
+    currentSlide = index;
+
+    const data = slides[index];
+
+    const photo = photos[index];
+
+    slideElement.className =
+        data.type || "normal";
+
+    const extra = data.type === "thanks"
+
+        ? `<h2 class="thanks-title">
+                ${data.message}
+           </h2>`
+
+        : `<div class="message">
+                ${data.message}
+           </div>`;
+
+    slideElement.innerHTML = `
+
+        <!-- БӨЛІМ АТАУЫ -->
+
+        <div class="top-label reveal">
+
+            ${data.label}
+
+        </div>
+
+        <!-- НЕГІЗГІ ТАҚЫРЫП -->
+
+        <h1 class="slide-heading reveal">
+
+            ${data.heading}
+
+        </h1>
+
+        <div class="columns">
+
+            <!-- СОЛ ЖАҚ МӘТІН -->
+
+            <section class="text-card reveal">
+
+                <div class="reading-text">
+
+                    ${data.text}
+
+                </div>
+
+                ${extra}
+
+            </section>
+
+            <!-- ОҢ ЖАҚ ФОТО -->
+
+            <figure class="photo-card reveal">
+
+                <div class="photo-area">
+
+                    <div class="photo-blur"></div>
+
+                    <img id="mainPhoto"
+                         alt="${photo.caption}"
+                         referrerpolicy="no-referrer"
+                         hidden>
+
+                    <div class="photo-status">
+
+                        Фотосурет жүктелуде...
+
+                    </div>
+
+                </div>
+
+                ${data.type === "inversion"
+                    ? inversionDiagram()
+                    : ""}
+
+                <figcaption class="photo-caption">
+
+                    ${photo.caption}
+
+                    <span class="photo-credit">
+
+                        <a id="currentPhotoSource"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Фотосурет дереккөзі
+
+                        </a>
+
+                    </span>
+
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+        <!-- ТӨМЕНГІ АҚ РАМКА -->
+
+        <div class="slide-footer">
+
+            <span>
+
+                ТАЗА АЛМАТЫ • ЖАСЫЛ ТЕХНОЛОГИЯ • 2026
+
+            </span>
+
+            <span>
+
+                ${index + 1} / ${slides.length}
+
+            </span>
+
+        </div>
+
+    `;
+
+    $("pageNumber").textContent =
+
+        String(index + 1).padStart(2, "0")
+
+        + " / " +
+
+        String(slides.length).padStart(2, "0");
+
+    $("prevButton").disabled = index === 0;
+
+    $("nextButton").disabled =
+        index === slides.length - 1;
+
+    $("progress").style.width =
+
+        ((index + 1) / slides.length * 100) + "%";
+
+    document.querySelectorAll(".nav-button")
+        .forEach((button, i) => {
+
+            button.classList.toggle(
+
+                "active",
+
+                i === index
+
+            );
+
+            if (i === index) {
+
+                button.setAttribute(
+                    "aria-current",
+                    "page"
+                );
+
+            } else {
+
+                button.removeAttribute("aria-current");
+
+            }
+
+        });
+
+    updateZoom();
+
+    workspace.scrollTo(0, 0);
+
+    loadSlidePhoto(index);
+
+}
+
+/* =====================================
+   31. СОЛ ЖАҚ МӘЗІР
+===================================== */
+
+slides.forEach((data, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "nav-button";
+
+    button.innerHTML = `
+
+        <span class="nav-number">
+
+            ${String(index + 1).padStart(2, "0")}
+
+        </span>
+
+        <span>${data.title}</span>
+
+    `;
+
+    button.title =
+
+        data.title + " • " + data.duration + " секунд";
+
+    button.addEventListener("click", () => {
+
+        if (window.innerWidth <= 760) {
+
+            document.body.classList.add(
+
+                "menu-hidden"
+
+            );
+
+        }
+
+        showSlide(index);
+
+    });
+
+    navigation.appendChild(button);
+
+});
+
+/* =====================================
+   32. МАСШТАБ 25–300%
+
+   100% — қалыпты көрініс.
+   25–75% — фото мәтіннің астында.
+   125–300% — жақындату.
+===================================== */
+
+function updateZoom() {
+
+    const availableWidth = Math.max(
+
+        100,
+
+        workspace.clientWidth
+
+    );
+
+    const availableHeight = Math.max(
+
+        100,
+
+        workspace.clientHeight
+
+    );
+
+    const mobile = window.innerWidth <= 760;
+
+    const stacked = zoom < 100 || mobile;
+
+    slideElement.classList.toggle(
+
+        "stacked",
+
+        stacked
+
+    );
+
+    const naturalWidth = stacked
+
+        ? (
+            mobile
+                ? availableWidth
+                : Math.min(900, availableWidth)
+          )
+
+        : availableWidth;
+
+    slideElement.style.width =
+
+        naturalWidth + "px";
+
+    slideElement.style.minHeight =
+
+        stacked ? "0px" : availableHeight + "px";
+
+    const unit = mobile
+
+        ? .78
+
+        : Math.max(
+
+            .7,
+
+            Math.min(1.3, naturalWidth / 1050)
+
+        );
+
+    slideElement.style.setProperty(
+
+        "--unit",
+
+        unit + "px"
+
+    );
+
+    const naturalHeight =
+        slideElement.offsetHeight;
+
+    const scale = zoom / 100;
+
+    const width = Math.ceil(
+
+        naturalWidth * scale
+
+    );
+
+    const height = Math.ceil(
+
+        naturalHeight * scale
+
+    );
+
+    slideElement.style.transform =
+
+        `scale(${scale})`;
+
+    stage.style.width = width + "px";
+
+    stage.style.height = height + "px";
+
+    canvas.style.width =
+
+        Math.max(width, availableWidth) + "px";
+
+    canvas.style.height =
+
+        Math.max(height, availableHeight) + "px";
+
+    $("zoomValue").textContent = zoom + "%";
+
+    $("zoomSlider").value = zoom;
+
+}
+
+function setZoom(value) {
+
+    zoom = Math.max(
+
+        25,
+
+        Math.min(300, Number(value))
+
+    );
+
+    updateZoom();
+
+    workspace.scrollTo(0, 0);
+
+}
+
+function changeZoom(amount) {
+
+    setZoom(zoom + amount);
+
+}
+
+$("zoomSlider").addEventListener("input", event => {
+
+    setZoom(event.target.value);
+
+});
+
+window.addEventListener("resize", updateZoom);
+
+if ("ResizeObserver" in window) {
+
+    const observer = new ResizeObserver(() => {
+
+        updateZoom();
+
+    });
+
+    observer.observe(workspace);
+
+}
+
+if (document.fonts) {
+
+    document.fonts.ready.then(updateZoom);
+
+}
+
+/* =====================================
+   33. МӘЗІРДІ ЖАСЫРУ
+===================================== */
+
+function toggleMenu() {
+
+    document.body.classList.toggle(
+
+        "menu-hidden"
+
+    );
+
+    requestAnimationFrame(updateZoom);
+
+}
+
+/* =====================================
+   34. ТОЛЫҚ ЭКРАН
+===================================== */
+
+async function fullScreen() {
+
+    try {
+
+        if (!document.fullscreenElement) {
+
+            if (document.documentElement.requestFullscreen) {
+
+                await document.documentElement.requestFullscreen();
+
+            } else {
+
+                alert("Толық экран үшін F11 басыңыз.");
+
+            }
+
+        } else {
+
+            await document.exitFullscreen();
+
+        }
+
+    } catch (error) {
+
+        alert("Толық экран үшін F11 басыңыз.");
+
+    }
+
+    updateZoom();
+
+}
+
+document.addEventListener(
+
+    "fullscreenchange",
+
+    updateZoom
+
+);
+
+/* =====================================
+   35. 5 МИНУТТЫҚ ТАЙМЕР
+===================================== */
+
+let remaining = 300000;
+
+let deadline = 0;
+
+let timerInterval = null;
+
+function updateTimer() {
+
+    if (timerInterval !== null) {
+
+        remaining = Math.max(
+
+            0,
+
+            deadline - Date.now()
+
+        );
+
+    }
+
+    const seconds = Math.ceil(
+
+        remaining / 1000
+
+    );
+
+    const minutes = Math.floor(
+
+        seconds / 60
+
+    );
+
+    const rest = seconds % 60;
+
+    $("timer").textContent =
+
+        String(minutes).padStart(2, "0")
+
+        + ":" +
+
+        String(rest).padStart(2, "0");
+
+    $("timer").classList.toggle(
+
+        "warning",
+
+        seconds <= 60 && seconds > 0
+
+    );
+
+    $("timer").classList.toggle(
+
+        "finished",
+
+        seconds === 0
+
+    );
+
+    if (seconds === 0) {
+
+        clearInterval(timerInterval);
+
+        timerInterval = null;
+
+        $("startButton").textContent =
+
+            "Аяқталды";
+
+    }
+
+}
+
+function toggleTimer() {
+
+    if (timerInterval !== null) {
+
+        remaining = Math.max(
+
+            0,
+
+            deadline - Date.now()
+
+        );
+
+        clearInterval(timerInterval);
+
+        timerInterval = null;
+
+        $("startButton").textContent =
+
+            "Жалғастыру";
+
+    } else {
+
+        if (remaining <= 0) {
+
+            remaining = 300000;
+
+        }
+
+        deadline = Date.now() + remaining;
+
+        timerInterval = setInterval(
+
+            updateTimer,
+
+            200
+
+        );
+
+        $("startButton").textContent =
+
+            "Тоқтату";
+
+    }
+
+    updateTimer();
+
+}
+
+function resetTimer() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    remaining = 300000;
+
+    $("startButton").textContent =
+
+        "Бастау";
+
+    updateTimer();
+
+}
+
+/* =====================================
+   36. АЛМАТЫ УАҚЫТЫ
+===================================== */
+
+const clockFormatter = new Intl.DateTimeFormat(
+
+    "kk-KZ",
+
+    {
+
+        timeZone: "Etc/GMT-5",
+
+        hour: "2-digit",
+
+        minute: "2-digit",
+
+        second: "2-digit",
+
+        hourCycle: "h23"
+
+    }
+
+);
+
+function updateClock() {
+
+    $("clock").textContent =
+
+        clockFormatter.format(new Date());
+
+}
+
+setInterval(updateClock, 1000);
+
+/* =====================================
+   37. ФОТО ДЕРЕККӨЗДЕРІ
+===================================== */
+
+const photoSources = $("photoSources");
+
+function addPhotoSources(title, images) {
+
+    const paragraph = document.createElement("p");
+
+    paragraph.textContent = title + ": ";
+
+    images.forEach((image, index) => {
+
+        if (index > 0) {
+
+            paragraph.append(" • ");
+
+        }
+
+        const link = document.createElement("a");
+
+        link.href = image.source;
+
+        link.target = "_blank";
+
+        link.rel = "noopener noreferrer";
+
+        link.textContent = "Фото " + (index + 1);
+
+        paragraph.appendChild(link);
+
+    });
+
+    photoSources.appendChild(paragraph);
+
+}
+
+addPhotoSources(
+
+    "Алматы қаласының негізгі фотофоны",
+
+    backgroundPhotos
+
+);
+
+photos.forEach(photo => {
+
+    addPhotoSources(
+
+        photo.caption,
+
+        photo.images
+
+    );
+
+});
+
+function openSources() {
+
+    $("sourcesDialog").showModal();
+
+}
+
+/* =====================================
+   38. ПЕРНЕТАҚТАМЕН БАСҚАРУ
+===================================== */
+
+document.addEventListener("keydown", event => {
+
+    if (
+
+        event.ctrlKey ||
+
+        event.altKey ||
+
+        event.metaKey
+
+    ) return;
+
+    if ($("sourcesDialog").open) return;
+
+    if (event.target.closest("input, textarea")) {
+
+        return;
+
+    }
+
+    switch (event.key) {
+
+        case "ArrowRight":
+
+        case "PageDown":
+
+            event.preventDefault();
+
+            showSlide(currentSlide + 1);
+
+            break;
+
+        case "ArrowLeft":
+
+        case "PageUp":
+
+            event.preventDefault();
+
+            showSlide(currentSlide - 1);
+
+            break;
+
+        case "+":
+
+            changeZoom(25);
+
+            break;
+
+        case "-":
+
+            changeZoom(-25);
+
+            break;
+
+        case "Home":
+
+            event.preventDefault();
+
+            showSlide(0);
+
+            break;
+
+        case "End":
+
+            event.preventDefault();
+
+            showSlide(slides.length - 1);
+
+            break;
+
+        case " ":
+
+            if (event.target.closest("button, a")) {
+
+                return;
+
+            }
+
+            event.preventDefault();
+
+            showSlide(currentSlide + 1);
+
+            break;
+
+    }
+
+});
+
+/* =====================================
+   39. ФОТОЛАРДЫ АЛДЫН АЛА ЖҮКТЕУ
+===================================== */
+
+function preloadPhotos() {
+
+    photos.forEach(photo => {
+
+        findPhoto(photo.images);
+
+    });
+
+}
+
+/* =====================================
+   40. САЙТТЫ ІСКЕ ҚОСУ
+===================================== */
+
+if (window.innerWidth <= 760) {
+
+    document.body.classList.add(
+
+        "menu-hidden"
+
+    );
+
+}
+
+showSlide(0);
+
+loadBackground();
+
+updateTimer();
+
+updateClock();
+
+setTimeout(preloadPhotos, 300);
+
+</script>
+
+</body>
+</html>

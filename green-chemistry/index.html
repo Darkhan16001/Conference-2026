@@ -1,0 +1,2927 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+
+<title>Жасыл химияның 12 принципі</title>
+
+<style>
+
+/* ================================
+   1. НЕГІЗГІ ДИЗАЙН
+================================ */
+
+:root {
+    --green: #087b46;
+    --dark: #103e2c;
+    --blue: #1565c0;
+    --red: #c62828;
+    --gold: #a87512;
+    --purple: #7042b5;
+
+    --menu: 250px;
+    --bottom: 62px;
+    --arrows: 76px;
+
+    --photo-bg: url("https://images.pexels.com/photos/8325721/pexels-photo-8325721.jpeg?auto=compress&cs=tinysrgb&w=1920");
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #d9e8df;
+    color: #243e33;
+    overflow: hidden;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: .2s;
+}
+
+button:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: 3px solid #dbb958;
+    outline-offset: 2px;
+}
+
+.green {
+    color: var(--green);
+    font-weight: 800;
+}
+
+.blue {
+    color: var(--blue);
+    font-weight: 800;
+}
+
+.red {
+    color: var(--red);
+    font-weight: 800;
+}
+
+.gold {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.purple {
+    color: var(--purple);
+    font-weight: 800;
+}
+
+/* ================================
+   2. СОЛ ЖАҚ МӘЗІР
+================================ */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: var(--bottom);
+
+    width: var(--menu);
+    padding: 16px 13px;
+
+    background: #f6f9f7;
+    border-right: 1px solid #c5dfcc;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #99bca5 transparent;
+
+    z-index: 100;
+}
+
+.logo {
+    padding: 20px 15px;
+
+    background: linear-gradient(
+        135deg,
+        #104b32,
+        #199858
+    );
+
+    border-radius: 18px;
+    color: white;
+}
+
+.logo small {
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.logo h2 {
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.logo p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #d5f5de;
+}
+
+.menu-label {
+    margin: 24px 7px 12px;
+    color: #648574;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.nav-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 11px 9px;
+    margin-bottom: 6px;
+
+    background: transparent;
+    color: var(--dark);
+
+    text-align: left;
+    font-size: 14px;
+    font-weight: 700;
+
+    border-radius: 12px;
+}
+
+.nav-number {
+    display: grid;
+    place-items: center;
+
+    min-width: 32px;
+    height: 32px;
+
+    background: #dff0e3;
+    color: var(--green);
+
+    border-radius: 9px;
+}
+
+.nav-button:hover {
+    background: #e1f2e6;
+}
+
+.nav-button.active {
+    color: white;
+    background: linear-gradient(
+        120deg,
+        #087b46,
+        #239858
+    );
+}
+
+.nav-button.active .nav-number {
+    color: white;
+    background: #ffffff30;
+}
+
+/* ================================
+   3. МӘЗІР БАТЫРМАЛАРЫ
+================================ */
+
+.tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.tool {
+    padding: 12px 8px;
+
+    background: #e0f1e5;
+    color: var(--dark);
+
+    border: 1px solid #c1dfc9;
+    border-radius: 11px;
+
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.tool:hover {
+    background: var(--green);
+    color: white;
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+#zoomValue {
+    padding: 13px;
+    text-align: center;
+
+    color: var(--green);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+#zoomSlider {
+    width: 100%;
+    margin-bottom: 14px;
+    accent-color: var(--green);
+}
+
+#openMenu {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+
+    display: none;
+
+    width: 44px;
+    height: 44px;
+
+    background: #104b33;
+    color: white;
+
+    border-radius: 12px;
+    font-size: 23px;
+
+    z-index: 300;
+}
+
+body.menu-hidden .sidebar {
+    display: none;
+}
+
+body.menu-hidden #openMenu {
+    display: block;
+}
+
+body.menu-hidden .workspace {
+    left: 0;
+}
+
+/* ================================
+   4. ПРЕЗЕНТАЦИЯ ЭКРАНЫ
+================================ */
+
+.workspace {
+    position: fixed;
+
+    top: 0;
+    left: var(--menu);
+    right: var(--arrows);
+    bottom: var(--bottom);
+
+    overflow: auto;
+
+    background: #d9e8df;
+
+    scrollbar-width: thin;
+    scrollbar-color: #90b79b transparent;
+}
+
+#canvas {
+    display: grid;
+    place-items: center;
+}
+
+#stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+}
+
+/* ================================
+   5. ХИМИЯҒА АРНАЛҒАН ФОТОФОН
+
+   Фото тек презентация ішінде.
+================================ */
+
+#slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    padding: 25px 32px 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    transform-origin: top left;
+
+    background-color: #b6ddc7;
+    background-image: var(--photo-bg);
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    border-radius: 24px;
+
+    --unit: 1px;
+}
+
+/* ================================
+   6. ТАҚЫРЫП
+================================ */
+
+.top-label {
+    align-self: flex-start;
+
+    padding: 9px 14px;
+    margin-bottom: 13px;
+
+    background: #fffffff5;
+    color: var(--dark);
+
+    border-radius: 9px;
+
+    font-size: calc(13 * var(--unit));
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.slide-heading {
+    width: 100%;
+
+    margin: 0 0 17px;
+    padding: 15px 18px;
+
+    background: #fffffff5;
+    color: var(--dark);
+
+    font-size: calc(39 * var(--unit));
+    font-weight: 800;
+    line-height: 1.2;
+
+    border-radius: 15px;
+
+    box-shadow: 0 5px 20px #103e2c18;
+}
+
+/* ================================
+   7. МӘТІН СОЛ ЖАҚТА
+   ФОТО ОҢ ЖАҚТА
+================================ */
+
+.columns {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.13fr)
+        minmax(0, 1fr);
+
+    gap: 21px;
+
+    flex: 1;
+    align-items: stretch;
+}
+
+.text-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: 23px;
+
+    background: rgba(255,255,255,.97);
+
+    border-top: 5px solid #168b58;
+    border-radius: 21px;
+
+    box-shadow: 0 10px 25px #103e2c18;
+}
+
+.reading-text {
+    font-size: calc(23 * var(--unit));
+    line-height: 1.5;
+    font-weight: 500;
+    overflow-wrap: break-word;
+}
+
+.reading-text p {
+    margin: 0 0 16px;
+}
+
+.reading-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* ================================
+   8. ПРИНЦИПТЕРДІҢ РАМКАСЫ
+================================ */
+
+.principle {
+    padding: 15px;
+
+    margin-bottom: 15px;
+
+    background: #f1f8f2;
+
+    border: 1px solid #cbe5d0;
+    border-left: 5px solid #168b58;
+
+    border-radius: 12px;
+}
+
+.principle:last-child {
+    margin-bottom: 0;
+}
+
+.principle.second {
+    background: #eef6ff;
+    border-color: #cbdff2;
+    border-left: 5px solid #1565c0;
+}
+
+.principle h3 {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin: 0 0 10px;
+
+    color: var(--dark);
+
+    font-size: calc(23 * var(--unit));
+    line-height: 1.25;
+}
+
+.principle-number {
+    display: inline-grid;
+    place-items: center;
+
+    min-width: 35px;
+    height: 35px;
+
+    background: #087b46;
+    color: white;
+
+    border-radius: 9px;
+
+    font-size: 18px;
+}
+
+.second .principle-number {
+    background: #1565c0;
+}
+
+.principle p {
+    margin: 0;
+}
+
+.message {
+    padding: 14px 15px;
+    margin-top: 16px;
+
+    background: linear-gradient(
+        110deg,
+        #dff2e3,
+        #edf6db
+    );
+
+    border-left: 6px solid #087b46;
+    border-radius: 10px;
+
+    color: var(--dark);
+
+    font-size: calc(18 * var(--unit));
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+/* ================================
+   9. ОҢ ЖАҚТАҒЫ ФОТО
+================================ */
+
+.photo-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 350px;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    background: #c6dfce;
+
+    border: 5px solid white;
+    border-radius: 22px;
+
+    box-shadow: 0 10px 30px #103e2c25;
+}
+
+.photo-area {
+    position: relative;
+
+    flex: 1;
+    min-height: 280px;
+
+    overflow: hidden;
+    background: #bbd9c8;
+}
+
+.photo-blur {
+    position: absolute;
+    inset: -20px;
+
+    background-position: center;
+    background-size: cover;
+
+    filter: blur(18px);
+    opacity: .65;
+}
+
+.photo-area img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    z-index: 2;
+}
+
+.photo-area img[hidden] {
+    display: none;
+}
+
+.photo-caption {
+    padding: 15px 17px;
+
+    background: linear-gradient(
+        120deg,
+        #0b5334,
+        #16834c
+    );
+
+    color: white;
+
+    font-size: calc(17 * var(--unit));
+    font-weight: 750;
+
+    line-height: 1.35;
+}
+
+.photo-credit {
+    display: block;
+    margin-top: 5px;
+
+    color: #d2efda;
+
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.photo-credit a {
+    color: inherit;
+}
+
+.photo-status {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding: 20px;
+
+    color: var(--dark);
+
+    font-size: 17px;
+    font-weight: 650;
+    text-align: center;
+
+    z-index: 3;
+}
+
+.photo-status[hidden] {
+    display: none;
+}
+
+/* ================================
+   10. МАСШТАБ КІШІ БОЛҒАНДА
+================================ */
+
+#slide.stacked {
+    padding: 23px;
+}
+
+#slide.stacked .columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+#slide.stacked .photo-card {
+    min-height: 0;
+}
+
+#slide.stacked .photo-area {
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+}
+
+/* ================================
+   11. ҚОРЫТЫНДЫ
+================================ */
+
+.thanks-title {
+    margin: 22px 0 0;
+
+    color: var(--green);
+
+    font-size: calc(35 * var(--unit));
+    line-height: 1.2;
+}
+
+.summary-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 15px;
+}
+
+.summary-tags span {
+    padding: 9px 12px;
+
+    color: #12613d;
+    background: #e2f3e5;
+
+    border: 1px solid #bfdec8;
+    border-radius: 9px;
+
+    font-size: calc(16 * var(--unit));
+    font-weight: 750;
+}
+
+/* ================================
+   12. СЛАЙДТЫҢ ТӨМЕНГІ РАМКАСЫ
+================================ */
+
+.slide-footer {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 10px 13px;
+    margin-top: 13px;
+
+    background: #fffffff5;
+    color: var(--dark);
+
+    border-radius: 10px;
+
+    font-size: calc(12 * var(--unit));
+    font-weight: 800;
+
+    letter-spacing: .5px;
+}
+
+/* ================================
+   13. ОҢ ЖАҚТАҒЫ КӨРСЕТКІЛЕР
+================================ */
+
+.arrows {
+    position: fixed;
+
+    top: 0;
+    right: 0;
+    bottom: var(--bottom);
+
+    width: var(--arrows);
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 13px;
+
+    background: #d9e8df;
+
+    z-index: 200;
+}
+
+.arrow {
+    display: grid;
+    place-items: center;
+
+    width: 55px;
+    height: 55px;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #0d5a39,
+        #229657
+    );
+
+    border: 1px solid #ffffff80;
+    border-radius: 17px;
+
+    font-size: 31px;
+
+    box-shadow: 0 6px 18px #103e2c25;
+}
+
+.arrow:hover:not(:disabled) {
+    transform: scale(1.08);
+    background: #087b46;
+}
+
+/* ================================
+   14. ТӨМЕНГІ ПАНЕЛЬ
+================================ */
+
+.bottom {
+    position: fixed;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: var(--bottom);
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+    padding: 8px 18px;
+
+    background: linear-gradient(
+        110deg,
+        #103e2c,
+        #176d44
+    );
+
+    color: white;
+
+    z-index: 400;
+}
+
+.bottom-group {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.bottom button {
+    padding: 10px 13px;
+
+    background: #ffffff20;
+    color: white;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bottom button:hover {
+    background: #ffffff35;
+}
+
+#timer {
+    color: #d9ffc4;
+
+    font-size: 26px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+}
+
+#timer.warning {
+    color: #ffda82;
+}
+
+#timer.finished {
+    color: #ff9797;
+}
+
+#clock,
+#pageNumber {
+    font-size: 17px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+    position: fixed;
+
+    left: 0;
+    right: 0;
+    bottom: var(--bottom);
+
+    height: 4px;
+
+    background: #b7d8bd;
+
+    z-index: 401;
+}
+
+#progress {
+    height: 100%;
+    background: #62c679;
+    transition: width .25s;
+}
+
+/* ================================
+   15. МӘТІН АНИМАЦИЯСЫ
+================================ */
+
+.reveal {
+    animation: reveal .5s ease both;
+}
+
+.principle {
+    animation: reveal .6s ease both;
+}
+
+.principle.second {
+    animation-delay: .15s;
+}
+
+.reading-text > p {
+    animation: reveal .6s ease both;
+}
+
+.reading-text > p:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.reading-text > p:nth-child(3) {
+    animation-delay: .24s;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================
+   16. ДЕРЕККӨЗДЕР ТЕРЕЗЕСІ
+================================ */
+
+dialog {
+    width: min(680px, 92vw);
+    max-height: 80vh;
+
+    overflow: auto;
+    padding: 25px;
+
+    background: #fafffa;
+    color: var(--dark);
+
+    border: 1px solid #bddbc5;
+    border-radius: 20px;
+
+    box-shadow: 0 20px 60px #0003;
+}
+
+dialog::backdrop {
+    background: #103e2c99;
+}
+
+dialog a {
+    color: var(--blue);
+}
+
+dialog p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.close-dialog {
+    float: right;
+
+    padding: 8px 13px;
+
+    color: var(--dark);
+    background: #e0f1e4;
+
+    border-radius: 9px;
+    font-size: 23px;
+}
+
+/* ================================
+   17. ТЕЛЕФОН НҰСҚАСЫ
+================================ */
+
+@media(max-width: 760px) {
+
+    :root {
+        --bottom: 100px;
+        --arrows: 47px;
+    }
+
+    .sidebar {
+        width: min(245px, 85vw);
+    }
+
+    .workspace {
+        left: 0;
+    }
+
+    #slide,
+    #slide.stacked {
+        padding: 15px;
+    }
+
+    body.menu-hidden #slide {
+        padding-top: 58px;
+    }
+
+    .text-card {
+        padding: 16px;
+    }
+
+    .principle {
+        padding: 11px;
+    }
+
+    .slide-heading {
+        padding: 13px;
+    }
+
+    #openMenu {
+        width: 38px;
+        height: 38px;
+    }
+
+    .arrow {
+        width: 37px;
+        height: 44px;
+
+        font-size: 25px;
+        border-radius: 11px;
+    }
+
+    .bottom {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 8px;
+    }
+
+    .bottom-group {
+        gap: 6px;
+    }
+
+    .bottom button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .desktop-label {
+        display: none;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ==============================
+     СОЛ ЖАҚ МӘЗІР
+=============================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <small>КОНФЕРЕНЦИЯ • 2026</small>
+
+        <h2>GREEN CHEMISTRY</h2>
+
+        <p>Жасыл химияның 12 принципі</p>
+
+    </div>
+
+    <div class="menu-label">
+        ПРЕЗЕНТАЦИЯ
+    </div>
+
+    <nav id="navigation"></nav>
+
+    <div class="menu-label">
+        ЭКРАН МАСШТАБЫ
+    </div>
+
+    <div class="tools">
+
+        <button class="tool"
+                onclick="changeZoom(-25)">−</button>
+
+        <button class="tool"
+                onclick="changeZoom(25)">+</button>
+
+    </div>
+
+    <div id="zoomValue">100%</div>
+
+    <input type="range"
+           id="zoomSlider"
+           min="25"
+           max="300"
+           step="25"
+           value="100"
+           aria-label="Экран масштабы">
+
+    <div class="tools">
+
+        <button class="tool"
+                onclick="setZoom(100)">
+            100%
+        </button>
+
+        <button class="tool"
+                onclick="fullScreen()">
+            ⛶ Экран
+        </button>
+
+        <button class="tool wide"
+                onclick="openSources()">
+            Дереккөздер
+        </button>
+
+        <button class="tool wide"
+                onclick="choosePhoto(false)">
+            Фотосуретті ауыстыру
+        </button>
+
+        <button class="tool wide"
+                onclick="choosePhoto(true)">
+            Фонды ауыстыру
+        </button>
+
+        <button class="tool wide"
+                onclick="toggleMenu()">
+            ☰ Мәзірді жасыру
+        </button>
+
+    </div>
+
+</aside>
+
+<button id="openMenu"
+        onclick="toggleMenu()"
+        aria-label="Мәзірді ашу">
+    ☰
+</button>
+
+<input type="file"
+       id="photoInput"
+       accept="image/*"
+       hidden>
+
+<!-- ==============================
+     ПРЕЗЕНТАЦИЯ
+=============================== -->
+
+<main class="workspace" id="workspace">
+
+    <div id="canvas">
+
+        <div id="stage">
+
+            <article id="slide"></article>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- ОҢ ЖАҚТАҒЫ ЕКІ КӨРСЕТКІ -->
+
+<div class="arrows">
+
+    <button class="arrow"
+            id="prevButton"
+            aria-label="Алдыңғы бет"
+            title="Алдыңғы бет"
+            onclick="showSlide(currentSlide - 1)">
+        ←
+    </button>
+
+    <button class="arrow"
+            id="nextButton"
+            aria-label="Келесі бет"
+            title="Келесі бет"
+            onclick="showSlide(currentSlide + 1)">
+        →
+    </button>
+
+</div>
+
+<div class="progress-track">
+    <div id="progress"></div>
+</div>
+
+<!-- ТӨМЕНГІ ПАНЕЛЬ -->
+
+<footer class="bottom">
+
+    <div class="bottom-group">
+
+        <span class="desktop-label">
+            GREEN CHEMISTRY
+        </span>
+
+        <span id="pageNumber">01 / 08</span>
+
+    </div>
+
+    <div class="bottom-group">
+
+        <span id="timer">05:00</span>
+
+        <button id="startButton"
+                onclick="toggleTimer()">
+            Бастау
+        </button>
+
+        <button onclick="resetTimer()"
+                aria-label="Таймерді жаңарту">
+            ↻
+        </button>
+
+    </div>
+
+    <div class="bottom-group">
+
+        <span>Алматы</span>
+
+        <span id="clock">00:00:00</span>
+
+    </div>
+
+</footer>
+
+<!-- ДЕРЕККӨЗДЕР -->
+
+<dialog id="sourcesDialog">
+
+    <button class="close-dialog"
+            aria-label="Жабу"
+            onclick="document.getElementById('sourcesDialog').close()">
+        ×
+    </button>
+
+    <h2>Пайдаланылған дереккөздер</h2>
+
+    <p>
+        <a href="https://www.acs.org/green-chemistry-sustainability/principles/12-principles-of-green-chemistry.html"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            American Chemical Society —
+            Жасыл химияның 12 принципі.
+
+        </a>
+    </p>
+
+    <p>
+        <a href="https://greenchemistry.yale.edu/about/principles-green-chemistry"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Yale University —
+            Principles of Green Chemistry.
+
+        </a>
+    </p>
+
+    <p>
+
+        Paul Anastas және John Warner.
+        Green Chemistry: Theory and Practice, 1998.
+
+    </p>
+
+    <hr>
+
+    <h3>Фотосуреттердің дереккөздері</h3>
+
+    <div id="photoSources"></div>
+
+</dialog>
+
+<script>
+
+/* ================================
+   18. ФОТОСУРЕТТЕР
+
+   Фотолар сайттан тікелей жүктеледі.
+================================ */
+
+function pexels(id, width = 1200) {
+
+    return "https://images.pexels.com/photos/"
+        + id
+        + "/pexels-photo-"
+        + id
+        + ".jpeg?auto=compress&cs=tinysrgb&w="
+        + width;
+
+}
+
+function makePhoto(id) {
+
+    return {
+        url: pexels(id),
+        source: "https://www.pexels.com/photo/" + id + "/"
+    };
+
+}
+
+const backgroundPhotos = [
+
+    {
+        url: pexels(8325721, 1920),
+        source: "https://www.pexels.com/photo/8325721/"
+    },
+
+    {
+        url: pexels(10181438, 1920),
+        source: "https://www.pexels.com/photo/10181438/"
+    }
+
+];
+
+const photos = [
+
+    /* 1. ЖАСЫЛ ХИМИЯ */
+
+    {
+        caption: "Химия, табиғат және жасыл технологиялар",
+
+        images: [
+            makePhoto(10182503),
+            makePhoto(10181438)
+        ]
+    },
+
+    /* 2. ҚАЛДЫҚТАР */
+
+    {
+        caption: "Қалдықтарды басқару және ресурстарды сақтау",
+
+        images: [
+            makePhoto(3735212),
+            makePhoto(15737015)
+        ]
+    },
+
+    /* 3. ҚАУІПСІЗ ХИМИЯ */
+
+    {
+        caption: "Қауіпсіз химиялық зерттеулер",
+
+        images: [
+            makePhoto(9243578),
+            makePhoto(9243715)
+        ]
+    },
+
+    /* 4. ЕРІТКІШТЕР ЖӘНЕ ЭНЕРГИЯ */
+
+    {
+        caption: "Химиялық зертханадағы ғылыми үдерістер",
+
+        images: [
+            makePhoto(3735710),
+            makePhoto(3735712)
+        ]
+    },
+
+    /* 5. ЖАҢАРТЫЛАТЫН ШИКІЗАТ */
+
+    {
+        caption: "Өсімдіктер — жаңартылатын шикізат көзі",
+
+        images: [
+            makePhoto(7457205),
+            makePhoto(7944397)
+        ]
+    },
+
+    /* 6. КАТАЛИЗ ЖӘНЕ ЫДЫРАУ */
+
+    {
+        caption: "Заманауи химиялық зерттеулер",
+
+        images: [
+            makePhoto(10187143),
+            makePhoto(3735746)
+        ]
+    },
+
+    /* 7. БАҚЫЛАУ ЖӘНЕ ҚАУІПСІЗДІК */
+
+    {
+        caption: "Зертханалық талдау және ғылыми бақылау",
+
+        images: [
+            makePhoto(8533045),
+            makePhoto(4031416)
+        ]
+    },
+
+    /* 8. ЖАСЫЛ БОЛАШАҚ */
+
+    {
+        caption: "Табиғатты қорғау және тұрақты болашақ",
+
+        images: [
+            makePhoto(12099007),
+            makePhoto(7944395)
+        ]
+    }
+
+];
+
+/* ================================
+   19. ПРИНЦИП РАМКАСЫН ЖАСАУ
+================================ */
+
+function principle(number, title, text, second = false) {
+
+    return `
+
+        <div class="principle ${second ? "second" : ""}">
+
+            <h3>
+
+                <span class="principle-number">
+                    ${number}
+                </span>
+
+                <span>${title}</span>
+
+            </h3>
+
+            <p>${text}</p>
+
+        </div>
+
+    `;
+
+}
+
+/* ================================
+   20. ПРЕЗЕНТАЦИЯНЫҢ 8 БЕТІ
+================================ */
+
+const slides = [
+
+    /* ============================
+       1-БЕТ. КІРІСПЕ
+       25 СЕКУНД
+    ============================ */
+
+    {
+
+        title: "Кіріспе",
+
+        label: "ПРИНТМЕДИА ТЕХНОЛОГИЯЛАР КОЛЛЕДЖІ",
+
+        duration: 25,
+
+        heading: `
+            <span class="green">Жасыл химияның</span>
+            12 принципі
+        `,
+
+        text: `
+
+            <p>
+
+                Қайырлы күн, құрметті конференция
+                қатысушылары!
+
+            </p>
+
+            <p>
+
+                Бүгінгі баяндамамыздың тақырыбы —
+                <strong class="green">
+                    «Жасыл химияның 12 принципі».
+                </strong>
+
+            </p>
+
+            <p>
+
+                Жасыл химия — химиялық өнімдер мен
+                үдерістердің адам денсаулығына және
+                қоршаған ортаға тигізетін зиянын
+                азайтуға бағытталған ғылыми сала.
+
+            </p>
+
+            <p>
+
+                <strong class="blue">1998 жылы</strong>
+                Пол Анастас пен Джон Уорнер
+                жасыл химияның 12 негізгі принципін
+                ұсынды.
+
+            </p>
+
+        `,
+
+        message: "1 желтоқсан 2026 жыл • Конференция"
+
+    },
+
+    /* ============================
+       2-БЕТ. 1 ЖӘНЕ 2-ПРИНЦИП
+       40 СЕКУНД
+    ============================ */
+
+    {
+
+        title: "1–2. Қалдықтар және атомдар",
+
+        label: "01 • РЕСУРСТАРДЫ ҮНЕМДЕУ",
+
+        duration: 40,
+
+        heading: `
+            <span class="green">Қалдықтарды азайту</span>
+            және атомдық үнемділік
+        `,
+
+        text:
+
+            principle(
+                1,
+
+                "Қалдықтардың алдын алу",
+
+                `
+                    Қалдық пайда болғаннан кейін
+                    оны тазартқаннан гөрі,
+                    <strong class="green">
+                        қалдықтың түзілуіне жол бермеу
+                    </strong>
+                    тиімді. Сондықтан химиялық өндіріс
+                    бастапқы кезеңнен-ақ қалдықты
+                    азайтатындай жобалануы керек.
+                `
+            )
+
+            +
+
+            principle(
+                2,
+
+                "Атомдық үнемділік",
+
+                `
+                    Реакцияға қатысатын атомдардың
+                    мүмкіндігінше көп бөлігі
+                    <strong class="blue">
+                        қажетті өнімнің құрамына
+                    </strong>
+                    енуі тиіс. Бұл шикізатты тиімді
+                    пайдалануға және жанама өнімдерді
+                    азайтуға мүмкіндік береді.
+                `,
+
+                true
+            ),
+
+        message: `
+            Негізгі мақсат — аз қалдық,
+            тиімді өндіріс және ресурстарды үнемдеу.
+        `
+
+    },
+
+    /* ============================
+       3-БЕТ. 3 ЖӘНЕ 4-ПРИНЦИП
+       40 СЕКУНД
+    ============================ */
+
+    {
+
+        title: "3–4. Қауіпсіз химия",
+
+        label: "02 • АДАМ ДЕНСАУЛЫҒЫ ЖӘНЕ ЭКОЛОГИЯ",
+
+        duration: 40,
+
+        heading: `
+            <span class="red">Зиянды әсерді азайту</span>
+            және қауіпсіз өнімдер
+        `,
+
+        text:
+
+            principle(
+                3,
+
+                "Қауіптілігі төмен синтез",
+
+                `
+                    Химиялық өнімдерді алу барысында
+                    адам денсаулығы мен табиғатқа
+                    <strong class="red">
+                        зияны аз заттар мен әдістерді
+                    </strong>
+                    таңдауға ұмтылу қажет.
+                    Бұл өндірістің қоршаған ортаға
+                    түсіретін жүктемесін төмендетеді.
+                `
+            )
+
+            +
+
+            principle(
+                4,
+
+                "Қауіпсіз химиялық өнімдерді жобалау",
+
+                `
+                    Химиялық өнім өзінің негізгі
+                    қызметін атқара отырып,
+                    <strong class="green">
+                        мүмкіндігінше төмен уыттылыққа
+                    </strong>
+                    ие болуы керек. Өнімнің қауіпсіздігі
+                    оны жобалау кезеңінен ескеріледі.
+                `,
+
+                true
+            ),
+
+        message: `
+            Өнімнің тиімділігі мен қауіпсіздігі
+            қатар қамтамасыз етілуі тиіс.
+        `
+
+    },
+
+    /* ============================
+       4-БЕТ. 5 ЖӘНЕ 6-ПРИНЦИП
+       40 СЕКУНД
+    ============================ */
+
+    {
+
+        title: "5–6. Еріткіштер және энергия",
+
+        label: "03 • ТИІМДІ ХИМИЯЛЫҚ ҮДЕРІСТЕР",
+
+        duration: 40,
+
+        heading: `
+            <span class="blue">Қауіпсіз еріткіштер</span>
+            және энергия тиімділігі
+        `,
+
+        text:
+
+            principle(
+                5,
+
+                "Қауіпсіз еріткіштер мен қосымша заттар",
+
+                `
+                    Қажетсіз еріткіштер мен қосымша
+                    заттарды пайдалануды азайту керек.
+                    Оларды қолдану міндетті болған
+                    жағдайда
+                    <strong class="green">
+                        қауіпсіздігі жоғары баламаларға
+                    </strong>
+                    басымдық беріледі.
+                `
+            )
+
+            +
+
+            principle(
+                6,
+
+                "Энергия тиімділігі",
+
+                `
+                    Химиялық өндірісте энергияны
+                    үнемдеу маңызды.
+                    Мүмкін болған жағдайда
+                    үдерістерді
+                    <strong class="gold">
+                        қалыпты температура мен қысымға
+                    </strong>
+                    жақын жағдайларда жүргізу
+                    көзделеді.
+                `,
+
+                true
+            ),
+
+        message: `
+            Энергияны үнемдеу өндірістік шығындар
+            мен экологиялық әсерді азайтады.
+        `
+
+    },
+
+    /* ============================
+       5-БЕТ. 7 ЖӘНЕ 8-ПРИНЦИП
+       40 СЕКУНД
+    ============================ */
+
+    {
+
+        title: "7–8. Шикізат және синтез",
+
+        label: "04 • ТАБИҒИ РЕСУРСТАР",
+
+        duration: 40,
+
+        heading: `
+            <span class="green">Жаңартылатын шикізат</span>
+            және артық кезеңдерді азайту
+        `,
+
+        text:
+
+            principle(
+                7,
+
+                "Жаңартылатын шикізатты пайдалану",
+
+                `
+                    Техникалық және экономикалық
+                    тұрғыдан мүмкін болған жағдайда
+                    мұнай сияқты сарқылатын ресурстардың
+                    орнына
+                    <strong class="green">
+                        өсімдіктер мен биомасса
+                    </strong>
+                    секілді жаңартылатын шикізат
+                    көздерін қолдану маңызды.
+                `
+            )
+
+            +
+
+            principle(
+                8,
+
+                "Артық туындыларды азайту",
+
+                `
+                    Химиялық синтездегі қажетсіз
+                    уақытша өзгерістер мен қосымша
+                    кезеңдерді азайту қажет.
+                    Бұл
+                    <strong class="blue">
+                        реагенттерді үнемдеуге
+                    </strong>
+                    және артық қалдықтардың
+                    түзілуін төмендетуге көмектеседі.
+                `,
+
+                true
+            ),
+
+        message: `
+            Ресурстарды ұтымды пайдалану —
+            тұрақты өндірістің негізі.
+        `
+
+    },
+
+    /* ============================
+       6-БЕТ. 9 ЖӘНЕ 10-ПРИНЦИП
+       40 СЕКУНД
+    ============================ */
+
+    {
+
+        title: "9–10. Катализ және ыдырау",
+
+        label: "05 • ЭКОЛОГИЯЛЫҚ ТЕХНОЛОГИЯЛАР",
+
+        duration: 40,
+
+        heading: `
+            <span class="purple">Катализ</span>
+            және қоршаған ортада ыдырау
+        `,
+
+        text:
+
+            principle(
+                9,
+
+                "Катализаторларды қолдану",
+
+                `
+                    Катализаторлар химиялық реакцияның
+                    жүруін жеңілдетеді және тиімділігін
+                    арттыра алады.
+                    <strong class="purple">
+                        Катализдік әдістер
+                    </strong>
+                    көптеген жағдайда шикізат пен
+                    энергияны үнемдеуге мүмкіндік береді.
+                `
+            )
+
+            +
+
+            principle(
+                10,
+
+                "Қауіпсіз ыдырайтын өнімдерді жобалау",
+
+                `
+                    Химиялық өнімдер өз қызметін
+                    аяқтағаннан кейін қоршаған ортада
+                    ұзақ уақыт зиянды күйде жиналмауы
+                    керек. Олар
+                    <strong class="green">
+                        қауіпсіз құрамдастарға
+                        ыдырайтындай
+                    </strong>
+                    жобалануы тиіс.
+                `,
+
+                true
+            ),
+
+        message: `
+            Өнімнің бүкіл өмірлік циклі,
+            оның ішінде қолданылғаннан кейінгі
+            жағдайы да маңызды.
+        `
+
+    },
+
+    /* ============================
+       7-БЕТ. 11 ЖӘНЕ 12-ПРИНЦИП
+       40 СЕКУНД
+    ============================ */
+
+    {
+
+        title: "11–12. Бақылау және қауіпсіздік",
+
+        label: "06 • ХИМИЯЛЫҚ ӨНДІРІСТІ БАҚЫЛАУ",
+
+        duration: 40,
+
+        heading: `
+            <span class="blue">Нақты уақыттағы бақылау</span>
+            және қауіпсіздік
+        `,
+
+        text:
+
+            principle(
+                11,
+
+                "Нақты уақыт режиміндегі талдау",
+
+                `
+                    Химиялық өндіріс барысында
+                    үдерістерді үздіксіз бақылау
+                    маңызды.
+                    Заманауи талдау құралдары
+                    <strong class="blue">
+                        ластанудың алдын алуға
+                    </strong>
+                    және қауіпті өзгерістерді ерте
+                    анықтауға көмектеседі.
+                `
+            )
+
+            +
+
+            principle(
+                12,
+
+                "Апаттардың алдын алатын қауіпсіз химия",
+
+                `
+                    Химиялық заттар мен технологиялар
+                    өндірістік апаттардың қаупін
+                    мүмкіндігінше төмендететіндей
+                    таңдалуы қажет.
+                    <strong class="red">
+                        Қауіпсіздік
+                    </strong>
+                    химиялық үдерісті жобалаудың
+                    бастапқы кезеңінен ескеріледі.
+                `,
+
+                true
+            ),
+
+        message: `
+            Қауіпсіз өндіріс — адам денсаулығы
+            мен қоршаған ортаны қорғаудың негізі.
+        `
+
+    },
+
+    /* ============================
+       8-БЕТ. ҚОРЫТЫНДЫ
+       35 СЕКУНД
+    ============================ */
+
+    {
+
+        title: "Қорытынды",
+
+        label: "07 • ҚАЗАҚСТАННЫҢ ЖАСЫЛ БОЛАШАҒЫ",
+
+        duration: 35,
+
+        type: "thanks",
+
+        heading: `
+            <span class="green">Жасыл химия</span>
+            — тұрақты дамудың негізі
+        `,
+
+        text: `
+
+            <p>
+
+                Қорытындылай келе, жасыл химияның
+                12 принципі ғылым мен өндірісті
+                <strong class="green">
+                    экологиялық жауапкершілікке
+                </strong>
+                бағыттайды.
+
+            </p>
+
+            <p>
+
+                Қазақстанда бұл принциптерді
+                химия өнеркәсібінде, ауыл шаруашылығында
+                және полиграфиялық өндірісте қолдану
+                маңызды.
+
+            </p>
+
+            <p>
+
+                Мысалы, полиграфияда қоршаған ортаға
+                әсері төмен бояуларды таңдау, қағаз
+                қалдықтарын азайту және энергияны
+                үнемдеу арқылы
+                <strong class="blue">
+                    тұрақты өндіріске
+                </strong>
+                үлес қоса аламыз.
+
+            </p>
+
+            <div class="summary-tags">
+
+                <span>Экология</span>
+                <span>Қауіпсіздік</span>
+                <span>Ғылым</span>
+                <span>Тұрақты даму</span>
+
+            </div>
+
+        `,
+
+        message: "Назарларыңызға рақмет!"
+
+    }
+
+];
+
+/* ================================
+   21. НЕГІЗГІ АЙНЫМАЛЫЛАР
+================================ */
+
+const $ = id => document.getElementById(id);
+
+const slideElement = $("slide");
+const workspace = $("workspace");
+const stage = $("stage");
+const canvas = $("canvas");
+const navigation = $("navigation");
+
+let currentSlide = 0;
+let zoom = 100;
+let imageRequest = 0;
+let backgroundRequest = 0;
+
+const imageCache = new Map();
+const customPhotos = new Map();
+
+/* ================================
+   22. ФОТОЛАРДЫ ТЕКСЕРУ
+================================ */
+
+function checkImage(url) {
+
+    if (imageCache.has(url)) {
+
+        return imageCache.get(url);
+
+    }
+
+    const promise = new Promise((resolve, reject) => {
+
+        const image = new Image();
+
+        image.referrerPolicy = "no-referrer";
+
+        const timeout = setTimeout(() => {
+
+            image.onload = null;
+            image.onerror = null;
+
+            reject(new Error("Фото жүктелмеді"));
+
+        }, 8000);
+
+        image.onload = () => {
+
+            clearTimeout(timeout);
+
+            if (image.naturalWidth > 0) {
+
+                resolve(url);
+
+            } else {
+
+                reject(new Error("Фото жарамсыз"));
+
+            }
+
+        };
+
+        image.onerror = () => {
+
+            clearTimeout(timeout);
+
+            reject(new Error("Фото ашылмады"));
+
+        };
+
+        image.src = url;
+
+    });
+
+    imageCache.set(url, promise);
+
+    promise.catch(() => {
+
+        imageCache.delete(url);
+
+    });
+
+    return promise;
+
+}
+
+async function findPhoto(images) {
+
+    for (const image of images) {
+
+        try {
+
+            await checkImage(image.url);
+
+            return image;
+
+        } catch (error) {
+
+            console.warn("Фото ашылмады:", image.url);
+
+        }
+
+    }
+
+    return null;
+
+}
+
+/* ================================
+   23. ПРЕЗЕНТАЦИЯНЫҢ ФОНЫ
+================================ */
+
+async function loadBackground() {
+
+    const request = ++backgroundRequest;
+
+    const result = await findPhoto(backgroundPhotos);
+
+    if (request !== backgroundRequest) return;
+
+    if (result) {
+
+        document.documentElement.style.setProperty(
+
+            "--photo-bg",
+
+            `url("${result.url}")`
+
+        );
+
+    }
+
+}
+
+/* ================================
+   24. ОҢ ЖАҚТАҒЫ ФОТО
+================================ */
+
+async function loadSlidePhoto(index) {
+
+    const request = ++imageRequest;
+
+    const photo = photos[index];
+
+    const img = $("mainPhoto");
+
+    const blur =
+        slideElement.querySelector(".photo-blur");
+
+    const status =
+        slideElement.querySelector(".photo-status");
+
+    const source = $("currentPhotoSource");
+
+    if (!img || !blur || !status || !source) return;
+
+    status.hidden = false;
+    status.textContent = "Фотосурет жүктелуде...";
+
+    let result;
+
+    if (customPhotos.has(index)) {
+
+        result = {
+
+            url: customPhotos.get(index),
+
+            source: null
+
+        };
+
+    } else {
+
+        result = await findPhoto(photo.images);
+
+    }
+
+    if (request !== imageRequest) return;
+
+    if (result) {
+
+        img.src = result.url;
+
+        img.hidden = false;
+
+        blur.style.backgroundImage =
+            `url("${result.url}")`;
+
+        status.hidden = true;
+
+        if (result.source) {
+
+            source.href = result.source;
+
+            source.textContent =
+                "Фотосурет дереккөзі";
+
+        } else {
+
+            source.removeAttribute("href");
+
+            source.textContent =
+                "Компьютерден таңдалған фото";
+
+        }
+
+    } else {
+
+        img.hidden = true;
+
+        status.hidden = false;
+
+        status.innerHTML = `
+
+            <div>
+
+                <p>Фотосурет жүктелмеді.</p>
+
+                <button class="tool"
+                        onclick="loadSlidePhoto(currentSlide)">
+
+                    Қайта жүктеу
+
+                </button>
+
+                <br><br>
+
+                <button class="tool"
+                        onclick="choosePhoto(false)">
+
+                    Фото таңдау
+
+                </button>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+/* ================================
+   25. ФОТОНЫ АУЫСТЫРУ
+================================ */
+
+let chooseBackground = false;
+let selectedSlide = 0;
+
+function choosePhoto(isBackground) {
+
+    chooseBackground = isBackground;
+
+    selectedSlide = currentSlide;
+
+    $("photoInput").click();
+
+}
+
+$("photoInput").addEventListener("change", event => {
+
+    const file = event.target.files[0];
+
+    if (!file || !file.type.startsWith("image/")) return;
+
+    const isBackground = chooseBackground;
+    const index = selectedSlide;
+
+    const reader = new FileReader();
+
+    reader.onload = async () => {
+
+        const url = reader.result;
+
+        try {
+
+            await checkImage(url);
+
+        } catch {
+
+            alert("Бұл фотосуретті ашу мүмкін болмады.");
+
+            return;
+
+        }
+
+        if (isBackground) {
+
+            backgroundRequest++;
+
+            document.documentElement.style.setProperty(
+
+                "--photo-bg",
+
+                `url("${url}")`
+
+            );
+
+        } else {
+
+            customPhotos.set(index, url);
+
+            if (currentSlide === index) {
+
+                loadSlidePhoto(index);
+
+            }
+
+        }
+
+    };
+
+    reader.readAsDataURL(file);
+
+    event.target.value = "";
+
+});
+
+/* ================================
+   26. СЛАЙДТАРДЫ КӨРСЕТУ
+================================ */
+
+function showSlide(index) {
+
+    if (index < 0 || index >= slides.length) return;
+
+    currentSlide = index;
+
+    const data = slides[index];
+    const photo = photos[index];
+
+    slideElement.className = data.type || "normal";
+
+    const extra = data.type === "thanks"
+
+        ? `<h2 class="thanks-title">${data.message}</h2>`
+
+        : `<div class="message">${data.message}</div>`;
+
+    slideElement.innerHTML = `
+
+        <div class="top-label reveal">
+
+            ${data.label}
+
+        </div>
+
+        <h1 class="slide-heading reveal">
+
+            ${data.heading}
+
+        </h1>
+
+        <div class="columns">
+
+            <!-- СОЛ ЖАҚ МӘТІН -->
+
+            <section class="text-card reveal">
+
+                <div class="reading-text">
+
+                    ${data.text}
+
+                </div>
+
+                ${extra}
+
+            </section>
+
+            <!-- ОҢ ЖАҚ ФОТО -->
+
+            <figure class="photo-card reveal">
+
+                <div class="photo-area">
+
+                    <div class="photo-blur"></div>
+
+                    <img id="mainPhoto"
+                         alt="${photo.caption}"
+                         referrerpolicy="no-referrer"
+                         hidden>
+
+                    <div class="photo-status">
+
+                        Фотосурет жүктелуде...
+
+                    </div>
+
+                </div>
+
+                <figcaption class="photo-caption">
+
+                    ${photo.caption}
+
+                    <span class="photo-credit">
+
+                        <a id="currentPhotoSource"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Фотосурет дереккөзі
+
+                        </a>
+
+                    </span>
+
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+        <div class="slide-footer">
+
+            <span>
+
+                ЖАСЫЛ ХИМИЯ • ҚАЗАҚСТАН • 2026
+
+            </span>
+
+            <span>
+
+                ${index + 1} / ${slides.length}
+
+            </span>
+
+        </div>
+
+    `;
+
+    $("pageNumber").textContent =
+
+        String(index + 1).padStart(2, "0")
+
+        + " / " +
+
+        String(slides.length).padStart(2, "0");
+
+    $("prevButton").disabled = index === 0;
+
+    $("nextButton").disabled = index === slides.length - 1;
+
+    $("progress").style.width =
+
+        ((index + 1) / slides.length * 100) + "%";
+
+    document.querySelectorAll(".nav-button")
+        .forEach((button, i) => {
+
+            button.classList.toggle("active", i === index);
+
+            if (i === index) {
+
+                button.setAttribute("aria-current", "page");
+
+            } else {
+
+                button.removeAttribute("aria-current");
+
+            }
+
+        });
+
+    updateZoom();
+
+    workspace.scrollTo(0, 0);
+
+    loadSlidePhoto(index);
+
+}
+
+/* ================================
+   27. СОЛ ЖАҚ МӘЗІР
+================================ */
+
+slides.forEach((data, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "nav-button";
+
+    button.innerHTML = `
+
+        <span class="nav-number">
+
+            ${String(index + 1).padStart(2, "0")}
+
+        </span>
+
+        <span>${data.title}</span>
+
+    `;
+
+    button.title =
+        data.title + " • " + data.duration + " секунд";
+
+    button.addEventListener("click", () => {
+
+        if (window.innerWidth <= 760) {
+
+            document.body.classList.add("menu-hidden");
+
+        }
+
+        showSlide(index);
+
+    });
+
+    navigation.appendChild(button);
+
+});
+
+/* ================================
+   28. МАСШТАБ 25–300%
+
+   100% — қалыпты көрініс.
+   25–75% — фото мәтіннің астында.
+   125–300% — жақындату.
+================================ */
+
+function updateZoom() {
+
+    const availableWidth = Math.max(
+
+        100,
+
+        workspace.clientWidth
+
+    );
+
+    const availableHeight = Math.max(
+
+        100,
+
+        workspace.clientHeight
+
+    );
+
+    const mobile = window.innerWidth <= 760;
+
+    const stacked = zoom < 100 || mobile;
+
+    slideElement.classList.toggle("stacked", stacked);
+
+    const naturalWidth = stacked
+
+        ? (mobile ? availableWidth : Math.min(900, availableWidth))
+
+        : availableWidth;
+
+    slideElement.style.width = naturalWidth + "px";
+
+    slideElement.style.minHeight =
+
+        stacked ? "0px" : availableHeight + "px";
+
+    const unit = mobile
+
+        ? .78
+
+        : Math.max(.7, Math.min(1.3, naturalWidth / 1050));
+
+    slideElement.style.setProperty("--unit", unit + "px");
+
+    const naturalHeight = slideElement.offsetHeight;
+
+    const scale = zoom / 100;
+
+    const width = Math.ceil(naturalWidth * scale);
+
+    const height = Math.ceil(naturalHeight * scale);
+
+    slideElement.style.transform = `scale(${scale})`;
+
+    stage.style.width = width + "px";
+
+    stage.style.height = height + "px";
+
+    canvas.style.width =
+
+        Math.max(width, availableWidth) + "px";
+
+    canvas.style.height =
+
+        Math.max(height, availableHeight) + "px";
+
+    $("zoomValue").textContent = zoom + "%";
+
+    $("zoomSlider").value = zoom;
+
+}
+
+function setZoom(value) {
+
+    zoom = Math.max(25, Math.min(300, Number(value)));
+
+    updateZoom();
+
+    workspace.scrollTo(0, 0);
+
+}
+
+function changeZoom(amount) {
+
+    setZoom(zoom + amount);
+
+}
+
+$("zoomSlider").addEventListener("input", event => {
+
+    setZoom(event.target.value);
+
+});
+
+window.addEventListener("resize", updateZoom);
+
+if (document.fonts) {
+
+    document.fonts.ready.then(updateZoom);
+
+}
+
+/* ================================
+   29. МӘЗІРДІ ЖАСЫРУ
+================================ */
+
+function toggleMenu() {
+
+    document.body.classList.toggle("menu-hidden");
+
+    requestAnimationFrame(updateZoom);
+
+}
+
+/* ================================
+   30. ТОЛЫҚ ЭКРАН
+================================ */
+
+async function fullScreen() {
+
+    try {
+
+        if (!document.fullscreenElement) {
+
+            if (document.documentElement.requestFullscreen) {
+
+                await document.documentElement.requestFullscreen();
+
+            } else {
+
+                alert("Толық экран үшін F11 басыңыз.");
+
+            }
+
+        } else {
+
+            await document.exitFullscreen();
+
+        }
+
+    } catch (error) {
+
+        alert("Толық экран үшін F11 басыңыз.");
+
+    }
+
+    updateZoom();
+
+}
+
+document.addEventListener("fullscreenchange", updateZoom);
+
+/* ================================
+   31. 5 МИНУТТЫҚ ТАЙМЕР
+================================ */
+
+let remaining = 300000;
+let deadline = 0;
+let timerInterval = null;
+
+function updateTimer() {
+
+    if (timerInterval !== null) {
+
+        remaining = Math.max(0, deadline - Date.now());
+
+    }
+
+    const seconds = Math.ceil(remaining / 1000);
+
+    const minutes = Math.floor(seconds / 60);
+
+    const rest = seconds % 60;
+
+    $("timer").textContent =
+
+        String(minutes).padStart(2, "0")
+
+        + ":" +
+
+        String(rest).padStart(2, "0");
+
+    $("timer").classList.toggle(
+
+        "warning",
+
+        seconds <= 60 && seconds > 0
+
+    );
+
+    $("timer").classList.toggle(
+
+        "finished",
+
+        seconds === 0
+
+    );
+
+    if (seconds === 0) {
+
+        clearInterval(timerInterval);
+
+        timerInterval = null;
+
+        $("startButton").textContent = "Аяқталды";
+
+    }
+
+}
+
+function toggleTimer() {
+
+    if (timerInterval !== null) {
+
+        remaining = Math.max(0, deadline - Date.now());
+
+        clearInterval(timerInterval);
+
+        timerInterval = null;
+
+        $("startButton").textContent = "Жалғастыру";
+
+    } else {
+
+        if (remaining <= 0) {
+
+            remaining = 300000;
+
+        }
+
+        deadline = Date.now() + remaining;
+
+        timerInterval = setInterval(updateTimer, 200);
+
+        $("startButton").textContent = "Тоқтату";
+
+    }
+
+    updateTimer();
+
+}
+
+function resetTimer() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    remaining = 300000;
+
+    $("startButton").textContent = "Бастау";
+
+    updateTimer();
+
+}
+
+/* ================================
+   32. АЛМАТЫ УАҚЫТЫ
+================================ */
+
+const clockFormatter = new Intl.DateTimeFormat(
+
+    "kk-KZ",
+
+    {
+
+        timeZone: "Etc/GMT-5",
+
+        hour: "2-digit",
+
+        minute: "2-digit",
+
+        second: "2-digit",
+
+        hourCycle: "h23"
+
+    }
+
+);
+
+function updateClock() {
+
+    $("clock").textContent =
+
+        clockFormatter.format(new Date());
+
+}
+
+setInterval(updateClock, 1000);
+
+/* ================================
+   33. ФОТО ДЕРЕККӨЗДЕРІ
+================================ */
+
+const photoSources = $("photoSources");
+
+function addPhotoSources(title, images) {
+
+    const paragraph = document.createElement("p");
+
+    paragraph.textContent = title + ": ";
+
+    images.forEach((image, index) => {
+
+        if (index > 0) {
+
+            paragraph.append(" • ");
+
+        }
+
+        const link = document.createElement("a");
+
+        link.href = image.source;
+
+        link.target = "_blank";
+
+        link.rel = "noopener noreferrer";
+
+        link.textContent = "Фото " + (index + 1);
+
+        paragraph.appendChild(link);
+
+    });
+
+    photoSources.appendChild(paragraph);
+
+}
+
+addPhotoSources("Негізгі фотофон", backgroundPhotos);
+
+photos.forEach(photo => {
+
+    addPhotoSources(photo.caption, photo.images);
+
+});
+
+function openSources() {
+
+    $("sourcesDialog").showModal();
+
+}
+
+/* ================================
+   34. ПЕРНЕТАҚТАМЕН БАСҚАРУ
+================================ */
+
+document.addEventListener("keydown", event => {
+
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
+
+    if ($("sourcesDialog").open) return;
+
+    if (event.target.closest("input, textarea")) return;
+
+    switch (event.key) {
+
+        case "ArrowRight":
+
+        case "PageDown":
+
+            event.preventDefault();
+
+            showSlide(currentSlide + 1);
+
+            break;
+
+        case "ArrowLeft":
+
+        case "PageUp":
+
+            event.preventDefault();
+
+            showSlide(currentSlide - 1);
+
+            break;
+
+        case "+":
+
+            changeZoom(25);
+
+            break;
+
+        case "-":
+
+            changeZoom(-25);
+
+            break;
+
+        case "Home":
+
+            event.preventDefault();
+
+            showSlide(0);
+
+            break;
+
+        case "End":
+
+            event.preventDefault();
+
+            showSlide(slides.length - 1);
+
+            break;
+
+        case " ":
+
+            if (event.target.closest("button, a")) return;
+
+            event.preventDefault();
+
+            showSlide(currentSlide + 1);
+
+            break;
+
+    }
+
+});
+
+/* ================================
+   35. ФОТОЛАРДЫ АЛДЫН АЛА ЖҮКТЕУ
+================================ */
+
+async function preloadPhotos() {
+
+    for (const photo of photos) {
+
+        await findPhoto(photo.images);
+
+    }
+
+}
+
+/* ================================
+   36. САЙТТЫ ІСКЕ ҚОСУ
+================================ */
+
+if (window.innerWidth <= 760) {
+
+    document.body.classList.add("menu-hidden");
+
+}
+
+showSlide(0);
+
+loadBackground();
+
+updateTimer();
+
+updateClock();
+
+setTimeout(preloadPhotos, 300);
+
+</script>
+
+</body>
+</html>
